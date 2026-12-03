@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-03",
+  "baseRevision": "1bd523e",
+  "status": "instruction implementation complete; native acceptance pending B/C",
+  "scope": [
+    "A006 community-manager",
+    "A020 live-ops-designer",
+    "A021 localization-lead",
+    "A026 prototyper",
+    "A041 unity-addressables-specialist",
+    "A042 unity-dots-specialist",
+    "A043 unity-shader-specialist"
+  ],
+  "sourceReview": {
+    "community-manager": "All five cases, verified release facts, communication/moderation/feedback duties and full incident template preserved; writing is distinct from authorized external posting.",
+    "live-ops-designer": "All five cases, cadence/season/event/retention/economy/ethics design duties and owners preserved; targets and planned fallbacks do not imply deployed events or measured results.",
+    "localization-lead": "All five cases, locale/plural/RTL/font/format/glossary matrix, six-stage extraction/import and translation ownership preserved; existing authorized tools may run, new automation belongs to programmers.",
+    "prototyper": "All five cases and concept/spike/vertical-slice modes preserve actual implementation, isolation, timeboxes, source freshness and complete reports. Throwaway ownership does not remove the separately approved Web growth workflow.",
+    "unity-addressables-specialist": "All five cases and actual group/loading/catalog/client delivery implementation retained, with operation-specific handle ownership, update decisions and measured memory lifecycle.",
+    "unity-dots-specialist": "All five cases and ECS/Jobs/Burst/hybrid implementation retained, with actual scheduling, dependency, allocation/disposal and CPU-budget evidence.",
+    "unity-shader-specialist": "All five cases, Shader Graph/HLSL/VFX/render-pass/quality work retained, separating URP/HDRP APIs and measured budgets."
+  },
+  "resources": [
+    "studio/docs/templates/incident-response.md",
+    "studio/docs/templates/prototype-report.md",
+    "studio/docs/templates/vertical-slice-report.md",
+    "Existing canonical Unity engine-reference tree reused"
+  ],
+  "runtime": "Node.js v24.22.3 on macOS arm64",
+  "checks": [
+    {
+      "command": "npm --prefix toolkit run build",
+      "result": "PASS"
+    },
+    {
+      "command": "npm --prefix toolkit run lint:content",
+      "result": "PASS",
+      "skills": 28,
+      "roles": 44,
+      "onboarding": 1
+    },
+    {
+      "command": "npm --prefix toolkit run test:pack",
+      "result": "PASS",
+      "assertions": "All seven new roles match canonical bytes after installation/restoration, three required templates resolve, existing upgrade/restore/detach checks pass"
+    }
+  ],
+  "validationScope": "Instruction-only batch: content and package validation; unchanged full unit tests were not rerun. Source specs retain 35 original role scenarios for B/C selection.",
+  "pending": [
+    "Final five Unreal role implementations",
+    "Representative native behavior and delegation",
+    "Final integrated core and relevant platform/domain gaps"
+  ],
+  "limits": "No actual engine runs, player sessions, native-language translation review, public posts, event deployment or measured production outcomes are claimed. No verified catalog states or accepted task boxes."
+}

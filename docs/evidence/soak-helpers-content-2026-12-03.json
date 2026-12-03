@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-03",
+  "baseRevision": "ab994a8",
+  "scope": [
+    "S055 soak-test",
+    "S073 test-helpers"
+  ],
+  "status": "implementation complete; native workflow acceptance pending B/C",
+  "runtime": "Node.js v24.22.3, macOS arm64",
+  "sourceCases": {
+    "soak-test": 6,
+    "test-helpers": 6
+  },
+  "checks": [
+    {
+      "check": "Full source duties, references and original template headings reviewed",
+      "result": "PASS"
+    },
+    {
+      "command": "npm --prefix toolkit run build",
+      "result": "PASS"
+    },
+    {
+      "command": "npm --prefix toolkit run lint:content",
+      "result": "PASS",
+      "skills": 70,
+      "roles": 49,
+      "issues": 0
+    },
+    {
+      "check": "Canonical/generated/actual archive resources identical",
+      "result": "PASS",
+      "resources": 6
+    }
+  ],
+  "resources": [
+    {
+      "path": ".agents/skills/game-studio-soak-test/SKILL.md",
+      "sha256": "76f8df6bf4e1b9c4fd81643804944cdb321b1902ce6dbd755cfbc424d558139c",
+      "result": "PASS"
+    },
+    {
+      "path": ".agents/skills/game-studio-soak-test/references/observations.md",
+      "sha256": "06d1cad0f624f98757ecb619c3069573896a0e34bd61cb9c9416204afc69a873",
+      "result": "PASS"
+    },
+    {
+      "path": ".agents/skills/game-studio-test-helpers/SKILL.md",
+      "sha256": "91fc9b7afc8975c0cec9b9cb0a4bc828408c9c1142b6f7699974c2ac1a603e4b",
+      "result": "PASS"
+    },
+    {
+      "path": ".agents/skills/game-studio-test-helpers/references/engines.md",
+      "sha256": "39b9cdbaa91a673e2979fee038c2a7b9875e713f3a26865896be7351664af932",
+      "result": "PASS"
+    },
+    {
+      "path": ".agents/skills/game-studio-test-helpers/references/verification.md",
+      "sha256": "e574889072e243b00d3ac77e252ecc5553c6bcda02bf85ffccd072d7472627ca",
+      "result": "PASS"
+    },
+    {
+      "path": "studio/templates/soak-test-protocol.md",
+      "sha256": "6f32bd93eefeeab7e7d54dcc0e8a040837e00563b24f68af8edc6ef4559cdb21",
+      "result": "PASS"
+    }
+  ],
+  "archive": {
+    "file": "t-x-r-game-studio-0.1.0-alpha.0.tgz",
+    "sha256": "33fee6aed535c9f6695a06f5c6de8ae181835513c01be779531f710ed6676659"
+  },
+  "limits": [
+    "No new executable behavior; unchanged unit suite and full install lifecycle not rerun.",
+    "No human soak performed; protocol writing cannot imply human measurements or approval.",
+    "No generated helper compiled or run in an engine during this content integration.",
+    "Initial content check rejected a directory resource reference; corrected to an existing concrete file before final passing build/content/archive checks."
+  ]
+}

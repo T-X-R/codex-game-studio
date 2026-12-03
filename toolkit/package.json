@@ -24,15 +24,20 @@
   "scripts": {
     "build": "tsc && node build.mjs",
     "typecheck": "tsc --noEmit",
+    "lint:content": "node scripts/lint-content.mjs",
     "test": "node --test test/*.test.mjs",
     "test:pack": "node test/packed-smoke.mjs",
     "test:browser": "node test/browser-smoke.mjs"
   },
   "dependencies": {
+    "smol-toml": "1.9.1",
     "yaml": "2.9.1"
   },
   "devDependencies": {
     "@types/node": "24.19.2",
     "typescript": "5.9.3"
+  },
+  "gameStudio": {
+    "installationSchema": 1
   }
 }

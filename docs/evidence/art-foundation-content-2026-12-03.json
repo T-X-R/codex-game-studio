@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-03",
+  "status": "implementation complete; native acceptance pending B/C",
+  "scope": [
+    "S004 art-bible",
+    "S005 asset-audit",
+    "A010 engine-programmer",
+    "A033 technical-artist",
+    "A035 tools-programmer"
+  ],
+  "sourceReview": {
+    "art-bible": "All nine sections, strict/workflow and density modes, partial/retrofit preservation, three lenses, drafting delegation boundaries, local sign-off exception, handoff and five source cases preserved. Required template added.",
+    "asset-audit": "All nine source cases, actual metadata measurements, engine/root resolution, no-data handling, code-reference scope and first-match verdict precedence preserved. Strict read-only behavior; no conversion, deletion, gates or specialist dispatch.",
+    "technical-artist": "All six implementation duties, six performance-budget categories, four exclusions and five cases preserved; measured warning counts do not become approved budgets.",
+    "engine-programmer": "All core implementation duties, zero-allocation hot paths, allocation/leak measurements, thread-safety, API stability/deprecation and five cases preserved.",
+    "tools-programmer": "Editor and pipeline authoring, debugging tools on existing engine infrastructure, undo/atomicity, documentation, representative-data validation and five cases preserved."
+  },
+  "runtime": "Node.js v24.22.3 on macOS arm64",
+  "checks": [
+    {
+      "command": "npm --prefix toolkit run build",
+      "result": "PASS"
+    },
+    {
+      "command": "npm --prefix toolkit run typecheck",
+      "result": "PASS"
+    },
+    {
+      "command": "npm --prefix toolkit run lint:content",
+      "result": "PASS",
+      "counts": {
+        "skills": 21,
+        "onboarding": 1,
+        "roles": 29
+      }
+    },
+    {
+      "command": "node --test toolkit/test/content-*.test.mjs",
+      "result": "PASS",
+      "tests": 31,
+      "failures": 0,
+      "skips": 0
+    },
+    {
+      "command": "npm --prefix toolkit run test:pack",
+      "result": "PASS",
+      "assertions": "New role files and all art-bible/asset-audit Skill references match canonical bytes in installed and restored packages; art-bible template resolves; existing install/restoration/ownership checks pass."
+    }
+  ],
+  "priorIntegratedRegression": {
+    "commit": "96ebf5dfb422ad512f329e90ebc49d0115c23a9d",
+    "localTests": 532,
+    "failures": 0,
+    "skips": 0,
+    "ci": "https://github.com/T-X-R/codex-game-studio/actions/runs/47063689812",
+    "ciJobs": 7,
+    "conclusion": "success",
+    "scope": "Precedes this art/foundation batch; not a CI claim for the new commit."
+  },
+  "pending": [
+    "Representative native workflow/role runs and final CLI/desktop integration in B/C",
+    "Full core suite on the completed product",
+    "Required risk-based gaps and genuine human observations where claimed"
+  ],
+  "limits": "Content/package checks do not prove engine/GPU execution, visual quality or independent native delegation. Existing source cases remain mapped for final gap selection. No catalog row promoted to verified."
+}

@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-03",
+  "baseRevision": "48241cf",
+  "scope": "T22 code-markers.sh replacement and release-checklist consumer",
+  "status": "implementation complete; platform/native acceptance pending B/C",
+  "runtime": "Node.js v24.22.3 on macOS arm64",
+  "contract": "check --kind markers [PATH ...] --long N --exclude PATTERN preserves read-only source observations without a release verdict",
+  "preserved": [
+    "14 source extensions, source line counts and observation order",
+    "Whole-word TODO/FIXME/HACK occurrences, language-specific debug priority, placeholders and strict long-file threshold",
+    "Repeated exclusions, C-locale POSIX bracket classes and empty-file denominators"
+  ],
+  "adaptations": [
+    "Effective code root through existing resolver; unresolved root is not assessed",
+    "Explicit missing paths and read-only project-contained scope",
+    "Portable Node core tests; actual Bash parity invoked separately"
+  ],
+  "checks": [
+    {
+      "command": "build and lint:content",
+      "result": "PASS"
+    },
+    {
+      "command": "node --test code-markers, cli, artifact-check, gdd-structure, adr-deps",
+      "tests": 28,
+      "failures": 0,
+      "skips": 0,
+      "result": "PASS"
+    },
+    {
+      "command": "node toolkit/test/code-markers-parity.mjs",
+      "legacyRuns": 1,
+      "sourceExtensions": 14,
+      "scannedFiles": 17,
+      "observations": 101,
+      "result": "matched"
+    },
+    {
+      "command": "npm --prefix toolkit run test:pack",
+      "result": "PASS",
+      "assertions": "Installed launcher handles repeated POSIX exclusions, markers/debug/line threshold and source preservation; existing archive lifecycle checks pass"
+    }
+  ],
+  "retainedFailure": {
+    "input": "code/1.ts with TODO, exclude code/[[:digit:]].ts",
+    "before": "Upstream excludes file; initial candidate incorrectly scans one file and reports TODO",
+    "fix": "Translate known POSIX bracket classes using source C-locale semantics and reject unknown classes",
+    "after": "Digit, mixed and alnum bracket regressions plus source parity pass"
+  },
+  "limits": "No native workflow, full product or cross-platform acceptance claimed; catalog and acceptance gates unchanged."
+}

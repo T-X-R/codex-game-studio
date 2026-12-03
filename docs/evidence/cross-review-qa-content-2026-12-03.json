@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-03",
+  "baseRevision": "466d270",
+  "scope": [
+    "S013 consistency-check",
+    "S041 qa-plan",
+    "S043 regression-suite",
+    "S047 review-all-gdds",
+    "S067 team-qa",
+    "S027 hotfix QA result consumption"
+  ],
+  "status": "complete instruction implementations; live acceptance pending B/C",
+  "runtime": "Node.js v24.22.3 on macOS arm64",
+  "sourceCases": 44,
+  "preserved": [
+    "Cross-GDD complete manifest, tiers, both independent design passes, all original consistency/holism/scenario checks, explicit missing coverage, source verdict precedence and authorized report/index/checkpoint",
+    "Registry four-kind baseline, literal name scope, section-tier filters, real owner/history evidence, conflict/stale/unverifiable distinctions and current-state scoped corrections",
+    "QA planning complete story criteria, declared types, QA-level allocations, screenshots/sign-off, optional story backfill and empty-scope handling",
+    "Team QA actual lead strategy/sign-off, strict workflow-specific automation, smoke failures, real manual observations, bugs and original-scope denominator",
+    "Regression manifest actual test/assertion mapping, fixed bug regressions, exclusions, drift, history/quarantine preservation and no test execution as a side effect"
+  ],
+  "integration": [
+    "review scope now has two canonical consumers: cross-GDD changes plus first-level dependencies, registry consistency changes only",
+    "Shared complete studio/templates/test-evidence.md is packaged",
+    "team-qa is now available for hotfix re-entry; hotfix explicitly reads QA assessment, conditions and build identity rather than process COMPLETE"
+  ],
+  "reconciliations": [
+    "Cognitive-load threshold retained as source heuristic, not unsupported universal research claim",
+    "Stale-only registry findings cannot become PASS before correction",
+    "QA standard/full Logic, Integration and Config/Data automation requirement retained despite broader generic role defaults; only minimal has the source waiver",
+    "Missing Visual/Feel lead evidence stays unassessed; UI does not inherit an extra signature requirement",
+    "Known S1/S2 failures outrank missing evidence; notes/conditions remain conditional approval",
+    "Source silent session appends use authorized optimistic checkpoint transactions"
+  ],
+  "checks": [
+    {
+      "command": "npm --prefix toolkit run build",
+      "result": "PASS"
+    },
+    {
+      "command": "npm --prefix toolkit run lint:content",
+      "result": "PASS",
+      "skills": 50,
+      "roles": 49,
+      "issues": 0,
+      "behaviorVerified": false
+    },
+    {
+      "command": "npm pack --ignore-scripts plus canonical/generated/archive byte comparisons",
+      "result": "PASS",
+      "runtimeFilesCompared": 20,
+      "archiveIntegrity": "sha512-5BSjO7ZwsAQa/MBpkDlXjScMkPUvWi3b+Mhndme8lr5bc+Ow91dedFr57hW+MzIT4RWXgSfDCvYLakh1AJOSZQ==",
+      "noClaudeRuntime": true
+    }
+  ],
+  "retainedFailure": {
+    "stage": "private cross-GDD content check",
+    "finding": "Two multi-key config get examples rejected by current single-key CLI contract",
+    "fix": "Use supported single-key reads",
+    "recheck": "Private and integrated content checks valid; no runtime change"
+  },
+  "archiveFiles": [
+    {
+      "path": ".agents/skills/game-studio-review-all-gdds/SKILL.md",
+      "sha256": "d30a1138d17a71a79f45273228806d4ab41f376b45c52f5666bae086ae06fa4d"
+    },
+    {
+      "path": ".agents/skills/game-studio-review-all-gdds/references/1-load.md",
+      "sha256": "24b0e62210d8c45232a89c2618dd392cbd4c12e155a315ba162b8b6eeb4a4ad5"
+    },
+    {
+      "path": ".agents/skills/game-studio-review-all-gdds/references/6-write.md",
+      "sha256": "94a7615da6e115a361bcc04a2542e063b4f161197160a0134597f1befb37a5f0"
+    },
+    {
+      "path": ".agents/skills/game-studio-review-all-gdds/references/4-scenarios.md",
+      "sha256": "0710d3c1937f9e7e1d1bc4c89423ef888b4f9ae0e4239d50c6dcaaaadceaf450"
+    },
+    {
+      "path": ".agents/skills/game-studio-review-all-gdds/references/5-report.md",
+      "sha256": "bc05fd8cec6e9e6f3efc050560f968f22a370a0ea13a24700930ef65fec0dd30"
+    },
+    {
+      "path": ".agents/skills/game-studio-review-all-gdds/references/3-design-holism.md",
+      "sha256": "f1a56bb77ab569e469b689be9dadd08f21156d8c6770e30b8fb3329ed50c15a1"
+    },
+    {
+      "path": ".agents/skills/game-studio-review-all-gdds/references/7-handoff.md",
+      "sha256": "5b383a2db706b0b5488038d8f08cdb1256199f62f5c58ddae631b80af5a55c37"
+    },
+    {
+      "path": ".agents/skills/game-studio-review-all-gdds/references/2-consistency.md",
+      "sha256": "00aa9c149b8cb6cb0ea7b39919294c0e4dd5e4ca3f9488ab822970d5276f7792"
+    },
+    {
+      "path": ".agents/skills/game-studio-consistency-check/SKILL.md",
+      "sha256": "4aa505ef7a576bcd0ae9389e9a23cd32e8d7dfb2c03b84220fbafdc80350d913"
+    },
+    {
+      "path": ".agents/skills/game-studio-consistency-check/references/report.md",
+      "sha256": "fd78796b07c812fd99388dbe7dd37b09c14cdd16172c10e5204e6a1ced015047"
+    },
+    {
+      "path": ".agents/skills/game-studio-consistency-check/references/corrections-and-records.md",
+      "sha256": "74461e9b7559764d31b257b688ec2562b87ac811ed3806ca4788ce6ec9ffafa1"
+    },
+    {
+      "path": ".agents/skills/game-studio-consistency-check/references/scan-and-evidence.md",
+      "sha256": "b5a037d9749e6ef0234b4f676b1ef35ebd6ab05f3aaa3630df346f2256016868"
+    },
+    {
+      "path": ".agents/skills/game-studio-team-qa/SKILL.md",
+      "sha256": "98d2f50905274d3283a11bc557f7b899534caf9882e49fd86b76f93882879913"
+    },
+    {
+      "path": ".agents/skills/game-studio-team-qa/references/evidence-and-verdict.md",
+      "sha256": "dc5da7ab421e62673cb7c9d51994e0ac1f1566d68c8b32b24e09fc9f98df0f62"
+    },
+    {
+      "path": ".agents/skills/game-studio-qa-plan/SKILL.md",
+      "sha256": "6e59f0235537e4f3b441f3e497f4ebe8e9b1b15d219822e4aa65d413843c57b3"
+    },
+    {
+      "path": ".agents/skills/game-studio-qa-plan/references/plan-contract.md",
+      "sha256": "600387b41e0c33f1dc00daa7f51974391774d8c857f291d244e18d093ba038b9"
+    },
+    {
+      "path": ".agents/skills/game-studio-regression-suite/SKILL.md",
+      "sha256": "4a50134c705a5d387d22a03370003025beb59c67e7e6d038cddd4674e1c07b1e"
+    },
+    {
+      "path": ".agents/skills/game-studio-regression-suite/references/report-and-manifest.md",
+      "sha256": "f5cb691f2ff60952f26502f6dcf190a3505c816c620177dc73c8ee6354577959"
+    },
+    {
+      "path": "studio/templates/test-evidence.md",
+      "sha256": "b717a8d4212e7d286627df53060f17b291e771a7177a41da0edb9417d05d3a06"
+    },
+    {
+      "path": ".agents/skills/game-studio-hotfix/SKILL.md",
+      "sha256": "2353c6a67d7313f358b2765a10b55a5462863a48405727824b370e4c849161e8"
+    }
+  ],
+  "limits": [
+    "44 source cases are mappings, not executed native sessions",
+    "No unchanged unit validator or installer lifecycle rerun for this content-only batch",
+    "Actual reviewer dispatch, QA execution, engine/human evidence and final CLI/desktop acceptance remain unassessed"
+  ],
+  "developmentLogs": [
+    "/tmp/game-studio-cross-review-qa-content.log",
+    "/tmp/game-studio-cross-review-qa-archive.json"
+  ]
+}

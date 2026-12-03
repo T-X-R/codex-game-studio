@@ -1,0 +1,466 @@
+{
+  "date": "2026-12-03",
+  "baseRevision": "485f29e",
+  "scope": "T22 cut-read/cut-apply portable commands and S019 game-studio-cut workflow",
+  "status": "implementation complete; native workflow and platform acceptance pending B/C",
+  "runtime": "Node.js v24.22.3, macOS arm64",
+  "checks": [
+    {
+      "command": "npm --prefix toolkit run build",
+      "result": "PASS"
+    },
+    {
+      "command": "npm --prefix toolkit run lint:content",
+      "result": "PASS",
+      "skills": 53,
+      "roles": 49,
+      "issues": 0
+    },
+    {
+      "command": "node --test toolkit/test/cut.test.mjs toolkit/test/cut-io.test.mjs",
+      "result": "PASS",
+      "tests": 15,
+      "failures": 0,
+      "skips": 0
+    },
+    {
+      "command": "node toolkit/test/cut-parity.mjs",
+      "result": "PASS",
+      "comparisons": 26,
+      "readCases": 16,
+      "applySteps": 10
+    },
+    {
+      "command": "npm --prefix toolkit run test:pack",
+      "result": "PASS",
+      "assertions": "Actual archive executes cut read, preview and guarded apply, preserves unrelated sprint data, and passes existing install/restore/upgrade/detach lifecycle"
+    }
+  ],
+  "sourceComparison": {
+    "node": "v24.22.3",
+    "platform": "darwin",
+    "locale": "C",
+    "date": "2026-12-03",
+    "sourceHashes": {
+      ".claude/scripts/cut-read.sh": "c9927348543edb147152f3e354bc749cc6ab2b2d76a9d0575d9d398457ff8ccf",
+      ".claude/scripts/cut-apply.sh": "01ad8f6004b0daf4b9a7959bab68822c705b6dea24ddfe9c32a6d384e80af8ab",
+      ".claude/scripts/yaml-get.awk": "a8a354eca92398689a28b53554f315b3a87122725bd10a1dfdcaae458f7935ad",
+      ".claude/scripts/engine-row.awk": "3a529792fc3ee314aa5a630fbdaf5ef10d4adfc6ed6b711410d3e7210a3ba910",
+      ".claude/engines/engines.tsv": "a32474e3c67dbd23a24ffb3edc73afb353b0e4d28a2cc3b7e95a0f62704ce834"
+    },
+    "scope": "Named source-vs-native cut observation and file-mutation fixtures; not complete workflow, cross-platform or human acceptance.",
+    "normalization": "Exact /cut status/comment branding and fixture-declared configuration/smoke adaptations; ordered rows remain ordered. Native transaction backups are checked separately against exact preview plans, not compared to absent Bash backups.",
+    "excludedDeliberateFixes": [
+      "HTML-commented story/polish examples",
+      "Restoring item names with inline backticks",
+      "Already-built mark must not edit checkbox-like feature body text"
+    ],
+    "status": "PASS",
+    "results": [
+      {
+        "name": "read-fresh-identical-briefs",
+        "status": "PASS",
+        "adaptations": [],
+        "disagreements": [],
+        "rows": 22
+      },
+      {
+        "name": "read-stale-record",
+        "status": "PASS",
+        "adaptations": [],
+        "disagreements": [],
+        "rows": 22
+      },
+      {
+        "name": "read-divergent-copy",
+        "status": "PASS",
+        "adaptations": [],
+        "disagreements": [],
+        "rows": 22
+      },
+      {
+        "name": "read-hobby",
+        "status": "PASS",
+        "adaptations": [],
+        "disagreements": [],
+        "rows": 22
+      },
+      {
+        "name": "read-unset-goal",
+        "status": "PASS",
+        "adaptations": [],
+        "disagreements": [],
+        "rows": 22
+      },
+      {
+        "name": "read-invalid-goal",
+        "status": "PASS",
+        "adaptations": [
+          {
+            "kind": "goal",
+            "reason": "Native validated configuration ignores an invalid enum instead of exposing it as unknown.",
+            "source": [
+              "goal",
+              "mystery",
+              "unknown",
+              "project.yaml"
+            ],
+            "native": [
+              "goal",
+              "-",
+              "unset"
+            ]
+          }
+        ],
+        "disagreements": [],
+        "rows": 22
+      },
+      {
+        "name": "read-local-goal-shadow",
+        "status": "PASS",
+        "adaptations": [
+          {
+            "kind": "goal",
+            "reason": "project.goal is project-wide; native resolution ignores forbidden personal overrides.",
+            "source": [
+              "goal",
+              "sell",
+              "set",
+              "project.local.yaml"
+            ],
+            "native": [
+              "goal",
+              "hobby",
+              "set",
+              "project.yaml"
+            ]
+          },
+          {
+            "kind": "dates",
+            "reason": "Date applicability follows that effective project goal.",
+            "source": [
+              "dates",
+              "asked"
+            ],
+            "native": [
+              "dates",
+              "not_asked"
+            ]
+          }
+        ],
+        "disagreements": [],
+        "rows": 22
+      },
+      {
+        "name": "read-past-dates-at-end",
+        "status": "PASS",
+        "adaptations": [],
+        "disagreements": [],
+        "rows": 25
+      },
+      {
+        "name": "read-dates-before-features",
+        "status": "PASS",
+        "adaptations": [],
+        "disagreements": [],
+        "rows": 25
+      },
+      {
+        "name": "read-target-freeze",
+        "status": "PASS",
+        "adaptations": [],
+        "disagreements": [],
+        "rows": 23
+      },
+      {
+        "name": "read-target-not-future",
+        "status": "PASS",
+        "adaptations": [],
+        "disagreements": [],
+        "rows": 23
+      },
+      {
+        "name": "read-project-engine-smoke",
+        "status": "PASS",
+        "adaptations": [],
+        "disagreements": [],
+        "rows": 21
+      },
+      {
+        "name": "read-project-command-override",
+        "status": "PASS",
+        "adaptations": [
+          {
+            "kind": "smoke",
+            "reason": "Native smoke honors the configured command before engine-table fallback.",
+            "source": [
+              "smoke",
+              "npm run smoke"
+            ],
+            "native": [
+              "smoke",
+              "node custom-smoke.mjs"
+            ]
+          }
+        ],
+        "disagreements": [],
+        "rows": 21
+      },
+      {
+        "name": "read-project-missing-smoke-script",
+        "status": "PASS",
+        "adaptations": [
+          {
+            "kind": "smoke",
+            "reason": "Native Web fallback checks that the package actually declares its smoke script.",
+            "source": [
+              "smoke",
+              "npm run smoke"
+            ],
+            "native": [
+              "smoke",
+              "none",
+              "Web engine default requires package.json scripts.smoke"
+            ]
+          }
+        ],
+        "disagreements": [],
+        "rows": 21
+      },
+      {
+        "name": "read-other-game-polish",
+        "status": "PASS",
+        "adaptations": [],
+        "disagreements": [],
+        "rows": 22
+      },
+      {
+        "name": "read-own-polish",
+        "status": "PASS",
+        "adaptations": [],
+        "disagreements": [],
+        "rows": 25
+      },
+      {
+        "name": "apply-cut-mark-dates-restore-1",
+        "status": "PASS",
+        "adaptations": [
+          {
+            "kind": "transaction backup",
+            "reason": "Native transactional IO preserves an exact preview-plan backup; source Bash has none. All other game files are compared literally.",
+            "paths": [
+              ".game-studio/backups/3777c886-16ae-4393-a79c-e7f619a429b8.json"
+            ]
+          }
+        ],
+        "disagreements": [],
+        "wrote": [
+          "design/game-brief.md",
+          "prototypes/tower/brief.md",
+          "production/epics/tower/story-002.md",
+          "production/epics/tower/story-003.md",
+          "production/epics/tower/story-004.md",
+          "design/polish-list.md"
+        ]
+      },
+      {
+        "name": "apply-cut-mark-dates-restore-2",
+        "status": "PASS",
+        "adaptations": [
+          {
+            "kind": "transaction backup",
+            "reason": "Native transactional IO preserves an exact preview-plan backup; source Bash has none. All other game files are compared literally.",
+            "paths": [
+              ".game-studio/backups/eb2827b8-5de7-48b3-bed4-caba9db26cce.json"
+            ]
+          }
+        ],
+        "disagreements": [],
+        "wrote": [
+          "design/game-brief.md",
+          "prototypes/tower/brief.md",
+          "production/epics/tower/story-002.md"
+        ]
+      },
+      {
+        "name": "apply-completed-built-cuts-restore-1",
+        "status": "PASS",
+        "adaptations": [
+          {
+            "kind": "transaction backup",
+            "reason": "Native transactional IO preserves an exact preview-plan backup; source Bash has none. All other game files are compared literally.",
+            "paths": [
+              ".game-studio/backups/72e4f6b4-947d-4e9d-ae73-a1ee45eb829b.json"
+            ]
+          }
+        ],
+        "disagreements": [],
+        "wrote": [
+          "design/game-brief.md",
+          "production/epics/tower/story-001.md",
+          "production/epics/tower/story-002.md",
+          "production/epics/tower/story-003.md",
+          "production/epics/tower/story-004.md"
+        ]
+      },
+      {
+        "name": "apply-completed-built-cuts-restore-2",
+        "status": "PASS",
+        "adaptations": [
+          {
+            "kind": "transaction backup",
+            "reason": "Native transactional IO preserves an exact preview-plan backup; source Bash has none. All other game files are compared literally.",
+            "paths": [
+              ".game-studio/backups/63c21b45-df2e-4b99-9829-d76acd58b41d.json"
+            ]
+          }
+        ],
+        "disagreements": [],
+        "wrote": [
+          "design/game-brief.md",
+          "production/epics/tower/story-001.md",
+          "production/epics/tower/story-003.md"
+        ]
+      },
+      {
+        "name": "apply-polish-preservation-1",
+        "status": "PASS",
+        "adaptations": [
+          {
+            "kind": "transaction backup",
+            "reason": "Native transactional IO preserves an exact preview-plan backup; source Bash has none. All other game files are compared literally.",
+            "paths": [
+              ".game-studio/backups/ec56b720-1678-46ef-beb2-78470238b66d.json"
+            ]
+          }
+        ],
+        "disagreements": [],
+        "wrote": [
+          "design/polish-list.md"
+        ]
+      },
+      {
+        "name": "apply-polish-preservation-2",
+        "status": "PASS",
+        "adaptations": [
+          {
+            "kind": "transaction backup",
+            "reason": "Native transactional IO preserves an exact preview-plan backup; source Bash has none. All other game files are compared literally.",
+            "paths": []
+          }
+        ],
+        "disagreements": [],
+        "wrote": []
+      },
+      {
+        "name": "apply-date-insert-move-1",
+        "status": "PASS",
+        "adaptations": [
+          {
+            "kind": "transaction backup",
+            "reason": "Native transactional IO preserves an exact preview-plan backup; source Bash has none. All other game files are compared literally.",
+            "paths": [
+              ".game-studio/backups/22148744-72e1-4cbe-aded-fc5352deab85.json"
+            ]
+          }
+        ],
+        "disagreements": [],
+        "wrote": [
+          "design/game-brief.md"
+        ]
+      },
+      {
+        "name": "apply-date-insert-move-2",
+        "status": "PASS",
+        "adaptations": [
+          {
+            "kind": "transaction backup",
+            "reason": "Native transactional IO preserves an exact preview-plan backup; source Bash has none. All other game files are compared literally.",
+            "paths": [
+              ".game-studio/backups/4e711246-394c-48de-a20a-2c946d28bcf2.json"
+            ]
+          }
+        ],
+        "disagreements": [],
+        "wrote": [
+          "design/game-brief.md"
+        ]
+      },
+      {
+        "name": "apply-raw-features-mark-1",
+        "status": "PASS",
+        "adaptations": [
+          {
+            "kind": "transaction backup",
+            "reason": "Native transactional IO preserves an exact preview-plan backup; source Bash has none. All other game files are compared literally.",
+            "paths": [
+              ".game-studio/backups/01dd77cb-6811-4041-a031-dc6a538580e4.json"
+            ]
+          }
+        ],
+        "disagreements": [],
+        "wrote": [
+          "design/game-brief.md"
+        ]
+      },
+      {
+        "name": "apply-crlf-1",
+        "status": "PASS",
+        "adaptations": [
+          {
+            "kind": "transaction backup",
+            "reason": "Native transactional IO preserves an exact preview-plan backup; source Bash has none. All other game files are compared literally.",
+            "paths": [
+              ".game-studio/backups/a3762151-c178-42db-8641-e7a4bbc9a4b7.json"
+            ]
+          }
+        ],
+        "disagreements": [],
+        "wrote": [
+          "design/game-brief.md",
+          "production/epics/tower/story-002.md",
+          "production/epics/tower/story-003.md",
+          "production/epics/tower/story-004.md",
+          "design/polish-list.md"
+        ]
+      }
+    ]
+  },
+  "preservationFixes": [
+    "Already-built mark preserves checkbox-like body text",
+    "Story and polish HTML examples are not live records",
+    "Restore matches the complete inline-code item and rejects shorter-prefix matches",
+    "Only canonical brief and one identical prototype copy are accepted as brief targets",
+    "Duplicate restoration is rejected"
+  ],
+  "developmentFailures": [
+    {
+      "finding": "Command effect project-write was not an allowed schema value",
+      "resolution": "Use existing write effect; build passes"
+    },
+    {
+      "finding": "First source comparison included native transaction backups in literal Bash tree equality",
+      "resolution": "Retain initial report; separately verify new backups exactly match preview plans, retain existing backups and reject unexpected transaction files; compare all game files literally except explicit branding"
+    },
+    {
+      "finding": "Content validator interpreted dotted angle-bracket request placeholders as shell redirection; first package run stopped at content validation",
+      "resolution": "Use cut-request.json in both executable examples; content validation passes"
+    }
+  ],
+  "logs": [
+    "/tmp/game-studio-cut-tests.log",
+    "/tmp/game-studio-cut-build-final.log",
+    "/tmp/game-studio-cut-content.log",
+    "/tmp/game-studio-cut-content-final.log",
+    "/tmp/game-studio-cut-pack.log",
+    "/tmp/game-studio-cut-pack-final.log",
+    "/private/var/folders/9c/15n4n4352453j0stxgkrlkkr0000gn/T/game-studio-cut-parity-yjjCrq/parity.json",
+    "/private/var/folders/9c/15n4n4352453j0stxgkrlkkr0000gn/T/game-studio-cut-parity-GPubaB/parity.json"
+  ],
+  "limits": [
+    "All eight retained workflow cases are mapped, not claimed natively executed",
+    "No complete integrated core suite or Windows/desktop acceptance claimed",
+    "Reading and applying document changes do not assess gameplay quality or authorize gameplay deletion",
+    "Full original feature scope and B/C acceptance remain open"
+  ]
+}

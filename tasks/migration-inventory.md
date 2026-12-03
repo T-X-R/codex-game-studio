@@ -1,6 +1,6 @@
 # Migration inventory for Codex Game Studio
 
-Status: Proposed dispositions; every item is unimplemented and unverified. Baseline: upstream 1.3.0, `abc0de7`, inspected 2026-11-11. This inventory records source identity and intended destination; it does not assert behavioral equivalence. See [the main proposal](plan.md) and [implementation tasks](todo.md).
+Status: Retained source identities and intended dispositions. Baseline: upstream 1.3.0, `abc0de7`, inspected 2026-11-11. This inventory does not assert behavioral equivalence or current implementation status. Current workflow/role declarations are in [catalog v3](../studio-tests/catalog.yaml), with acceptance evidence and remaining work in [implementation tasks](todo.md). See [the main proposal](plan.md).
 
 ## Coverage totals
 
@@ -16,6 +16,13 @@ Status: Proposed dispositions; every item is unimplemented and unverified. Basel
 ## Skill migration checklist
 
 All retained Skills receive the prefix `game-studio-`. Category comes from the corresponding behavioral specification. Every retained entry requires a Codex trigger/negative-trigger case, explicit configuration resolution, correct command/role calls, appropriate guided-mode behavior, valid references, and one recorded live scenario. The task list uses S001–S078 to refer to these rows.
+
+Execution timing follows the [2026-12-03 plan revision](plan.md#execution-revision-agreed-on-2026-12-03):
+complete every implementation and its source/reference review in A; run integrated
+core checks in B; close missing representative live and relevant risk coverage in C.
+These source tables define capability scope, not a requirement to exhaust every
+domain test before implementing the next item. Keep implementation readiness
+separate from final acceptance; do not alter source rows or counts to fit results.
 
 | ID | Source Skill | Category | Proposed Codex target | Behavioral specification |
 | --- | --- | --- | --- | --- |
@@ -188,20 +195,20 @@ Only registrations in `.claude/settings.json` count as active source bindings. T
 | [adr-dep-graph.sh](../.claude/scripts/adr-dep-graph.sh) | `design-records` | Retain capability as a CLI-backed operation or bundled internal helper; preserve registry and review provenance. |
 | [adr-status.sh](../.claude/scripts/adr-status.sh) | `design-records` | Retain capability as a CLI-backed operation or bundled internal helper; preserve registry and review provenance. |
 | [agent-check.sh](../.claude/scripts/agent-check.sh) | `validation` | Reuse validation intent; rewrite Claude metadata/payload assumptions and expose through check or private validators. |
-| [artifact-check.sh](../.claude/scripts/artifact-check.sh) | `validation` | Reuse validation intent; rewrite Claude metadata/payload assumptions and expose through check or private validators. |
-| [asset-scan.sh](../.claude/scripts/asset-scan.sh) | `validation` | Reuse validation intent; rewrite Claude metadata/payload assumptions and expose through check or private validators. |
-| [bug-stats.sh](../.claude/scripts/bug-stats.sh) | `project-state` | Port filesystem/configuration operations to CLI core; preserve precedence and observed state. |
-| [code-markers.sh](../.claude/scripts/code-markers.sh) | `validation` | Reuse validation intent; rewrite Claude metadata/payload assumptions and expose through check or private validators. |
+| [artifact-check.sh](../.claude/scripts/artifact-check.sh) | `validation` | Implemented as `check --kind artifacts` with the packaged workflow catalog; see [contract](../docs/artifact-check.md). Legacy/new observations and packed execution pass; workflow consumers remain open. |
+| [asset-scan.sh](../.claude/scripts/asset-scan.sh) | `validation` | Implemented as `check --kind assets`; measurements, budgets and scoped reference observations with explicit unavailable states. [Contract](../docs/asset-scanning.md), [focused/parity/package evidence](../docs/evidence/asset-release-unreal-content-2026-12-03.json); native/platform acceptance remains B/C. |
+| [bug-stats.sh](../.claude/scripts/bug-stats.sh) | `project-state` | Implemented as read-only `bug stats`; first-field/status/count/date semantics preserved with explicit missing paths. See [contract](../docs/bug-statistics.md) and [parity/package evidence](../docs/evidence/bug-statistics-2026-12-03.json). Release-checklist consumes observations; broader workflow and platform acceptance remains open. |
+| [code-markers.sh](../.claude/scripts/code-markers.sh) | `validation` | Implemented as read-only `check --kind markers`; source observations, repeated exclusions and effective code roots. [Contract](../docs/code-markers.md), [focused/parity/package evidence](../docs/evidence/code-markers-2026-12-03.json); remaining platform/native acceptance in B/C. |
 | [compat-inventory.sh](../.claude/scripts/compat-inventory.sh) | `validation` | Reuse validation intent; rewrite Claude metadata/payload assumptions and expose through check or private validators. |
 | [config-set.sh](../.claude/scripts/config-set.sh) | `project-state` | Port filesystem/configuration operations to CLI core; preserve precedence and observed state. |
 | [content-count.sh](../.claude/scripts/content-count.sh) | `validation` | Reuse validation intent; rewrite Claude metadata/payload assumptions and expose through check or private validators. |
-| [cut-apply.sh](../.claude/scripts/cut-apply.sh) | `design-records` | Retain capability as a CLI-backed operation or bundled internal helper; preserve registry and review provenance. |
-| [cut-read.sh](../.claude/scripts/cut-read.sh) | `design-records` | Retain capability as a CLI-backed operation or bundled internal helper; preserve registry and review provenance. |
-| [debt-register.sh](../.claude/scripts/debt-register.sh) | `project-state` | Port filesystem/configuration operations to CLI core; preserve precedence and observed state. |
+| [cut-apply.sh](../.claude/scripts/cut-apply.sh) | `design-records` | Implemented as portable `cut apply`: explicit preview/hash, brief/story/polish transaction and documented preservation fixes; see [contract](../docs/scope-cuts.md). Native workflow acceptance remains open. |
+| [cut-read.sh](../.claude/scripts/cut-read.sh) | `design-records` | Implemented as portable `cut read`: ordered source observations with canonical goal/smoke resolution; see [contract](../docs/scope-cuts.md). Native workflow acceptance remains open. |
+| [debt-register.sh](../.claude/scripts/debt-register.sh) | `project-state` | Implemented as `debt score/stats/match`, with existing registry next-ID helper; preserve arithmetic, row provenance and diagnostics. See [contract](../docs/debt-and-flakiness.md); native workflow/platform acceptance remains open. |
 | [door-in.sh](../.claude/scripts/door-in.sh) | `game-operations` | Retain gameplay behavior and evidence contracts; make project root and packaged resource paths explicit. |
 | [engine-row.awk](../.claude/scripts/engine-row.awk) | `host-and-config-adapters` | Replace host/parsing coupling; preserve supported legacy config migration as an explicit command path. |
-| [flaky-stats.sh](../.claude/scripts/flaky-stats.sh) | `project-state` | Port filesystem/configuration operations to CLI core; preserve precedence and observed state. |
-| [game-read.sh](../.claude/scripts/game-read.sh) | `design-records` | Retain capability as a CLI-backed operation or bundled internal helper; preserve registry and review provenance. |
+| [flaky-stats.sh](../.claude/scripts/flaky-stats.sh) | `project-state` | Implemented as `flakiness stats`: four formats, ordered occurrences, exact tiers and explicit no-result diagnostics. See [contract](../docs/debt-and-flakiness.md); independent-run verification and native acceptance remain workflow duties. |
+| [game-read.sh](../.claude/scripts/game-read.sh) | `design-records` | Implemented as `game read`: ordered HTML/script observations, one-level imports, explicit unread coverage and no execution/network. See [contract](../docs/game-source-reading.md); native consuming-workflow acceptance remains open. |
 | [gdd-structure-check.sh](../.claude/scripts/gdd-structure-check.sh) | `validation` | Reuse validation intent; rewrite Claude metadata/payload assumptions and expose through check or private validators. |
 | [godot-parse-check.gd](../.claude/scripts/godot-parse-check.gd) | `engine-tests` | Retain engine-specific semantics; wrap execution/timeouts/results with declared dependencies. |
 | [hook-input.sh](../.claude/scripts/hook-input.sh) | `host-and-config-adapters` | Replace host/parsing coupling; preserve supported legacy config migration as an explicit command path. |
@@ -209,7 +216,7 @@ Only registrations in `.claude/settings.json` count as active source bindings. T
 | [itch-zip.sh](../.claude/scripts/itch-zip.sh) | `game-operations` | Retain gameplay behavior and evidence contracts; make project root and packaged resource paths explicit. |
 | [json-flat.awk](../.claude/scripts/json-flat.awk) | `host-and-config-adapters` | Replace host/parsing coupling; preserve supported legacy config migration as an explicit command path. |
 | [md-section.sh](../.claude/scripts/md-section.sh) | `design-records` | Retain capability as a CLI-backed operation or bundled internal helper; preserve registry and review provenance. |
-| [migrate-v1-config.sh](../.claude/scripts/migrate-v1-config.sh) | `host-and-config-adapters` | Replace host/parsing coupling; preserve supported legacy config migration as an explicit command path. |
+| [migrate-v1-config.sh](../.claude/scripts/migrate-v1-config.sh) | `host-and-config-adapters` | Implemented as explicit `config migrate` preview/conversion and separate `--finalize`, with guarded configuration/report writes and attach preflight. [Contract](../docs/config-migration.md); source comparisons and focused/package evidence remain separate from native adoption acceptance. |
 | [one-shot-check.sh](../.claude/scripts/one-shot-check.sh) | `game-operations` | Retain gameplay behavior and evidence contracts; make project root and packaged resource paths explicit. |
 | [one-shot-driver.js](../.claude/scripts/one-shot-driver.js) | `game-operations` | Retain gameplay behavior and evidence contracts; make project root and packaged resource paths explicit. |
 | [one-shot-grow.sh](../.claude/scripts/one-shot-grow.sh) | `game-operations` | Retain gameplay behavior and evidence contracts; make project root and packaged resource paths explicit. |
@@ -225,7 +232,7 @@ Only registrations in `.claude/settings.json` count as active source bindings. T
 | [references-save.sh](../.claude/scripts/references-save.sh) | `design-records` | Retain capability as a CLI-backed operation or bundled internal helper; preserve registry and review provenance. |
 | [registry.sh](../.claude/scripts/registry.sh) | `design-records` | Retain capability as a CLI-backed operation or bundled internal helper; preserve registry and review provenance. |
 | [review-receipts.sh](../.claude/scripts/review-receipts.sh) | `design-records` | Retain capability as a CLI-backed operation or bundled internal helper; preserve registry and review provenance. |
-| [review-scope.sh](../.claude/scripts/review-scope.sh) | `design-records` | Retain capability as a CLI-backed operation or bundled internal helper; preserve registry and review provenance. |
+| [review-scope.sh](../.claude/scripts/review-scope.sh) | `design-records` | Implemented as read-only `review scope`; Git/mtime/full provenance, current changed GDDs and declared dependencies. [Contract](../docs/review-scope.md), [focused/parity/package evidence](../docs/evidence/review-scope-2026-12-03.json); consuming workflow/native acceptance remains open. |
 | [rotate-session-state.sh](../.claude/scripts/rotate-session-state.sh) | `project-state` | Port filesystem/configuration operations to CLI core; preserve precedence and observed state. |
 | [session-state.sh](../.claude/scripts/session-state.sh) | `project-state` | Port filesystem/configuration operations to CLI core; preserve precedence and observed state. |
 | [set-stage.sh](../.claude/scripts/set-stage.sh) | `project-state` | Port filesystem/configuration operations to CLI core; preserve precedence and observed state. |
@@ -235,14 +242,14 @@ Only registrations in `.claude/settings.json` count as active source bindings. T
 | [test-run.sh](../.claude/scripts/test-run.sh) | `engine-tests` | Retain engine-specific semantics; wrap execution/timeouts/results with declared dependencies. |
 | [test-scaffold.sh](../.claude/scripts/test-scaffold.sh) | `engine-tests` | Retain engine-specific semantics; wrap execution/timeouts/results with declared dependencies. |
 | [vendor-three.sh](../.claude/scripts/vendor-three.sh) | `game-operations` | Retain gameplay behavior and evidence contracts; make project root and packaged resource paths explicit. |
-| [web-detect.sh](../.claude/scripts/web-detect.sh) | `game-operations` | Retain gameplay behavior and evidence contracts; make project root and packaged resource paths explicit. |
+| [web-detect.sh](../.claude/scripts/web-detect.sh) | `game-operations` | Ported to `studio/scripts/web-detect.mjs` and `toolkit/src/web-detect.ts`; read-only bounded observations preserve package/script/root/toolchain coverage and separate declared from resolved versions. See `studio-tests/helpers/web-detect-codex.md`; complete S051 workflow acceptance remains separate. |
 | [web-scaffold.sh](../.claude/scripts/web-scaffold.sh) | `game-operations` | Retain gameplay behavior and evidence contracts; make project root and packaged resource paths explicit. |
 | [write-guard.sh](../.claude/scripts/write-guard.sh) | `validation` | Reuse validation intent; rewrite Claude metadata/payload assumptions and expose through check or private validators. |
 | [yaml-get.awk](../.claude/scripts/yaml-get.awk) | `host-and-config-adapters` | Replace host/parsing coupling; preserve supported legacy config migration as an explicit command path. |
 
 ## Scoped rules
 
-Rules move to `studio/rules/` with an applicability index. Skills load the relevant rules for the actual engine/code paths. Use nested AGENTS guidance only where Codex discovery semantics have been verified; renaming a glob rule does not reproduce automatic loading.
+All 14 rules are implemented in `studio/rules/` with an applicability index. The managed AGENTS template directs explicit loading for actual engine/code paths and child-task handoffs. Representative native application remains B/C; renaming a glob rule does not reproduce automatic loading.
 
 | Source | Applicable work | Required verification |
 | --- | --- | --- |

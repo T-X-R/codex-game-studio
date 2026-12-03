@@ -6,10 +6,18 @@ import { atomicWrite, canonicalRoot, hash, readText, safePath } from './files.js
 const manifestPath = '.game-studio/install.json';
 interface OwnedFile { hash: string; original: string | null }
 interface Manifest { schemaVersion: 1; version: string; files: Record<string, OwnedFile> }
-export interface Change { path: string; before: string | null; after: string | null }
+export interface Change { path: string; before: string | null; after: string | null; encoding?: 'base64' }
 export interface InstallPlan { project: string; version: string; changes: Change[] }
 
-async function loadManifest(root: string): Promise<{ manifest: Manifest; content: string | null }> {
+function bytes(change: Change, value: string | null) {
+  if (change.encoding !== undefined && change.encoding !== 'base64') throw new StudioError('INVALID_INSTALLATION', 'Unsupported transaction encoding', 4);
+  if (value === null || change.encoding === undefined) return value;
+  const decoded = Buffer.from(value, 'base64');
+  if (decoded.toString('base64') !== value) throw new StudioError('INVALID_INSTALLATION', 'Invalid base64 in transaction', 4);
+  return decoded;
+}
+
+export async function loadManifest(root: string): Promise<{ manifest: Manifest; content: string | null }> {
   const content = await readText(await safePath(root, manifestPath));
   if (content === null) return { manifest: { schemaVersion: 1, version: '', files: {} }, content };
   try {
@@ -29,7 +37,7 @@ async function loadManifest(root: string): Promise<{ manifest: Manifest; content
 }
 
 export async function planInstall(rootInput: string, files: Record<string, string>, version: string,
-  merges: Record<string, string> = {}): Promise<InstallPlan> {
+  merges: Record<string, string> = {}, retire: string[] = []): Promise<InstallPlan> {
   const project = await canonicalRoot(rootInput);
   const { manifest, content } = await loadManifest(project);
   const next: Manifest = { schemaVersion: 1, version, files: { ...manifest.files } };
@@ -46,6 +54,15 @@ export async function planInstall(rootInput: string, files: Record<string, strin
     if (!owned && before === after) continue;
     next.files[path] = { hash: hash(after), original: owned ? owned.original : before };
     if (before !== after) changes.push({ path, before, after });
+  }
+  for (const path of retire) {
+    if (Object.hasOwn(files, path)) throw new StudioError('INVALID_ARGUMENT', `Cannot replace and retire ${path}`);
+    const owned = Object.hasOwn(manifest.files, path) ? manifest.files[path] : undefined;
+    if (!owned) throw new StudioError('FILE_CONFLICT', `Cannot retire unowned file: ${path}`, 4);
+    const before = await readText(await safePath(project, path));
+    if (before === null || hash(before) !== owned.hash) throw new StudioError('FILE_CONFLICT', `Managed file changed: ${path}`, 4);
+    changes.push({ path, before, after: owned.original });
+    delete next.files[path];
   }
   const after = `${JSON.stringify(next, null, 2)}\n`;
   if (after !== content) changes.push({ path: manifestPath, before: content, after });
@@ -67,7 +84,8 @@ export async function planDetach(rootInput: string): Promise<InstallPlan> {
 
 async function verify(root: string, changes: Change[]): Promise<void> {
   for (const change of changes) {
-    const content = await readText(await safePath(root, change.path));
+    bytes(change, change.before); bytes(change, change.after);
+    const content = await readText(await safePath(root, change.path), change.encoding);
     if (content !== change.before) throw new StudioError('FILE_CONFLICT', `File changed since planning: ${change.path}`, 4);
   }
 }
@@ -75,41 +93,48 @@ async function verify(root: string, changes: Change[]): Promise<void> {
 export function describePlan(plan: InstallPlan) {
   return { project: plan.project, version: plan.version, changes: plan.changes.map(change => ({
     path: change.path, action: change.after === null ? 'restore-or-remove' : change.before === null ? 'create' : 'update',
-    beforeHash: change.before === null ? null : hash(change.before),
-    afterHash: change.after === null ? null : hash(change.after),
+    beforeHash: change.before === null ? null : hash(bytes(change, change.before)!),
+    afterHash: change.after === null ? null : hash(bytes(change, change.after)!),
   })) };
+}
+
+/** Share the installation lock with explicit runtime restore; never run npm during activation. */
+export async function lockInstallation(project: string) {
+  const state = await safePath(project, '.game-studio');
+  await mkdir(state, { recursive: true });
+  const path = await safePath(project, '.game-studio/install.lock');
+  let lock;
+  try { lock = await open(path, 'wx', 0o600); }
+  catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'EEXIST') throw new StudioError('INSTALL_LOCKED', 'Another installation or interrupted transaction requires attention', 4);
+    throw error;
+  }
+  try {
+    await lock.writeFile(String(process.pid));
+    if (await readText(await safePath(project, '.game-studio/recovery.lock')) !== null) throw new StudioError('INSTALL_LOCKED', 'Installation recovery is running; wait for it to finish', 4);
+    if (await readText(await safePath(project, '.game-studio/transaction.json')) !== null) throw new StudioError('RECOVERY_REQUIRED', 'An interrupted installation journal must be recovered before applying changes', 4);
+  } catch (error) { await lock.close(); await unlink(path); throw error; }
+  return async (keep = false) => { await lock.close(); if (!keep) await unlink(path); };
 }
 
 export async function applyInstall(plan: InstallPlan): Promise<void> {
   if (plan.changes.length === 0) return;
   await verify(plan.project, plan.changes);
-  const state = await safePath(plan.project, '.game-studio');
-  await mkdir(state, { recursive: true });
-  const lockPath = await safePath(plan.project, '.game-studio/install.lock');
+  const release = await lockInstallation(plan.project);
   const journalPath = await safePath(plan.project, '.game-studio/transaction.json');
-  let lock;
-  try { lock = await open(lockPath, 'wx', 0o600); }
-  catch (error) {
-    if ((error as NodeJS.ErrnoException).code === 'EEXIST') throw new StudioError('INSTALL_LOCKED', 'Another installation or interrupted transaction requires attention', 4);
-    throw error;
-  }
   const applied: Change[] = [];
   let keepLock = false;
   let journalWritten = false;
   try {
-    await lock.writeFile(String(process.pid));
-    if (await readText(await safePath(plan.project, '.game-studio/recovery.lock')) !== null) {
-      throw new StudioError('INSTALL_LOCKED', 'Installation recovery is running; wait for it to finish', 4);
-    }
-    if (await readText(journalPath) !== null) throw new StudioError('RECOVERY_REQUIRED', 'An interrupted installation journal must be recovered before applying changes', 4);
     await verify(plan.project, plan.changes);
-    await atomicWrite(journalPath, `${JSON.stringify(plan)}\n`);
+    await atomicWrite(journalPath, `${JSON.stringify(plan)}\n`, 0o600);
     journalWritten = true;
     const backup = await safePath(plan.project, `.game-studio/backups/${randomUUID()}.json`);
-    await atomicWrite(backup, `${JSON.stringify(plan)}\n`);
+    await atomicWrite(backup, `${JSON.stringify(plan)}\n`, 0o600);
     for (const change of plan.changes) {
       await verify(plan.project, [change]);
-      await atomicWrite(await safePath(plan.project, change.path), change.after);
+      if (change.before === change.after) continue;
+      await atomicWrite(await safePath(plan.project, change.path), bytes(change, change.after));
       applied.push(change);
     }
     await unlink(journalPath);
@@ -117,16 +142,15 @@ export async function applyInstall(plan: InstallPlan): Promise<void> {
     for (const change of applied.reverse()) {
       try {
         const path = await safePath(plan.project, change.path);
-        if (await readText(path) !== change.after) throw new Error('Concurrent change during rollback');
-        await atomicWrite(path, change.before);
+        if (await readText(path, change.encoding) !== change.after) throw new Error('Concurrent change during rollback');
+        await atomicWrite(path, bytes(change, change.before));
       } catch { keepLock = true; }
     }
     if (!keepLock && journalWritten) await unlink(journalPath).catch(() => {});
     if (keepLock) throw new StudioError('RECOVERY_REQUIRED', 'Installation failed and rollback encountered a conflict; preserve the journal and backups', 4);
     throw error;
   } finally {
-    await lock.close();
-    if (!keepLock) await unlink(lockPath);
+    await release(keepLock);
   }
 }
 
@@ -161,10 +185,11 @@ export async function recoverInstall(rootInput: string, dryRun = false): Promise
         throw new StudioError('INVALID_INSTALLATION', 'Invalid transaction change', 4);
       }
       paths.add(change.path);
-      const current = await readText(await safePath(project, change.path));
+      bytes(change, change.before); bytes(change, change.after);
+      const current = await readText(await safePath(project, change.path), change.encoding);
       if (current === change.before) continue;
       if (current !== change.after) throw new StudioError('FILE_CONFLICT', `Recovery would overwrite changes to ${change.path}`, 4);
-      changes.unshift({ path: change.path, before: current, after: change.before });
+      changes.unshift({ ...change, before: current, after: change.before });
     }
   }
   const recovery = { project, version, changes };
@@ -185,7 +210,7 @@ export async function recoverInstall(rootInput: string, dryRun = false): Promise
     await verify(project, changes);
     for (const change of changes) {
       await verify(project, [change]);
-      await atomicWrite(await safePath(project, change.path), change.after);
+      await atomicWrite(await safePath(project, change.path), bytes(change, change.after));
     }
     if (content !== null) await unlink(journalPath);
     if (lock !== null) await unlink(lockPath);

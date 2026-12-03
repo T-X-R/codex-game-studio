@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-03",
+  "baseRevision": "b7ac4ef",
+  "scope": "T22 review-scope.sh read-only CLI replacement",
+  "status": "implementation complete; consuming workflow and platform/native acceptance pending",
+  "runtime": "Node.js v24.22.3 on macOS arm64",
+  "contract": "review scope --project ROOT reports current system GDDs, latest prior report, Git/mtime/full basis, changed files and declared dependencies; qualityAssessed:false",
+  "checks": [
+    {
+      "command": "build and lint:content",
+      "result": "PASS"
+    },
+    {
+      "command": "node --test toolkit/test/review-scope.test.mjs toolkit/test/cli.test.mjs",
+      "tests": 11,
+      "failures": 0,
+      "skips": 0,
+      "result": "PASS"
+    },
+    {
+      "command": "node toolkit/test/review-scope-parity.mjs",
+      "result": "PASS",
+      "comparisons": [
+        {
+          "basis": "git",
+          "gdds": 3,
+          "dependencies": 3
+        },
+        {
+          "basis": "mtime",
+          "gdds": 3,
+          "dependencies": 3
+        },
+        {
+          "basis": "full",
+          "gdds": 4,
+          "dependencies": 0
+        }
+      ]
+    },
+    {
+      "command": "npm --prefix toolkit run test:pack",
+      "result": "PASS after fixture correction",
+      "assertions": "Installed command observes new GDD, preserves its bytes and source full-scope behavior; actual archive lifecycle completes"
+    }
+  ],
+  "retainedFailure": {
+    "where": "packed-smoke.mjs empty-GDD assertion after added review-scope case",
+    "result": "Missing expected exception",
+    "cause": "New scope-example.md synthetic fixture remained in shared temporary game, so later no-GDD condition was false",
+    "fix": "Remove only the synthetic scope-example.md after asserting its preservation",
+    "recheck": "Same full packed smoke passes; production helper unchanged"
+  },
+  "limits": [
+    "mtime explicitly warns and cannot prove historical diff",
+    "Known-baseline read/output failure returns not_assessed/exit3/changed:null",
+    "No recursive dependency expansion, content review, deletion analysis or live workflow acceptance",
+    "No native Windows evidence claimed"
+  ]
+}

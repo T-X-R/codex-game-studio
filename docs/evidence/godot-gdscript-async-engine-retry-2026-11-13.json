@@ -1,0 +1,107 @@
+{
+  "date": "2026-11-13",
+  "status": "selected terminal cleanup PASS; early-exit residue retained",
+  "scope": "Actual new async artifact on real Godot4.7.2 with original functional harness and independent bounded lifecycle observations.",
+  "artifactSha256": "d498b66dceaeb3baaaab17a742e333bae019d0559b93c84061d69ae173320a89",
+  "engineSha256": "c7cccbf8fb143e34e02fd6521e09be2c2b974f0d5db080b19071c9c570718ccf",
+  "evidence": {
+    "manifest": {
+      "path": "/private/tmp/game-studio-a015-async-retry-ruj8fa_k/manifest.json",
+      "sha256": "7e6935a4a2886be0e18a1fb2e11c9d975c39b651dd77fc887881e858705322bb"
+    },
+    "authorReview": {
+      "path": "/private/tmp/game-studio-a015-async-retry-ruj8fa_k/review.md",
+      "sha256": "24ec7bc019b92ea61fbdfcf3f73eef8c3f451700462e74c41db6d1ef96175c6c"
+    },
+    "rootReview": {
+      "path": "/private/tmp/game-studio-a015-async-engine-root-review.md",
+      "sha256": "5c63a7d7f5f76a4985046293ea422bd8b21b1affb5c8a0a4af0c70ce683dcdb7"
+    }
+  },
+  "rootVerifiedFiles": 292,
+  "runs": [
+    {
+      "name": "async",
+      "session": 42810,
+      "terminal": true,
+      "importExit": 0,
+      "runtimeExit": 0,
+      "timeout": false,
+      "runtimeSeconds": 1.706622916040942,
+      "assertionCount": 10,
+      "failedAssertions": 0,
+      "exitLeakCount": 1
+    },
+    {
+      "name": "cleanup-observer",
+      "session": 70492,
+      "terminal": true,
+      "importExit": 0,
+      "runtimeExit": 0,
+      "timeout": false,
+      "runtimeSeconds": 2.1678814159240574,
+      "assertionCount": 17,
+      "failedAssertions": 0,
+      "exitLeakCount": 0
+    },
+    {
+      "name": "getter-counter",
+      "session": 58877,
+      "terminal": true,
+      "importExit": 0,
+      "runtimeExit": 0,
+      "timeout": false,
+      "runtimeSeconds": 2.266194583149627,
+      "assertionCount": 17,
+      "failedAssertions": 0,
+      "exitLeakCount": 0
+    },
+    {
+      "name": "exit-window",
+      "session": 59950,
+      "terminal": true,
+      "importExit": 0,
+      "runtimeExit": 0,
+      "timeout": false,
+      "runtimeSeconds": 1.518312541069463,
+      "assertionCount": 10,
+      "failedAssertions": 0,
+      "exitLeakCount": 0
+    },
+    {
+      "name": "cleanup-negative",
+      "session": 89253,
+      "terminal": true,
+      "importExit": 0,
+      "runtimeExit": 1,
+      "timeout": false,
+      "runtimeSeconds": 36.74590074992739,
+      "assertionCount": 15,
+      "failedAssertions": 9,
+      "exitLeakCount": 7
+    }
+  ],
+  "boundary": {
+    "functional": "Original ten assertions pass on actual success, failed inputs, frame yielding, destination deletion and loader deletion without late spawn.",
+    "cleanup": "Unchanged product: seven collectors each complete after request removal and are actually freed; seventeen total assertions pass, zero observed exit residue.",
+    "observationWindow": "Destination cancellation can signal immediately while resource loading continues; observer allows at most600 frames to observe terminal collection/free. This run needed73 extra frames.",
+    "originalFailure": "Original unchanged-harness run retains one unidentified ObjectDB exit residue. Another original-window run observed zero; timing variability does not erase the first or guarantee early app shutdown.",
+    "exactOnce": "One observed completion after request removal plus single terminal getter source path support the exercised scope. Logging-only diagnostic additionally sees7 accepted->7 terminal getters,4 LOADED/3 FAILED; instrumentation can affect timing and is supplemental."
+  },
+  "negativeControl": {
+    "change": "Separate test-only source replaces terminal getter with null; observer byte-identical.",
+    "runtimeExit": 1,
+    "failedCleanupAssertions": 7,
+    "otherFunctionalFailures": 2,
+    "leakedRefCounted": 7,
+    "timeout": false,
+    "note": "Only outer watchdog expanded to6000frames/65sec so all seven unchanged600-frame bounds can expire; actual36.75sec natural completion."
+  },
+  "preservation": "Original five-object failure, new one-object observation, all fixture/native inputs, actual product and raw expected load errors retained. No original code repaired during verification.",
+  "pending": [
+    "Whole-app shutdown before accepted work reaches terminal",
+    "Rejected/INVALID/unowned start paths and arbitrary external interference",
+    "Simultaneous same-path operations and reentrant instantiation effects",
+    "Whole-game/platform/performance and full-role acceptance"
+  ]
+}

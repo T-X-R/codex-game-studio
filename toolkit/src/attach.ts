@@ -1,4 +1,4 @@
-import { readdir } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { basename } from 'node:path';
 import { stringify } from 'yaml';
 import { StudioError } from './contract.js';
@@ -8,28 +8,10 @@ import { metadata } from './metadata.js';
 import { runtimeFiles, inspectRuntime } from './runtime.js';
 import { resourceFiles, resourcePath } from './resources.js';
 import { readConfig } from './config.js';
+import { exists } from './project.js';
+import { planConfigMigration } from './config-migrate.js';
 
-const pointer = `<!-- game-studio:start -->
-## Codex Game Studio
-
-Run toolkit operations from this directory with \`node .game-studio/run.cjs\`.
-Use \`--help\` for the installed command set. If the runtime is missing, run
-\`game-studio restore --project .\` explicitly; no command downloads it implicitly.
-Read installed \`.agents/skills/game-studio-*/SKILL.md\` for the relevant workflow.
-Use \`resource path studio/docs/integration.md\` for shared collaboration guidance.
-Respect existing project instructions and the user's confirmed scope. In guided
-mode, continue implementation and verification without per-file approvals.
-<!-- game-studio:end -->`;
-const ignores = `# game-studio:start
-.game-studio/node_modules/
-.game-studio/backups/
-.game-studio/cache/
-.game-studio/*.lock
-.game-studio/transaction.json
-project.local.yaml
-# game-studio:end`;
-
-function appendBlock(before: string | null, block: string, start: string, end: string) {
+export function appendBlock(before: string | null, block: string, start: string, end: string) {
   if (before?.includes(start)) {
     if (before.split(start).length !== 2 || before.split(end).length !== 2 || before.indexOf(end) < before.indexOf(start)) {
       throw new StudioError('FILE_CONFLICT', 'Malformed or duplicate managed integration markers', 4);
@@ -55,11 +37,19 @@ export async function planAttach(rootInput: string, options: { initialize?: bool
     if (!engine) throw new StudioError('NEEDS_INPUT', 'Choose --engine web, godot, unity, or unreal', 4);
   }
   await readConfig(await safePath(root, 'project.yaml'));
+  if (!options.initialize && await exists(root) && !await exists(await safePath(root, 'project.yaml'))) {
+    const migration = await planConfigMigration(root);
+    if (migration.action === 'migrate') {
+      throw new StudioError('MIGRATION_REQUIRED', 'Legacy settings need explicit migration before attachment. Preview game-studio config migrate --project <directory> --dry-run, then apply the reviewed conversion.', 4);
+    }
+  }
   const runtime = await inspectRuntime(root);
   if (runtime.expectedVersion && runtime.expectedVersion !== metadata.version) {
     throw new StudioError('UNSUPPORTED_MIGRATION', 'This project pins a different toolkit version. Attach cannot silently upgrade it; use its matching archive.', 4);
   }
   const files = await runtimeFiles();
+  const pointer = (await readFile(await resourcePath('studio/codex/AGENTS.md.template'), 'utf8')).trimEnd();
+  const ignores = (await readFile(await resourcePath('studio/codex/gitignore.template'), 'utf8')).trimEnd();
   const merges: Record<string, string> = {};
   for (const [path, block, start, end] of [
     ['AGENTS.md', pointer, '<!-- game-studio:start -->', '<!-- game-studio:end -->'],

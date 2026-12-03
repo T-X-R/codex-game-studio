@@ -4,8 +4,27 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const packageName = '@t-x-r/game-studio';
 try {
+  for (const name of ['install.lock', 'transaction.json', 'recovery.lock']) {
+    if (fs.existsSync(path.join(__dirname, name))) {
+      throw Object.assign(new Error('Installation is incomplete or running. Wait for its writer, or run game-studio recover after it exits.'), { code: 'INSTALL_LOCKED' });
+    }
+  }
   const pinned = JSON.parse(fs.readFileSync(path.join(__dirname, 'package.json'), 'utf8'));
-  const runtime = path.join(__dirname, 'node_modules', packageName);
+  let runtimeRoot = __dirname;
+  const pointerPath = path.join(__dirname, 'runtime.json');
+  if (fs.existsSync(pointerPath)) {
+    const pointer = JSON.parse(fs.readFileSync(pointerPath, 'utf8'));
+    if (pointer.schemaVersion !== 1 || pointer.version !== pinned.dependencies[packageName] ||
+        !/^runtimes\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(pointer.directory) ||
+        !/^[a-f0-9]{64}$/.test(pointer.archiveHash)) throw new Error('Invalid active runtime generation');
+    runtimeRoot = path.join(__dirname, pointer.directory);
+    for (const target of [pointerPath, path.join(__dirname, 'runtimes'), runtimeRoot]) {
+      if (fs.lstatSync(target).isSymbolicLink()) throw new Error('Runtime generation cannot use symbolic links');
+    }
+    const generation = JSON.parse(fs.readFileSync(path.join(runtimeRoot, 'package.json'), 'utf8'));
+    if (generation.dependencies?.[packageName] !== pointer.version) throw new Error('Active generation differs from its project pin');
+  }
+  const runtime = path.join(runtimeRoot, 'node_modules', packageName);
   const installed = JSON.parse(fs.readFileSync(path.join(runtime, 'package.json'), 'utf8'));
   if (installed.name !== packageName || installed.version !== pinned.dependencies[packageName]) {
     throw new Error('Project runtime version differs from its exact pin');
@@ -13,9 +32,10 @@ try {
   import(pathToFileURL(path.join(runtime, 'dist/cli.js')).href).catch(fail);
 } catch (error) { fail(error); }
 function fail(error) {
+  const busy = error.code === 'INSTALL_LOCKED';
   process.stdout.write(JSON.stringify({ schemaVersion: 1, command: process.argv[2] || 'help',
     status: 'not_assessed', data: null, artifacts: [], warnings: [],
-    error: { code: 'RUNTIME_UNAVAILABLE', message: `${error.message}. Run game-studio restore --project ${JSON.stringify(path.dirname(__dirname))}.` }
+    error: { code: busy ? 'INSTALL_LOCKED' : 'RUNTIME_UNAVAILABLE', message: busy ? error.message : `${error.message}. Run game-studio restore --project ${JSON.stringify(path.dirname(__dirname))}.` }
   }) + '\n');
-  process.exitCode = 3;
+  process.exitCode = busy ? 4 : 3;
 }

@@ -1,7 +1,9 @@
 # Codex Game Studio migration proposal
 
-Status: Implementation authorized by the owner on 2026-11-11; release/account details remain subject to the decisions below  
-Date: 2026-11-11, Asia/Shanghai  
+Status: Implementation active under the owner-approved revised strategy.
+
+Date: 2026-11-11; execution strategy revised 2026-12-03, Asia/Shanghai
+
 Source baseline: Claude Code Game Studios 1.3.0, commit `abc0de7`  
 Working product name: Codex Game Studio  
 Working command name: `game-studio`
@@ -9,6 +11,43 @@ Working command name: `game-studio`
 Build an installable game development toolkit for Codex. The CLI supplies executable operations, Skills describe development workflows, and Codex performs reasoning, code generation, and agent orchestration. Users install the toolkit, open a new or existing game project in Codex, and work through natural language. A usable template repository remains a supported entry point.
 
 This proposal covers product requirements, architecture, command contracts, installation, migration, verification, and publication. [The migration inventory](migration-inventory.md) accounts for every current Skill, role, rule, hook-directory script, and shared script. [The task list](todo.md) defines the implementation sequence and evidence required to complete it. All commands, target paths, and package names below describe the proposed implementation unless explicitly identified as existing.
+
+### Execution revision agreed on 2026-12-03
+
+Complete the full implementation, pass the integrated core tests, then cover the
+remaining relevant gaps before delivery. Keep all originally agreed capabilities;
+change the order and depth of verification, not the product scope. This revision
+supersedes earlier instructions that require exhaustive per-item acceptance before
+developing the next independent item. Historical results and failures remain intact.
+
+| Phase | Work | Exit condition |
+| --- | --- | --- |
+| A — Complete implementation | Finish CLI operations, all Skills/roles/references, rules, Hook adapters, helpers, portability, upgrades and documentation in dependency-aware batches | Every inventory item has its complete implementation or approved replacement; source-to-target review, build/type checks and relevant focused checks pass; integration tests still due are listed |
+| B — Pass integrated core tests | Test the complete package and the main user journeys in CLI and desktop, with representative discovery, delegation, Hook and recovery scenarios | The core suite below passes against an identified integrated revision/package; failures are fixed and rerun |
+| C — Close coverage gaps and deliver | Compare requirements and prior evidence, exercise uncovered migration behaviors and risk-driven boundary/platform cases, then validate the final archive | Required gaps and regressions are resolved; optional/unavailable engine or human observations have explicit limits; delivery claims match actual evidence |
+
+During Phase A, test changed executable behavior as it is implemented, including
+meaningful failure/preservation cases. Review every migrated instruction and its
+references for domain fidelity and run content validation. Run package checks when
+installation, bundling or resource resolution changes. Reserve the full regression
+suite for Phase B after A-READY, rather than every batch integration. Broaden an
+earlier check only for a concrete affected behavior or failure. Fix a known defect
+affecting the current feature before treating that feature as implemented. A focused host probe is appropriate
+when an unresolved host contract blocks implementation; exhaustive host, engine,
+GPU and specialist-domain matrices are not prerequisites for unrelated development.
+
+Track **implementation complete** separately from **acceptance complete** in the
+task list. An implemented item can proceed to integration while its live tests are
+queued. Catalog `verified` remains an evidence-backed acceptance state; it is not
+automatically granted by this revision. M0–M5 remain work areas and C0–C5 remain
+acceptance checkpoints, not a serial development queue. Only actual code/interface
+dependencies block Phase A work. Phase B/C findings can require focused fixes and
+regression tests without restarting all completed work.
+
+Use the [current execution queue](todo.md#current-execution-queue) for scheduling.
+It distinguishes unfinished runtime work, private workflow candidates awaiting
+integration, and implemented items awaiting acceptance. Do not schedule a new
+implementation or test cycle solely because its historical acceptance box is open.
 
 ## 1. Confirmed requirements and proposed decisions
 
@@ -27,11 +66,11 @@ This proposal covers product requirements, architecture, command contracts, inst
 
 ### Proposed defaults
 
-The owner authorized implementation according to this plan on 2026-11-11. Use the technical defaults below; keep unresolved publishing account/name details explicit. The GitHub owner is confirmed as `T-X-R`.
+The owner authorized implementation according to this plan on 2026-11-11. Use the technical defaults below. The GitHub owner is `T-X-R`, repository is `codex-game-studio`, and archive package identity is `@t-x-r/game-studio`. Distribution is GitHub source and installation archives; npm registry publication is deferred.
 
 | Decision | Proposal | Reason and alternative |
 | --- | --- | --- |
-| Product identity | `Codex Game Studio`; command `game-studio`; scoped npm package `@<owner>/game-studio` | Clear purpose. GitHub owner is T-X-R; npm registry publication is deferred. The scoped package identity is used inside downloadable archives. |
+| Product identity | `Codex Game Studio`; command `game-studio`; archive package `@t-x-r/game-studio` | Confirmed user-owned identity; no npm registry publication. |
 | Implementation | TypeScript, Node.js 24 LTS minimum; test Node.js 24 and 26 | Fits the existing JavaScript browser driver and Web templates. Go offers standalone binaries but adds another language without removing browser/engine dependencies. |
 | Package structure | One npm package, one repository, no service or daemon | Keeps release and dependency management small. |
 | Installation | Explicit CLI install followed by explicit Codex Skill setup | Avoids silently changing Agent configuration during npm installation. |
@@ -64,10 +103,10 @@ The product is a game development toolkit used by Codex, not a separate model cl
 
 ### Proposed setup flow
 
-The following uses placeholders; the npm package does not exist yet.
+Install the archive downloaded from the user-owned GitHub release. `<version>` denotes the selected release; check its compatibility record before installing.
 
 ```bash
-npm install -g @<owner>/game-studio
+npm install -g /absolute/path/to/t-x-r-game-studio-<version>.tgz
 game-studio skills setup --scope user --target codex --dry-run
 game-studio skills setup --scope user --target codex
 ```
@@ -79,6 +118,7 @@ For manual setup:
 ```bash
 game-studio init ./my-game --engine web --dry-run
 game-studio init ./my-game --engine web
+game-studio restore --project ./my-game --archive /absolute/path/to/t-x-r-game-studio-<version>.tgz
 game-studio doctor --project ./my-game --json
 codex --cd ./my-game
 ```
@@ -88,6 +128,7 @@ For an existing project:
 ```bash
 game-studio attach --project ./existing-game --dry-run
 game-studio attach --project ./existing-game
+game-studio restore --project ./existing-game --archive /absolute/path/to/t-x-r-game-studio-<version>.tgz
 ```
 
 `init` creates a new workspace; `attach` integrates an existing one without relocating game code. A cloned framework template uses `attach` with the recognized template content as its input. Both routes produce the same managed integration. Neither silently commits, changes remotes, or publishes anything.
@@ -204,13 +245,15 @@ The table defines command families. Each leaf will have one argument schema, eff
 | `attach` | Integrate an existing project | Project write |
 | `detach` | Remove unchanged owned integration; preserve game artifacts | Project write |
 | `restore` | Install the exact project runtime from its lockfile | Dependency/network write |
-| `upgrade --to <version>` | Prepare and apply a project toolkit update | Dependency/network and owned integration write |
+| `upgrade --to <version> --archive <path>` | Prepare and apply a project toolkit update | Dependency/network and owned integration write |
 | `status` | Report stage, engine, artifacts and open work from evidence | Read |
 | `config get`, `config set` | Read provenance-aware settings or update an allowed key | Read / project write |
 | `resource path <id>` | Resolve a known bundled reference/template for Codex to read | Read |
 | `prototype scaffold`, `prototype import` | Create a prototype skeleton or copy an existing game | Project write |
 | `prototype grow`, `prototype tune` | Apply the selected growth scaffold or tuning support | Project write |
+| `prototype grow-check` | Inspect growth prerequisites and Git changes; eligibility is not gameplay verification | Read-only |
 | `engine setup`, `engine inspect` | Configure or inspect an engine and its paths | Project write / read |
+| `engine scaffold`, `engine verify` | Generate a supported missing engine project; explicitly run an installed engine check | Project write / process |
 | `preview` | Run a local foreground preview process | Process/local network |
 | `check` | Run selected deterministic validators | Read by default; evidence write when requested |
 | `test` | Run configured tests with bounded execution and preserved logs | Process/evidence write |
@@ -351,7 +394,7 @@ Installation mutations use a per-project lock, a preparation directory and a jou
 
 Version domains are distinct: toolkit package version, command result schema, project configuration schema, and content bundle version. A bundle is tied to its toolkit release. Preserve the upstream configuration semantics first; introduce an explicit schema migration only when a structural change requires it. Adding fields does not by itself justify rewriting every existing config.
 
-Global CLI upgrades do not rewrite project bundles. Project `upgrade --to VERSION` stages the exact runtime, dependencies and content; compares managed files; applies a reviewed plan; and records the old state. There is no mutable remote “latest” lookup in normal game commands or hooks. Downgrades/schema rollback are permitted only when defined and tested, otherwise return a clear conflict. Keep prior backups until explicit cleanup.
+Global CLI upgrades do not rewrite project bundles. Project `upgrade --to VERSION --archive PATH` stages the exact runtime, dependencies and content; compares managed files; applies a reviewed plan; and records the old state. There is no mutable remote “latest” lookup in normal game commands or hooks. Downgrades/schema rollback are permitted only when defined and tested, otherwise return a clear conflict. Keep prior backups until explicit cleanup.
 
 Toolkit-generated launchers, copied Skills and role definitions must change together with the runtime pin. Refuse a partially upgraded bundle instead of mixing new instructions with an old command contract. A local customization remains a conflict to resolve, not a file to overwrite for version consistency.
 
@@ -375,11 +418,99 @@ Preserve domain knowledge and behavior; rewrite runtime coupling. The inventory 
 | Documentation/branding | Rewrite setup, examples, contribution, security and upgrade docs; retain origin/license/history |
 | Repository metadata | Update CODEOWNERS, funding links, issue/PR templates and release URLs deliberately; no invented owner or sponsorship details |
 
-During implementation, use an isolated development branch and small behavioral slices. Keep the current source until each migrated area has passing evidence, then remove its active Claude-only counterpart. Do not ship two independently editable workflow trees. A scoped residual scan permits historical attribution and migration documentation but rejects active `.claude` paths, Claude tools, dynamic substitutions, and Anthropic model aliases.
+During implementation, use an isolated development branch and cohesive, reviewable batches. Keep retained upstream input and attribution; package only the canonical Codex runtime. Do not ship two independently editable workflow trees. A scoped residual scan permits historical attribution and migration documentation but rejects active `.claude` paths, Claude tools, dynamic substitutions, and Anthropic model aliases. Review complete workflow/reference sets together; an arbitrary file count must not force fragmented implementation or a separate live test for each reference.
 
 The prototype migration must preserve the existing seeded input/replay and evidence semantics. Do not replace detailed browser checks with “page opened” and call it parity. Imported games must remain unchanged in their original location. Growth and packaging must preserve user-owned assets and explicitly identify omissions.
 
 ## 10. Verification and release criteria
+
+### Core suite and timing
+
+Use the following trigger table to select development checks. Completing a row's
+checks means return to the implementation queue; it does not start a new testing
+project. Add another check only for a concrete failure, affected behavior or
+unresolved requirement, and record that reason briefly in the existing task.
+
+| Change during Phase A | Checks now | Checks deferred to B/C |
+| --- | --- | --- |
+| Planning/progress documentation only | Review consistency, links and diff | No runtime rerun solely because these documents changed |
+| Skill/role instructions or references | Full source-duty review, content validation and affected resource checks after building | Native scenarios and engine execution; unchanged validator unit tests and full regressions |
+| CLI/runtime behavior | Build/typecheck and affected behavior tests, including relevant failure and preservation cases | Unrelated suites and the combined host/platform matrix |
+| Installer, archive layout or resource resolution | Affected tests and one actual archive/install check on the integrated batch | Repeating the same package cycle separately for each content file |
+| Uncertain host behavior blocking implementation | One focused probe sufficient to resolve the contract | Exhaustive client/engine/domain matrices |
+
+Combine instruction additions into cohesive batches before packaging. A content
+batch needs resource validation, but unchanged archive/install mechanics do not
+require repeating the full install/upgrade/detach cycle for each Skill or role.
+Close A-READY by reviewing the integrated implementation and its focused-check
+results; then run the full core suite once as the opening work of Phase B. Do not
+run it twice to satisfy both A-READY and B-BASE. After a fix, rerun the affected
+tests; broaden only when the shared changes or failure
+justify it. Validate the final deliverable after the last material change.
+
+Passing a focused check ends that development check. Return to unfinished
+implementation instead of expanding the fixture, adding another reviewer or
+starting a deeper engine exercise without an identified requirement gap. During
+Phase C, each additional run must name the uncovered assertion or invalidated
+evidence it addresses; reuse applicable A/B evidence. Required missing results
+remain open, while optional cases retain an explicit reason for deferral.
+
+Phase A uses the relevant subset of these checks; Phase B runs them together on
+the complete integrated product. These are the required core tests, not a claim
+that they already pass on the final implementation:
+
+1. Build, typecheck, content/inventory validation, and the existing deterministic
+   CLI/unit/integration suite. Cover argument/exit contracts and missing/failed
+   capabilities without converting skipped or zero-test runs into success.
+2. Packed installation and the template route; init/attach/restore, repeat setup,
+   configuration precedence, upgrade/conflict/rollback and safe detach. Preserve
+   user files and unrelated Codex settings, including failure paths.
+3. A Web reference journey: create/import, preview, change, test, recover, grow and
+   package. Observe actual browser behavior and a meaningful failing-then-passing
+   regression; do not substitute a screenshot for game logic or human acceptance.
+4. CLI and desktop discovery and invocation of installed Skills, representative
+   role delegation and result aggregation, guided authorization and restart.
+   Cover dependency order and missing/failed capabilities in shared scenarios.
+5. Key Hook startup and allow/deny behavior, including untrusted/broken states and
+   preservation of denied files. Reuse valid trust authorization; never auto-trust.
+6. The supported Node/OS core matrix and a final archive free of maintainer paths,
+   secrets and accidental game outputs. Native engine claims require corresponding
+   engine evidence; configuration-only tests must remain labeled as such.
+
+### Final gap review
+
+In Phase C, map each requirement and migrated item to existing evidence first.
+Retain all original case mappings as a coverage pool; do not require every
+specialist-domain case to run during migration development. Each primary Skill
+and role still needs one representative live migration scenario on a named client;
+reuse suitable existing runs and shared workflow scenarios where the specific
+item and assertions were actually observed. Exercise CLI and desktop integration
+by workflow family, without duplicating every domain case on every client.
+
+An adapted specification preserves the source scenarios; it is not an instruction
+to execute every scenario before shipping. Select required runs from the core
+journeys, uncovered requirements and changed behavior. Record which assertions
+each shared run covers, and leave unexecuted scenarios explicitly unassessed.
+Writing or reviewing a specification does not count as executing it.
+
+Prioritize uncovered outputs, triggering/routing, permissions, user-file protection,
+failure/recovery, platform differences and regressions caused by this migration.
+Deeper engine-version, GPU, performance and professional-domain validation is
+required when changed executable code/templates, a known defect or an explicit
+support claim depends on it. Migrating a role description alone does not require
+generating and executing every type of game system that role can author. List
+remaining optional cases with their rationale and support limitations; never
+label an unexecuted case PASS or waive a required core failure as optional.
+
+Reuse evidence when the tested behavior and its code/content, dependencies and
+environment remain applicable. Rerun affected checks after relevant changes,
+failures or missing evidence; do not repeatedly regenerate identical artifacts,
+rehash entire fixture trees or repeat broad suites without a concrete reason.
+Record concise results: revision/package, environment, assertions, command/result,
+changed/preserved paths where relevant, failures and a durable log/artifact link.
+Use hashes/snapshots where identity or file preservation matters. Preserve failed
+attempts; avoid separate large reports for every routine check. Lost temporary
+logs are a reproducibility gap, not grounds to invent a pass or rerun unrelated work.
 
 ### Test layers
 
@@ -389,14 +520,14 @@ The prototype migration must preserve the existing seeded input/replay and evide
 | CLI contracts | Arguments, stdout, status/exit codes, dry-run, conflict and timeout behavior | `node:test` results and CLI subprocess fixtures |
 | Filesystem integration | Install/attach/upgrade/detach preservation and idempotency | Before/after snapshots, rollback tests, Unicode/space/nested paths |
 | Hook integration | Real host dispatch, denial and feedback behavior | Disposable workspace transcripts plus observed filesystem outcomes |
-| Skill behavior | Appropriate triggering, workflow steps, authorization, artifacts | Scenario-based evidence per primary Skill |
-| Role behavior | Actual delegation, role boundaries and meaningful results | One smoke scenario per role plus orchestration scenarios |
+| Skill behavior | Appropriate triggering, workflow steps, authorization, artifacts | Representative scenario per primary Skill during B/C; shared scenarios may cover several observed items |
+| Role behavior | Actual delegation, role boundaries and meaningful results | One representative scenario per role during B/C plus shared orchestration checks; no exhaustive profession certification |
 | Game journey | A game is built, tested, changed, recovered and packaged | Runnable artifact, logs, screenshots and human play notes |
 | Distribution | An archive works without the maintainer checkout | Clean install from `npm pack`, Skill setup and template flow |
 
-Preserve `studio-tests/` as the behavioral catalog. Rewrite the old linter, which currently requires Claude-specific metadata. Zero discovered tests, unavailable dependencies, missing reviewers, and incomplete browser observations must not count as passed. Avoid tests that simply restate a renamed directory.
+Preserve `studio-tests/` as the behavioral catalog and complete the existing Codex content validator and its remaining consumers. The old Claude-specific linter is retained historical input, not the current maintainer interface. Zero discovered tests, unavailable dependencies, missing reviewers, and incomplete browser observations must not count as passed. Avoid tests that simply restate a renamed directory.
 
-### Mandatory scenarios
+### Integrated core and final-gap scenarios (Phases B/C)
 
 1. Empty directory to playable Web prototype from a natural-language prompt in each Codex client.
 2. Existing project attachment preserving its code, dependency files, AGENTS instructions and unrelated Codex settings.
@@ -425,22 +556,27 @@ Record exact tested client, Node, OS, browser and engine versions in a release a
 
 “Fully adapted to Codex” requires the 75 workflows, 49 roles, applicable rules, replacement guards and supported entry points to be accounted for and tested. It does not imply every engine version or operating system combination has been exercised. If required live verification is unavailable, release a qualified beta or narrow the explicit support matrix; do not quietly lower the stable completion criteria.
 
-### Proposed maintainer commands
+### Implemented maintainer commands
 
-These scripts do not exist yet. Their implementation is part of the task list.
+Use Node.js 24–26. Build before tests that read generated resources; do not run a
+shared build concurrently with those tests. These scripts exist in `toolkit/package.json`.
 
 ```bash
-npm --prefix toolkit ci
+npm --prefix toolkit ci --ignore-scripts
 npm --prefix toolkit run build
 npm --prefix toolkit run typecheck
 npm --prefix toolkit run lint:content
-npm --prefix toolkit test
-npm --prefix toolkit run test:integration
-npm --prefix toolkit run test:package
-npm --prefix toolkit pack --dry-run
+npm --prefix toolkit run test
+npm --prefix toolkit run test:pack
+npm --prefix toolkit run test:browser
 ```
 
-Use targeted tests during each change and the release matrix before publication. Live Codex/engine scenarios consume external resources and are run in disposable fixtures, recording their precise environment. CI must not auto-publish merely because tests pass.
+`test` includes deterministic unit/integration coverage; `test:pack` performs the
+actual archive checks. `test:browser` requires a Chromium-family browser. Native
+host and engine scenarios remain separate, explicitly scheduled checks. Use the
+Phase A subset during development and the integrated matrix in B/C. CI must not
+auto-publish merely because tests pass. `lint:content -- --complete` checks final
+catalog declarations, not Phase A readiness or the truth of behavioral evidence.
 
 ## 11. Milestones and delivery order
 
@@ -453,7 +589,19 @@ Use targeted tests during each change and the release matrix before publication.
 | M4 Complete migration | All workflow/role/rule batches, engine paths, advanced helpers and test catalog | Inventory reconciled; no unapproved capability omission or active Claude dependency |
 | M5 Upgrade and release | Conflict-aware upgrade/detach, Windows core portability, docs and publication artifacts | Distribution and compatibility gates pass; remaining limits explicit |
 
-M2 is an internal usable milestone, not “complete adaptation.” M0 resolves the most expensive uncertainties before mass conversion. M4 is executed in small batches listed in the task document; no single task bulk-rewrites all Skills or all agents.
+M2 is an internal usable milestone, not “complete adaptation.” Under the revised
+schedule, implement work across M0–M5 in Phase A, resolving only host uncertainties
+that actually block a dependent implementation. Finish shared core acceptance in
+Phase B and residual C0–C5 coverage in Phase C. M4 uses cohesive batches with
+per-item source mapping, not an unreviewed bulk rename. Upgrade/detach, portability
+and documentation development need not wait for exhaustive role acceptance.
+
+Independent content families, adapters and tests can run in parallel with disjoint
+file ownership. One coordinator integrates shared catalog/configuration changes,
+builds generated resources, reviews the combined diff and runs integration checks.
+Serialize only actual dependencies and shared-resource operations. Independent
+review is retained where required or useful for material changes; repeated
+multi-review cycles for unchanged evidence are not a separate delivery goal.
 
 No calendar deadline is assumed. The dominant uncertainties are Hook semantics across clients, behavioral regressions in long Skills, platform-dependent scripts, and access to native engines. Estimate implementation effort after M0 and the first Web slice rather than assigning a misleading number of days now.
 
@@ -461,13 +609,13 @@ No calendar deadline is assumed. The dominant uncertainties are Hook semantics a
 
 Preserve upstream Git history and the MIT notice identifying Donchitos. Add an English attribution statement explaining the Codex adaptation and its divergence. Use a separate version sequence for the new toolkit and record upstream baseline `1.3.0 / abc0de7`; do not imply the new CLI is an upstream release. [Upstream repository](https://github.com/Donchitos/Claude-Code-Game-Studios)
 
-Before release, decide the actual GitHub owner/name, npm scope, and whether the GitHub repository is an independent derived repository or a GitHub fork. The recommended result is an independently named repository with retained history and an `upstream` remote. The eventual `origin` belongs to the user. No remotes change during this planning task.
+The confirmed repository is `T-X-R/codex-game-studio`, an independently named derived repository with retained history and an `upstream` remote. `origin` points to the user-owned repository. The archive package identity is `@t-x-r/game-studio`; this does not require or assert ownership of an npm registry account.
 
-The first distribution channel is npm plus a GitHub release/archive. Package compilation must include the canonical resource bundle, roles and Skills. Test the packed archive rather than relying only on the source checkout. A user must be able to install and work without cloning this repository. The repository-template route must also work from a clean copy.
+The first distribution channel is GitHub source plus a release installation archive. npm is the local package installer, not a publication channel for this scope. Package compilation must include the canonical resource bundle, roles and Skills. Test the packed archive rather than relying only on the source checkout. A user must be able to install and work without cloning this repository. The repository-template route must also work from a clean copy.
 
 README leads with installation, opening Codex, and natural-language examples. Follow with template use, existing-project attachment, supported clients/platforms, hook trust, modes, upgrades, attribution, and troubleshooting. Update stale upstream links and maintainer metadata deliberately. Keep the tool's technical implementation details out of the first game-creation conversation.
 
-Build artifacts, changelog, checksums, package contents and release notes are prepared before the publication step. GitHub repository creation/push and public npm publication occur only in a later authorized implementation/release task. Do not publish a placeholder package to reserve a name during planning.
+Build artifacts, changelog, checksums, package contents and release notes are prepared before publication. The owner has authorized GitHub creation/push and archive delivery. The initial alpha publication does not close the full-migration release gates. Do not publish to npm without a later explicit change to the agreed distribution scope.
 
 Optional later work: a thin Codex plugin package built from the same content. It must not fork Skills or replace tested CLI contracts. Current plugin distribution and hook restrictions require a separate compatibility assessment. [Official plugin packaging documentation](https://developers.openai.com/plugins/build/plugins)
 
@@ -475,7 +623,7 @@ Optional later work: a thin Codex plugin package built from the same content. It
 
 | Risk | Mitigation and release consequence |
 | --- | --- |
-| Hooks load but do not inspect real edits | Test actual patch payloads and observable denied writes before bulk migration. |
+| Hooks load but do not inspect real edits | Probe the adapter when implementing it; require actual dispatch and denied-write checks in core acceptance. Unrelated content migration can proceed. |
 | Global update breaks older games | Exact project runtime/bundle pin; explicit restore and upgrade. |
 | Agent discovery omits workflows | Measure the full catalog; shorten metadata or explicitly redesign packs before claiming completeness. |
 | Role permissions are overstated | Separate instructional boundaries from inherited host enforcement; test actual delegation. |
@@ -494,12 +642,12 @@ Always preserve user work, report evidence accurately, and keep the active user 
 
 | Decision | Proposed answer | Needed by |
 | --- | --- | --- |
-| Final product/repository/package identity | Codex Game Studio / `codex-game-studio` / user-owned npm scope | Branding and publication; working names suffice for contract exploration |
-| Node/TypeScript approach | Accept the proposed single-package implementation | M1 implementation |
-| Global onboarding plus local full bundle | Accept this default; avoid globally registering all workflows | M1 installation |
+| Final product/repository/package identity | Resolved: Codex Game Studio / `T-X-R/codex-game-studio` / `@t-x-r/game-studio` archive | No further identity approval needed |
+| Node/TypeScript approach | Approved single-package implementation | M1 implementation |
+| Global onboarding plus local full bundle | Approved default; avoid globally registering all workflows | M1 installation |
 | Platform priority | macOS/Linux beta, native Windows core by stable | Porting and release scope |
 | Native engine evidence | Determine installed/licensed engines and available test machines | M4/M5 runtime claims |
-| Publishing accounts and repository relationship | User-owned named repository retaining history; npm ownership to confirm | M5 external publication |
+| Publishing accounts and repository relationship | Resolved: user-owned independent repository retaining history; GitHub/archive only | M5 external publication; npm excluded |
 
 The established requirements in section 1 do not need to be asked again. Unresolved choices above do not prevent reviewing this complete proposal; they prevent silently treating a proposed technical default as an approved implementation decision.
 

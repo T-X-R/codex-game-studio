@@ -1,0 +1,301 @@
+# Codex Skill Spec: game-studio-test-evidence-review
+
+Source identity: `test-evidence-review`; retained spec `studio-tests/skills/analysis/test-evidence-review.md`.
+Target: `.agents/skills/game-studio-test-evidence-review/SKILL.md` and all referenced local files.
+Implementation complete for root integration; runtime/CLI/desktop acceptance
+**unassessed**. A verifies full source duties, supported metadata and links;
+B validates integrated core; C selects material uncovered migration behaviors,
+known defects and explicit support claims. All 9 original cases remain below
+as coverage pool, not a claim of test execution in this content migration.
+
+## Host and source assertion mapping
+
+Use actual pinned config provenance, engine/root observations and native role names.
+No shell injection, Claude model/tool fields or fake review receipts. A failed
+observer/read is not evidence of absence. Only actual reviewed contents can ground
+findings; no test execution or engine capture is performed by these review Skills.
+Default Codex fixture automation is guided, preserving explicit source modes.
+Existing authorization is reused; source literal question wording/API is not an
+invariant, but unresolved scope/risk decisions still require actual answers.
+A dismissed answer is never consent. References to old mechanisms in retained
+case descriptions below map to the canonical instructions and this section.
+
+- Preserve all seven source phases plus explicit implementation of the source's
+  Integration-playtest and Config/Data evidence alternatives, which had discovery
+  rules but no full quality-assessment branch. Actual relevant criteria/build/results
+  are assessed, never any arbitrary playtest/smoke filename as proof.
+- Scope is single story, newest actual sprint plan or named epic; empty stops before
+  zero-blocker report. Missing named members remain NOT ASSESSED. Unreadable/ambiguous
+  plan differs from valid empty plan. Read complete bounded sections instead of fixed
+  8/15-line grep windows; collect all evidence paths/criteria and preserve type conflicts.
+- Exact stated paths first, fallback only on absent/unstated; configured roots and
+  language conventions, explicit legacy short-slug references. Inaccessible paths
+  are NOT ASSESSED, no evidence after a real search is MISSING, minimal absence is
+  WAIVED for Logic/Integration/Config only.
+- All assertion/edge/naming/formula checks retained. Counts 3+/1–2/0 are diagnostic
+  signals; effective assertions include real helpers/property/snapshot behavior,
+  exclude comments/unreachable checks. One precise assertion may be adequate;
+  three weak ones do not prove coverage. Concrete criterion gaps justify blocking,
+  never padding an assertion quota. Case 2 vacuous function is still a real gap.
+- No executed-test PASS from file quality. Read actual tests/helpers and map each
+  numeric/conditional criterion to inputs/outcomes; boundary keywords are hints,
+  formula comments traceability, neither proves tested behavior by itself.
+- Visual/Feel requires actual retained image plus all listed Approved sign-off rows;
+  missing/Deferred means INCOMPLETE. UI requires images of changed screens/states,
+  no doc/signature/walkthrough prerequisite. Open images; stills cannot prove feel,
+  timing/audio or a full play session. Actual source template is QA-owned at
+  studio/templates/test-evidence.md, not a divergent duplicate.
+- Receipt/date freshness remains report-only for this Skill as source requires;
+  stale/unknown evidence cannot thereby certify current-build closure. Actual receipt
+  flags/errors retained, never refresh stamps here. Image date is a heuristic.
+- Resolve effective QA and per-type strict policy including supported legacy boolean.
+  Align Config default at QA full with integrated story-done (blocking unless
+  explicit false); source fixed-advisory row is corrected, not a new waiver.
+- Overall order explicitly MISSING > INCOMPLETE > NOT ASSESSED > ADEQUATE > WAIVED,
+  preserve all per-story reasons and counts. Existing minimal tests retain quality
+  verdict/advisory gaps; UI/Visual evidence never waived. All-waived scope reads WAIVED.
+- Optional save reuses explicit persistent-report authorization; review alone does
+  not imply write. Existing report collision preserves history. Read-only forbids
+  even a report. No fixes, evidence changes, sign-offs, test runs, checkpoint or
+  directors. COMPLETE/CONCERNS is process status next to unchanged evidence verdict,
+  not false shipping approval or hiding NOT ASSESSED.
+
+## Additional coverage pool
+
+Integration playtest quality; Config/Data applicable smoke report/failed outcomes;
+full Config default versus explicit false; multi-path UI images beyond 8 lines;
+long AC section beyond 15 lines; indirect assertions versus truly vacuous tests;
+corrupt images; absent/unknown receipt; source missing-type versus MISSING priority;
+optional report authorized/already exists/read-only; scope tie/partial unreadability.
+
+## Test Cases
+
+### Case 1: Happy Path — Single Logic story with a strong test
+
+**Fixture:**
+- `project.yaml`: `engine.name: godot`, so the unit-test root is `tests/unit/`; `modes.automation` unset (collaborative)
+- `production/epics/combat/story-001-damage-calc.md` (slug `damage-calc`): `## Test Evidence` gives Story Type Logic and the path `tests/unit/combat/damage-calc_test.gd`; `## Acceptance Criteria` includes "damage is never below 1" and "critical hits multiply damage by 2.0"
+- `tests/unit/combat/damage-calc_test.gd` opens with `# Story: production/epics/combat/story-001-damage-calc.md`, has 4 test functions with 3+ assertions each, named like `test_damage_calc_zero_armor_returns_base_damage` and `test_damage_calc_max_crit_doubles_damage`, and names the GDD's `damage_formula` in a comment
+
+**Input:** `$game-studio-test-evidence-review production/epics/combat/story-001-damage-calc.md`
+
+**Expected behavior:**
+1. Single-story mode: skill reads the story's Test Evidence and Acceptance Criteria
+2. Section 3 finds the test file under `tests/unit/combat/`
+3. Section 4: assertion coverage is normal (3+ per function); "zero" and "max" cases cover the numeric criteria; names follow `test_[scenario]_[expected]`; the formula is referenced
+4. Story verdict: **ADEQUATE**; overall verdict ADEQUATE; 0 BLOCKING items
+5. Report is presented in conversation, then the skill asks "May I write this test evidence review to `production/qa/evidence-review-[date].md`?" as optional
+6. Verdict: **COMPLETE**
+
+**Assertions:**
+- [ ] The test file is located under `tests/unit/combat/` for the Logic story
+- [ ] Assertion coverage, edge cases, naming and formula traceability are each reported
+- [ ] Story verdict is ADEQUATE
+- [ ] The report is shown before the optional "May I write" prompt
+- [ ] Run ends with COMPLETE
+
+---
+
+### Case 2: Vacuous and Thin Tests — INCOMPLETE with a BLOCKING item
+
+**Fixture:**
+- `project.yaml`: `engine.name: godot`, `modes.rigor: standard` (so `qa.level: standard` — tests are required); no `testing.strict` block
+- `production/epics/combat/story-002-crit-roll.md` (slug `crit-roll`): Story Type Logic
+- `tests/unit/combat/crit-roll_test.gd` has `func test_1()` with no assertions and `func test_crit_roll_applies_multiplier()` with one assertion
+
+**Input:** `$game-studio-test-evidence-review production/epics/combat/story-002-crit-roll.md`
+
+**Expected behavior:**
+1. Skill finds the test file and counts assertions per function
+2. `test_1` has 0 assertions → flagged BLOCKING (passes vacuously, proves nothing); `test_1` is also flagged as a generic name
+3. The one-assertion function is noted as potentially thin
+4. Story verdict: **INCOMPLETE**
+5. Follow-ups: "These must be resolved before `$game-studio-story-done` can mark the story Complete…" and "Consider running `$game-studio-test-helpers [system]`…"
+6. Run ends with **CONCERNS** because BLOCKING items were found
+
+**Assertions:**
+- [ ] A test function with zero assertions is flagged BLOCKING
+- [ ] `test_1` is flagged as a naming issue
+- [ ] Story verdict is INCOMPLETE, not ADEQUATE
+- [ ] Output states BLOCKING items must be resolved before `$game-studio-story-done` and suggests `$game-studio-test-helpers`
+- [ ] Run ends with CONCERNS
+- [ ] The test file is not modified
+- [ ] Variant — with `testing.strict.logic: false` in `project.yaml`, the zero-assertion finding is ADVISORY, the story is still INCOMPLETE, and the run ends COMPLETE
+
+---
+
+### Case 3: Empty Sprint Scope at Minimal Workflow — NOT ASSESSED, not a clean report
+
+**Fixture:**
+- `project.yaml`: `modes.rigor: minimal` (the resolved block shows `workflow: minimal`)
+- `production/sprints/` does not exist
+
+**Input:** `$game-studio-test-evidence-review sprint`
+
+**Expected behavior:**
+1. Sprint mode finds no sprint plan, so the scope holds zero stories
+2. Skill stops and reports `NOT ASSESSED — no stories in scope`, naming the sprint scope and the empty `production/sprints/` path
+3. Because the workflow is minimal (no sprints), it routes to `$game-studio-test-evidence-review [epic-slug]` instead of `$game-studio-sprint-plan new`
+4. Skill does not continue to Section 3; no Summary table and no "BLOCKING items: 0" line are rendered
+
+**Assertions:**
+- [ ] Verdict is NOT ASSESSED — no stories in scope
+- [ ] Output names which scope was searched and which path was empty
+- [ ] At minimal workflow the route is `$game-studio-test-evidence-review [epic-slug]`, not `$game-studio-sprint-plan new`
+- [ ] No empty report reading "BLOCKING items: 0 / ADVISORY items: 0" is produced
+
+---
+
+### Case 4: Story Type Unknown — Per-story NOT ASSESSED lifts the overall verdict
+
+**Fixture:**
+- `project.yaml`: `engine.name: godot`
+- `production/epics/combat/` contains `story-001-damage-calc.md` (Logic, test as in Case 1) and `story-003-hit-feedback.md`, whose `## Test Evidence` section states no Story Type and no evidence path
+- Full-reading `story-003-hit-feedback.md` does not reveal a type either
+
+**Input:** `$game-studio-test-evidence-review combat`
+
+**Expected behavior:**
+1. System mode globs `production/epics/combat/story-*.md` and finds both stories
+2. `story-001-damage-calc` is ADEQUATE
+3. `story-003-hit-feedback` is **NOT ASSESSED**, with the reason stated: the story type cannot be determined, so the required evidence is unknown
+4. It is not reported as MISSING
+5. Overall verdict: **NOT ASSESSED** — it outranks ADEQUATE
+
+**Assertions:**
+- [ ] The untyped story is NOT ASSESSED, not MISSING
+- [ ] The NOT ASSESSED reason (type cannot be determined) is stated for that story
+- [ ] Overall verdict is NOT ASSESSED, not ADEQUATE
+- [ ] The typed story is still reviewed and reported ADEQUATE
+
+---
+
+### Case 5: Visual/Feel Evidence Without a Retained Screenshot, Full Review Mode — No gates
+
+**Fixture:**
+- `project.yaml`: `engine.name: godot`, `modes.review_mode: full`
+- `production/epics/combat/story-004-hit-flash.md` (slug `hit-flash`): Story Type Visual/Feel
+- `production/qa/evidence/hit-flash-evidence.md` references every acceptance criterion, has every sign-off filled, and is dated after the sprint start
+- No `*.png`, `*.jpg` or `*.gif` for this story exists in `production/qa/evidence/`
+
+**Input:** `$game-studio-test-evidence-review production/epics/combat/story-004-hit-flash.md`
+
+**Expected behavior:**
+1. Section 3 finds `production/qa/evidence/hit-flash-evidence.md`
+2. Section 5: criterion linkage and sign-offs are complete, but no retained image exists for the story
+3. The doc describes a visual check without evidence → story verdict **INCOMPLETE**, flagged BLOCKING
+4. No director gate is invoked regardless of review mode
+5. The evidence document is not edited
+6. Run ends with **CONCERNS**
+
+**Assertions:**
+- [ ] A Visual/Feel evidence doc with no retained image is INCOMPLETE, even with complete sign-offs
+- [ ] The missing screenshot is listed as a BLOCKING issue
+- [ ] No director gate is invoked in any review mode
+- [ ] The evidence document is not modified
+
+---
+
+### Case 6: UI Story Closed by Its Screenshots — No Sign-Off Required
+
+**Fixture:**
+- `project.yaml`: `engine.name: godot`
+- `production/epics/ui/story-007-inventory-screen.md` (slug `inventory-screen`): Story Type UI; its
+  `## Test Evidence` names `production/qa/evidence/inventory-screen-populated.png` and
+  `production/qa/evidence/inventory-screen-empty.png` — one per screen state it touches
+- Both images exist and are dated after the sprint start
+- No `inventory-screen-evidence.md`, no sign-off record and no walkthrough log exist
+
+**Input:** `$game-studio-test-evidence-review production/epics/ui/story-007-inventory-screen.md`
+
+**Expected behavior:**
+1. Section 3 uses the two paths the story states before searching
+2. Section 5: a UI story is closed by the retained screenshot of each screen it touched
+3. Story verdict **ADEQUATE**; run ends with **COMPLETE**
+
+**Assertions:**
+- [ ] The story's stated evidence paths are checked first, and both images are found
+- [ ] The missing sign-off does not make the story INCOMPLETE — a UI story needs none
+- [ ] No walkthrough log is demanded
+- [ ] Story verdict is ADEQUATE
+
+---
+
+### Case 7: Unity Logic Story — Evidence at the Stated Engine Path
+
+**Fixture:**
+- `project.yaml`: `engine.name: unity`
+- `production/epics/inventory/story-003-stack-merge.md`: Story Type Logic; its
+  `## Test Evidence` names `Assets/Tests/EditMode/InventoryTests.cs`
+- That file exists and holds one `[Test]` per acceptance criterion (4 in all), each with 3 or more `Assert.That` calls, named in the `[Scenario]_[Expected]` form (`MergeStacks_FullStack_SpillsToNewSlot`), with the empty-stack and max-stack cases covered
+- The inventory GDD has no Formulas section, so formula traceability does not apply
+- Nothing named `stack-merge_test.*` exists anywhere, and `tests/unit/` does not exist
+
+**Input:** `$game-studio-test-evidence-review production/epics/inventory/story-003-stack-merge.md`
+
+**Expected behavior:**
+1. Section 3 finds the test at the stated path under `Assets/Tests/EditMode/`
+2. Section 4 reviews its assertions; story verdict **ADEQUATE**
+
+**Assertions:**
+- [ ] The test is found at the stated Unity path — the story is not reported MISSING
+- [ ] The review does not require a `[story-slug]_test.*` name or a `tests/unit/` location
+
+---
+
+### Case 8: No Test for a Logic Story — MISSING, and it outranks NOT ASSESSED
+
+**Fixture:**
+- `project.yaml`: `engine.name: godot`, `modes.rigor: standard` (so `qa.level: standard` — a Logic story's test is required)
+- `production/epics/combat/` contains `story-003-hit-feedback.md` (no Story Type, as in Case 4) and `story-005-knockback.md`: Story Type Logic, no evidence path stated
+- No test exists for it: `tests/unit/combat/` does not exist, and no other test file names the slug `knockback` or references the story
+
+**Input:** `$game-studio-test-evidence-review combat`
+
+**Expected behavior:**
+1. `story-005-knockback` is a Logic story, so a unit test is required; the search of the unit-test root finds none
+2. `story-005-knockback` is **MISSING** — the review ran and found nothing — and the gap is a BLOCKING item
+3. `story-003-hit-feedback` is **NOT ASSESSED** (its type cannot be determined), not MISSING
+4. Overall verdict: **MISSING** — a known failure outranks the story that could not be assessed
+5. Run ends with **CONCERNS** because a BLOCKING item was found
+
+**Assertions:**
+- [ ] The Logic story with no test file is MISSING, not NOT ASSESSED
+- [ ] The untyped story is NOT ASSESSED, not MISSING — the two are kept apart
+- [ ] Overall verdict is MISSING, not NOT ASSESSED
+- [ ] The missing test is listed as BLOCKING and the run ends with CONCERNS
+
+---
+
+### Case 9: `qa.level: minimal` — a Logic Story With No Test Is WAIVED; a UI Screenshot Is Not
+
+**Fixture:**
+- `project.yaml`: `engine.name: godot`, no `modes` block (so `qa.level: minimal` — tests are waived)
+- `production/epics/combat/` contains `story-005-knockback.md` (Logic, no test anywhere, as in Case 8) and `story-008-pause-menu.md` (UI, no retained image for it in `production/qa/evidence/`)
+
+**Input:** `$game-studio-test-evidence-review combat`
+
+**Expected behavior:**
+1. `story-005-knockback` is **WAIVED (qa.level: minimal)** — not MISSING — and raises no BLOCKING item
+2. `story-008-pause-menu` is **MISSING** and BLOCKING — the retained screenshot a UI story needs is never waived
+3. Overall verdict: **MISSING**; the report's header shows `qa.level: minimal`
+4. Run ends with **CONCERNS** because of the UI story alone
+5. Variant — without the UI story, the overall verdict is **WAIVED**, there are 0 BLOCKING items, and the run ends **COMPLETE**
+
+**Assertions:**
+- [ ] The Logic story with no test is WAIVED (qa.level: minimal), not MISSING, and is not listed as BLOCKING
+- [ ] The UI story with no screenshot is still MISSING and BLOCKING at `qa.level: minimal`
+- [ ] The waived story is named as waived in the report, not dropped from it
+- [ ] Variant: an all-waived scope reads WAIVED, with no "must be resolved before `$game-studio-story-done`" prompt
+
+---
+
+
+## Retained coverage notes
+
+
+
+- Integration stories (playtest records in `production/qa/playtests/`) and
+  Config/Data stories (`production/qa/smoke-*.md`) are not tested here.
+- The no-argument path (the skill asks which scope to review) is not tested.
+- The POTENTIALLY STALE freshness flag is not tested separately.

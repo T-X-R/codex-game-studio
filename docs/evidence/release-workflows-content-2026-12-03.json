@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-03",
+  "baseRevision": "cbe5fea",
+  "status": "implementation complete; native acceptance pending B/C",
+  "scope": [
+    "S034 patch-notes",
+    "S044 release-checklist",
+    "S078 write-changelog",
+    "A029 release-manager workflow dependencies"
+  ],
+  "sourceReview": {
+    "release-checklist": "All eight cases and checklist domains preserved; device and certification axes separate, actual bug/test/source observations, NOT READY > NOT ASSESSED > READY, no automatic director dispatch or publication. Missing fixture evidence cannot imply READY.",
+    "write-changelog": "All seven cases, selected-range provenance and counts, seven internal categories, player-facing output, metrics, prepend/history preservation and no-history/wrong-history distinction preserved.",
+    "patch-notes": "All seven cases, actual versioned data, tone sources, template priority over style, three formats, player impact and two-copy preservation retained. Both source archive filename conventions reconciled. Pure refactors do not imply player improvements.",
+    "shared": "Both writers use bundled release-history.md with exact engine_row context, bounded selected history and clear alternate-source provenance. Release-manager now has all three required instruction workflows installed."
+  },
+  "runtime": "Node.js v24.22.3 on macOS arm64",
+  "checks": [
+    {
+      "command": "npm --prefix toolkit run build",
+      "result": "PASS"
+    },
+    {
+      "command": "npm --prefix toolkit run lint:content",
+      "result": "PASS",
+      "skills": 27,
+      "roles": 33,
+      "onboarding": 1
+    },
+    {
+      "command": "node --test toolkit/test/content-*.test.mjs",
+      "result": "PASS",
+      "tests": 31,
+      "failures": 0,
+      "skips": 0
+    },
+    {
+      "command": "npm --prefix toolkit run test:pack",
+      "result": "PASS",
+      "assertions": "All new Skill references match canonical bytes after installation/restoration; shared release-history resource resolves; existing archive checks pass."
+    }
+  ],
+  "correctedFailure": {
+    "check": "Initial integrated content validation",
+    "finding": "release-checklist supplied multiple positional config get keys; CLI accepts one",
+    "fix": "Read config get --json and select the required effective fields",
+    "verification": "Rebuilt, lint/content tests and real package check passed after correction"
+  },
+  "pending": [
+    "Representative native release workflow observations and preservation cases in B/C",
+    "Complete integrated core suite",
+    "Remaining required coverage gaps"
+  ],
+  "limits": "Instruction/package checks do not prove native collaboration, readiness verdict behavior or successful release. No publish/deploy/store actions performed; no acceptance boxes checked or catalog rows verified."
+}

@@ -1,0 +1,279 @@
+{
+  "date": "2026-12-03",
+  "baseRevision": "6eb5b6c",
+  "scope": [
+    "T22 debt-register.sh and flaky-stats.sh",
+    "S070 tech-debt",
+    "S072 test-flakiness"
+  ],
+  "status": "implementation complete; native workflow and platform acceptance pending B/C",
+  "runtime": "Node.js v24.22.3, macOS arm64",
+  "sourceCases": {
+    "tech-debt": 9,
+    "test-flakiness": 5
+  },
+  "checks": [
+    {
+      "command": "npm --prefix toolkit run build",
+      "result": "PASS"
+    },
+    {
+      "command": "npm --prefix toolkit run lint:content",
+      "result": "PASS",
+      "skills": 64,
+      "roles": 49,
+      "issues": 0
+    },
+    {
+      "command": "node --test toolkit/test/debt.test.mjs toolkit/test/flakiness.test.mjs toolkit/test/flakiness-cli.test.mjs",
+      "result": "PASS",
+      "tests": 21,
+      "failures": 0,
+      "skips": 0
+    },
+    {
+      "command": "node toolkit/test/debt-parity.mjs",
+      "result": "PASS",
+      "sourceComparisons": 11
+    },
+    {
+      "command": "node toolkit/test/flakiness-parity.mjs",
+      "result": "PASS",
+      "sourceComparisons": 15
+    },
+    {
+      "command": "npm --prefix toolkit run test:pack",
+      "result": "PASS",
+      "assertions": "Actual archive invokes debt pair/register score, stats and match plus flakiness result parsing; unchanged input bytes and existing install/restore/upgrade/detach checks pass"
+    }
+  ],
+  "debtComparison": {
+    "root": "/var/folders/9c/15n4n4352453j0stxgkrlkkr0000gn/T/studio-debt-parity-i983cd",
+    "node": "v24.22.3",
+    "platform": "darwin",
+    "sourceHash": "808d60c6072dab3c8f217283a59e43525ced47dd54dffada4af48269c4b85a37",
+    "comparisons": 11,
+    "result": "PASS",
+    "results": [
+      {
+        "name": "pair-Low-XL",
+        "result": "PASS"
+      },
+      {
+        "name": "pair-High-XL",
+        "result": "PASS"
+      },
+      {
+        "name": "pair-Critical-L",
+        "result": "PASS"
+      },
+      {
+        "name": "pair-Medium-S",
+        "result": "PASS"
+      },
+      {
+        "name": "pair-—-M",
+        "result": "PASS"
+      },
+      {
+        "name": "pair-Low-—",
+        "result": "PASS"
+      },
+      {
+        "name": "register-score-order-and-diagnostics",
+        "result": "PASS"
+      },
+      {
+        "name": "stats-window-false",
+        "result": "PASS"
+      },
+      {
+        "name": "stats-window-true",
+        "result": "PASS"
+      },
+      {
+        "name": "match-any",
+        "result": "PASS"
+      },
+      {
+        "name": "match-TEST debt",
+        "result": "PASS"
+      }
+    ],
+    "intentionalDifferences": [
+      "Full named-column mapping including moved ID",
+      "Comment/fenced examples excluded",
+      "Real calendar dates required and invalid recorded dates diagnosed",
+      "Match retains malformed/duplicate diagnostics",
+      "Confined register paths",
+      "Pair mode rejects irrelevant --register"
+    ],
+    "scope": "Read-only helper comparison; no native workflow, test execution or platform acceptance claim"
+  },
+  "flakinessComparison": {
+    "node": "v24.22.3",
+    "platform": "darwin",
+    "sourceHash": "58dd299af50695589b8c75483ebd58d96d5b0c6bad37d85d7cdc908f1f83d565",
+    "comparisons": 15,
+    "result": "PASS",
+    "checks": [
+      {
+        "name": "junit-explicit",
+        "result": "PASS",
+        "files": 3,
+        "tests": 4,
+        "sourceExit": 0,
+        "nativeExit": 0
+      },
+      {
+        "name": "junit-auto",
+        "result": "PASS",
+        "files": 3,
+        "tests": 4,
+        "sourceExit": 0,
+        "nativeExit": 0
+      },
+      {
+        "name": "nunit-explicit",
+        "result": "PASS",
+        "files": 3,
+        "tests": 5,
+        "sourceExit": 0,
+        "nativeExit": 0
+      },
+      {
+        "name": "nunit-auto",
+        "result": "PASS",
+        "files": 3,
+        "tests": 5,
+        "sourceExit": 0,
+        "nativeExit": 0
+      },
+      {
+        "name": "unreal-explicit",
+        "result": "PASS",
+        "files": 3,
+        "tests": 3,
+        "sourceExit": 0,
+        "nativeExit": 0
+      },
+      {
+        "name": "unreal-auto",
+        "result": "PASS",
+        "files": 3,
+        "tests": 3,
+        "sourceExit": 0,
+        "nativeExit": 0
+      },
+      {
+        "name": "text-explicit",
+        "result": "PASS",
+        "files": 3,
+        "tests": 3,
+        "sourceExit": 0,
+        "nativeExit": 0
+      },
+      {
+        "name": "text-auto",
+        "result": "PASS",
+        "files": 3,
+        "tests": 3,
+        "sourceExit": 0,
+        "nativeExit": 0
+      },
+      {
+        "name": "mixed-formats-auto",
+        "result": "PASS",
+        "files": 12,
+        "tests": 9,
+        "sourceExit": 0,
+        "nativeExit": 0
+      },
+      {
+        "name": "default-filter-and-no-run-details",
+        "result": "PASS",
+        "files": 3,
+        "tests": 4,
+        "sourceExit": 0,
+        "nativeExit": 0
+      },
+      {
+        "name": "caller-run-order",
+        "result": "PASS",
+        "files": 3,
+        "tests": 4,
+        "sourceExit": 0,
+        "nativeExit": 0
+      },
+      {
+        "name": "exact-thresholds-and-sparse-samples",
+        "result": "PASS",
+        "files": 101,
+        "tests": 9,
+        "sourceExit": 0,
+        "nativeExit": 0
+      },
+      {
+        "name": "default-discovery",
+        "result": "PASS",
+        "files": "default",
+        "tests": 3,
+        "sourceExit": 0,
+        "nativeExit": 0
+      },
+      {
+        "name": "no-results-retains-counts-and-run",
+        "result": "PASS",
+        "files": 1,
+        "tests": 0,
+        "sourceExit": 4,
+        "nativeExit": 3
+      },
+      {
+        "name": "unnamed-results-retain-no-id-unknown-and-run",
+        "result": "PASS",
+        "files": 2,
+        "tests": 0,
+        "sourceExit": 4,
+        "nativeExit": 3
+      }
+    ],
+    "intentionalDifferences": [
+      "Invalid UTF-8, malformed/truncated XML and DTDs return explicit unassessed errors; no partial testcase PASS",
+      "Auto detection ignores comment/CDATA examples including text fallback; format keywords inside examples cannot select a parser",
+      "Numeric XML entities decoded; absent testcase name is missing identity even when classname exists",
+      "Repeated same status markers on text summary lines are excluded",
+      "Root-confined paths and no symlink traversal replace arbitrary external source paths",
+      "Duplicate per-file test IDs and identical contents diagnosed; independent-run/code identity never claimed",
+      "No files throws; no recognized named results retains observations with source exit4 normalized to native not-assessed exit3"
+    ],
+    "scope": "Read-only valid-input source comparison; corrected source defects have native regression tests. No live engine, native Skill or cross-platform acceptance claim."
+  },
+  "correctionsDuringDevelopment": [
+    "TypeScript fence delimiter undefined guard corrected before successful build",
+    "Debt header recognition cannot consume a description containing ID; comments parsed with fence state so a fenced literal HTML opener cannot hide later real rows",
+    "Invalid UTF8, truncated/malformed XML, anonymous results and comment/CDATA examples cannot become passing tests",
+    "No-result response retains observed counts/unknown outcomes/per-file details with not_assessed exit3; source exit4 normalized explicitly",
+    "Tech-debt next ID uses actual bundled registry.mjs; invalid proposed top-level registry command removed"
+  ],
+  "coveredBoundaries": [
+    "Half-up score and displayed-score ordering with history retained",
+    "Reordered columns/escaped cells/BOM/CRLF/malformed/duplicate diagnostics",
+    "Real dates, inclusive windows, strict age threshold and exact Open matching",
+    "Four formats, exact tier edges and per-test sparse samples",
+    "Duplicate results/artifacts do not prove independent unchanged-code runs",
+    "Safe paths, invalid input and no-result states without writes"
+  ],
+  "logs": [
+    "/tmp/game-studio-debt-flakiness-build-final.log",
+    "/tmp/game-studio-debt-flakiness-tests-final.log",
+    "/tmp/game-studio-debt-flakiness-content.log",
+    "/tmp/game-studio-debt-parity-final.log",
+    "/tmp/game-studio-debt-flakiness-pack.log"
+  ],
+  "limits": [
+    "Statistics are observations, not release/QA/quarantine verdicts",
+    "14 workflow source cases are mapped, not natively executed",
+    "No full integrated core suite or Windows/desktop acceptance claimed"
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-03",
+  "baseRevision": "57aa7f6",
+  "status": "implementation complete; final platform/host acceptance pending B/C",
+  "scope": [
+    "T25 explicit local-archive upgrade",
+    "generation-aware restore and launcher",
+    "owned-content retirement and interrupted-activation recovery"
+  ],
+  "runtime": "Node.js v24.22.3 on macOS arm64",
+  "implementation": [
+    "Exact package/version and installation/project schema checks with read-only archive preview",
+    "Independent scripts-disabled npm staging; package-byte, lock and real target CLI startup verification",
+    "Existing journal/lock activates launcher, instructions, roles, pin, pointer and ownership together",
+    "Modified owned/unowned conflicts preserved, retired owned originals restored, no fallback to legacy dependencies",
+    "Generation-aware restore/doctor/detach; previous runtime data retained"
+  ],
+  "checks": [
+    {
+      "command": "npm --prefix toolkit run build",
+      "result": "PASS"
+    },
+    {
+      "command": "npm --prefix toolkit run typecheck",
+      "result": "PASS"
+    },
+    {
+      "command": "npm --prefix toolkit run lint:content",
+      "result": "PASS",
+      "skills": 27,
+      "roles": 33
+    },
+    {
+      "command": "node --test toolkit/test/{upgrade,install,binary-transaction,attach,runtime,cli,engine-reference-pointer}.test.mjs",
+      "result": "PASS",
+      "tests": 38,
+      "failures": 0,
+      "skips": 0,
+      "environment": "Provided npm_execpath for this separate Node/npm installation"
+    },
+    {
+      "command": "npm --prefix toolkit test",
+      "result": "PASS",
+      "tests": 543,
+      "failures": 0,
+      "skips": 0,
+      "environment": "Authorized localhost listener for preview test"
+    },
+    {
+      "command": "npm --prefix toolkit run test:pack",
+      "result": "PASS",
+      "assertions": "Real full archive: legacy runtime activation into selected generation, same-version idempotency, global/local mismatch dispatch, removal of generation dependencies followed by offline restore, and safe detach. Focused real npm fixture tests separately exercise different-version upgrades and failure paths."
+    }
+  ],
+  "retainedFailures": [
+    {
+      "check": "First direct focused invocation",
+      "result": "28 passed, 10 failed because bundled Node had no adjacent npm and npm_execpath was omitted",
+      "resolution": "Provided the actual npm-cli.js path; 38 passed without product behavior changes"
+    },
+    {
+      "check": "First full regression",
+      "result": "542 passed, 1 failed with EPERM listening on 127.0.0.1 in sandbox",
+      "resolution": "Reran unchanged suite with authorized localhost listener; all 543 passed"
+    }
+  ],
+  "limits": [
+    "Does not stop already-running older processes or coordinate arbitrary external editors; finish game operations before upgrading",
+    "Unsupported schema migrations and downgrades refuse rather than infer a rollback",
+    "No claim of OS power-loss durability",
+    "Current evidence is macOS Node24; remaining supported-platform/Node26 and native-host acceptance scheduled in B/C",
+    "Full product content migration and release gates remain open"
+  ]
+}

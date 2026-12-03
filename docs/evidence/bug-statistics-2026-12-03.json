@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-03",
+  "baseRevision": "a5e9903",
+  "scope": "T22 bug-stats.sh replacement and release-checklist consumer",
+  "status": "implementation complete; remaining platform/native acceptance pending B/C",
+  "runtime": "Node.js v24.22.3 on macOS arm64",
+  "contract": "bug stats [DIR ...] --today YYYY-MM-DD returns read-only counts, original statuses, system summaries, ages, rows and missingPaths; qualityAssessed is false",
+  "preserved": [
+    "First source header fields, fenced examples, empty records, filename filtering and original status text",
+    "Default single-level scan, explicit recursive scopes and overlapping-path deduplication",
+    "Severity/priority placeholders, closure boundary rules, source day arithmetic, ordering and oldest-open tie behavior"
+  ],
+  "adaptations": [
+    "JSON instead of TSV, with explicit missing paths and nullable absent fields",
+    "Refuse paths outside the selected project and symlink traversal",
+    "Keep Bash parity separate from the portable Node core suite",
+    "Release-checklist consumes observations without treating missing records as a clean release"
+  ],
+  "checks": [
+    {
+      "command": "npm --prefix toolkit run build",
+      "result": "PASS"
+    },
+    {
+      "command": "npm --prefix toolkit run lint:content",
+      "result": "PASS"
+    },
+    {
+      "command": "node --test toolkit/test/bug-stats.test.mjs toolkit/test/cli.test.mjs",
+      "result": "PASS",
+      "tests": 8,
+      "failures": 0,
+      "skips": 0
+    },
+    {
+      "command": "node toolkit/test/bug-stats-parity.mjs",
+      "result": "PASS",
+      "tests": 1,
+      "assertions": "One actual upstream Bash fixture matches all seven bug rows, all counts, order and system summaries"
+    },
+    {
+      "command": "npm --prefix toolkit run test:pack",
+      "result": "PASS",
+      "assertions": "Installed pinned runtime reports missing input explicitly, then a real open S1 record and leap-day age while preserving its file; existing archive/upgrade/restore/detach checks pass"
+    }
+  ],
+  "priorCI": [
+    {
+      "revision": "a5e9903",
+      "run": "https://github.com/T-X-R/codex-game-studio/actions/runs/47072295686",
+      "conclusion": "success"
+    },
+    {
+      "revision": "dd71109",
+      "run": "https://github.com/T-X-R/codex-game-studio/actions/runs/47070644589",
+      "conclusion": "success"
+    }
+  ],
+  "limits": "CI records precede this helper. Current local checks are not complete release-checklist native behavior, game quality, full migration or current cross-platform acceptance. No acceptance checkpoint closed."
+}

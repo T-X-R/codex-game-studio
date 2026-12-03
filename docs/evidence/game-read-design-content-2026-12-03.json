@@ -1,0 +1,252 @@
+{
+  "date": "2026-12-03",
+  "baseRevision": "c8ca363",
+  "scope": [
+    "T22 game-read.sh",
+    "S046 reverse-document",
+    "S014 content-audit",
+    "S042 quick-design",
+    "S077 vertical-slice"
+  ],
+  "status": "implementation complete; native workflow and platform acceptance pending B/C",
+  "runtime": "Node.js v24.22.3, macOS arm64",
+  "sourceCases": {
+    "reverse-document": 8,
+    "content-audit": 9,
+    "quick-design": 6,
+    "vertical-slice": 6
+  },
+  "checks": [
+    {
+      "command": "npm --prefix toolkit run build",
+      "result": "PASS"
+    },
+    {
+      "command": "npm --prefix toolkit run lint:content",
+      "result": "PASS",
+      "skills": 68,
+      "roles": 49,
+      "issues": 0
+    },
+    {
+      "command": "node --test toolkit/test/game-read.test.mjs",
+      "result": "PASS",
+      "tests": 9,
+      "failures": 0,
+      "skips": 0
+    },
+    {
+      "command": "node toolkit/test/game-read-parity.mjs",
+      "result": "PASS",
+      "sourceComparisons": 9,
+      "normalization": "none; exact ordered rows and unchanged inputs"
+    },
+    {
+      "check": "Targeted actual archive installation, file/folder invocation and missing-input exit",
+      "result": "PASS"
+    },
+    {
+      "check": "Canonical/generated/archive/installed consumer resources identical",
+      "result": "PASS",
+      "resources": 19
+    }
+  ],
+  "sourceComparison": {
+    "source": ".claude/scripts/game-read.sh",
+    "sourceSha256": "9532e66f30040f626e1a6a211b78b2e858347c944fe214c4afc7d9d3c72df40b",
+    "node": "v24.22.3",
+    "compared": "Exact ordered TSV rows on isolated identical fixtures; no normalization; both inputs remain byte-identical.",
+    "deliberateFixesExcluded": [
+      "Adjacent and multiline script tag handling",
+      "./ external script source identity",
+      "Page audio/frame facts with no readable scripts",
+      "Safe path/symlink restrictions and explicit uninspected coverage"
+    ],
+    "scope": "Source observation parity only; no game execution, network, browser or human play acceptance.",
+    "pass": true,
+    "cases": [
+      {
+        "name": "standalone-all-observations",
+        "pass": true,
+        "disagreements": []
+      },
+      {
+        "name": "folder-all-observations",
+        "pass": true,
+        "disagreements": []
+      },
+      {
+        "name": "scripts-imports-resources",
+        "pass": true,
+        "disagreements": []
+      },
+      {
+        "name": "minified-mixed-readable",
+        "pass": true,
+        "disagreements": []
+      },
+      {
+        "name": "all-minified",
+        "pass": true,
+        "disagreements": []
+      },
+      {
+        "name": "no-scripts",
+        "pass": true,
+        "disagreements": []
+      },
+      {
+        "name": "caps-and-inline-order",
+        "pass": true,
+        "disagreements": []
+      },
+      {
+        "name": "bom-and-crlf",
+        "pass": true,
+        "disagreements": []
+      },
+      {
+        "name": "empty-external",
+        "pass": true,
+        "disagreements": []
+      }
+    ]
+  },
+  "archive": {
+    "archive": "/var/folders/9c/15n4n4352453j0stxgkrlkkr0000gn/T/game-studio-game-read-package-thr0ulhq/t-x-r-game-studio-0.1.0-alpha.0.tgz",
+    "result": "PASS",
+    "resources": [
+      {
+        "path": ".agents/skills/game-studio-content-audit/SKILL.md",
+        "sha256": "e62c64059b4b04ef25883ab30b84bf0efa3475b5f121c4c22b3278e61ef35118",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-content-audit/references/implementation.md",
+        "sha256": "c688fb7d226815a165f80e7ad5b07ae6bb250fec81fbac3f0ad19f3b99b8d7bc",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-content-audit/references/inventory.md",
+        "sha256": "1f8b2a79d01e02d97b82f9bfdf7ee69dd0e1c886d3ef05e02798fd9d690615ab",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-content-audit/references/report.md",
+        "sha256": "f11ab8bccdcc61f4d3f555194d1b700a1e13c55b652440dc1acba2b90268e236",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-quick-design/SKILL.md",
+        "sha256": "bd19ed493e6f4d21612bdb3b7ea7ed281e280714c1029571106f3d8b4aac05e7",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-quick-design/assets/small-system.md",
+        "sha256": "fc660c0d5782619bd3fd2803f0da38fba65371111b635a77e719e2ecc80e491e",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-quick-design/assets/tuning.md",
+        "sha256": "148eff6e25710b4d37e71742d80f1471f1ea4f16ce37e89ba3b42e9eb22212f5",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-quick-design/assets/tweak-addition.md",
+        "sha256": "59e13603547fa738e0ccae595a539e25934bb6769712334858f95ce77f46a038",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-reverse-document/SKILL.md",
+        "sha256": "ebf5be06b6ad9d578f366d5986e6d1b8c36640eabd93b88471f3d8ee51a890f9",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-reverse-document/references/analysis.md",
+        "sha256": "87c5eae7afa1fa88332b3c27bdea2b02e50157386073c951d3d1e80d0e726655",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-reverse-document/references/documents.md",
+        "sha256": "418d53e46af5e40b82fef5774a0e9048e306ca01abca7e583022617722bf6f7f",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-reverse-document/references/from-a-game.md",
+        "sha256": "41bf9ec6bb77aef2bc7587732f5ea091b1437b83377786f30c4b408293d4d642",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-reverse-document/references/game-observations.md",
+        "sha256": "a4ba5b39810e0ad144226ab39db662385e7998737a68c787054a6ed82d84c6a3",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-vertical-slice/SKILL.md",
+        "sha256": "4fb49756b4790d8fb354299fc9b3eefe345a4a8c0790e70f907351e9d1e1fb57",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-vertical-slice/references/build-and-checkpoint.md",
+        "sha256": "95a22a22c4150e8b793e819c5a0a0d0b59bd18c8d849980aef43cd42bee27b6c",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-vertical-slice/references/playtest-and-verdicts.md",
+        "sha256": "e94190e5f86e8913cabf93e31ef524e183cf2c397e28e4a159507c653d266e4b",
+        "result": "PASS"
+      },
+      {
+        "path": "studio/templates/architecture-doc-from-code.md",
+        "sha256": "4c7532da98432551555bab45cf9583838d72a389e594dd1f0d54383dc3fa78c5",
+        "result": "PASS"
+      },
+      {
+        "path": "studio/templates/concept-doc-from-prototype.md",
+        "sha256": "f901bdf4df160d137bbd6af129e42496895ff72e196007b80914dca18443c950",
+        "result": "PASS"
+      },
+      {
+        "path": "studio/templates/design-doc-from-implementation.md",
+        "sha256": "f536c45974775597f2ad56ba002fe7cbeefce887bab37a1fe771b7f1b5a4a4fc",
+        "result": "PASS"
+      }
+    ],
+    "commandChecks": [
+      "installed schema read effect",
+      "folder and standalone HTML observations",
+      "missing file exit3/not_assessed",
+      "unchanged source bytes and no extra files"
+    ],
+    "scope": "Targeted real archive installation and game-read execution; no repeated full install/upgrade/detach lifecycle"
+  },
+  "sourceFixes": [
+    "Adjacent and multiline script tags are inventoried",
+    "Leading ./ external references normalize correctly",
+    "Page audio/frame observations survive when no readable script exists",
+    "UTF-8 BOM is preserved to avoid inventing a top-level tuning declaration"
+  ],
+  "preservedContracts": [
+    "One-level local imports and ordered source observation families without game execution/network",
+    "Minified/uninspected coverage distinct from observed zero counts",
+    "Full reverse design/architecture/concept/brief outputs and provenance, including full original templates",
+    "Full/single/summary content audit with named and qualitative scope and actual roots",
+    "Three quick-spec formats, consequential classification and actual selected writes/redirects",
+    "Vertical-slice actual build/iteration/play questions, timing/velocity and separate creative and slice verdicts"
+  ],
+  "developmentNotes": [
+    "Initial private reverse-document content check was invalid because game-read was absent; current integrated check uses actual command and passes",
+    "A new BOM regression failed against pre-fix compiled code; final rebuilt nine-case checks pass",
+    "Earlier exact source baseline eight-case run is retained separately; final comparison adds BOM/CRLF"
+  ],
+  "logs": [
+    "/tmp/game-studio-game-read-build-final.log",
+    "/tmp/game-studio-game-read-content.log",
+    "/tmp/game-studio-game-read-package.json"
+  ],
+  "limits": [
+    "No native Skill playthrough, human play acceptance or platform matrix claimed",
+    "No repeated full install/upgrade/detach cycle; only new operation/resources checked in real archive",
+    "Full integrated core still scheduled after remaining implementation"
+  ]
+}
