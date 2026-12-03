@@ -44,13 +44,18 @@ try {
   assert.equal(command(globalCli, 'version').status, 'ok');
   const project = join(temp, '我的 game');
   assert.equal(command(globalCli, 'init', project, '--engine', 'web').status, 'ok');
-  const roles = ['qa-tester', 'qa-lead', 'game-designer', 'lead-programmer', 'gameplay-programmer', 'ai-programmer', 'narrative-director', 'level-designer', 'writer', 'world-builder', 'technical-artist', 'engine-programmer', 'tools-programmer', 'network-programmer', 'performance-analyst', 'devops-engineer', 'release-manager', 'systems-designer', 'ui-programmer', 'ux-designer', 'accessibility-specialist', 'analytics-engineer', 'audio-director', 'economy-designer', 'godot-specialist', 'godot-gdscript-specialist', 'godot-shader-specialist', 'godot-csharp-specialist', 'godot-gdextension-specialist'].map(role => `.codex/agents/game-studio-${role}.toml`);
+  for (const [alias, replacement] of [['changelog', 'write-changelog'], ['help', 'next-step'], ['settings', 'project-settings']]) {
+    await assert.rejects(readFile(join(project, `.agents/skills/game-studio-${alias}/SKILL.md`)), { code: 'ENOENT' });
+    assert.ok(await readFile(join(project, `.agents/skills/game-studio-${replacement}/SKILL.md`)));
+  }
+  const roles = ['qa-tester', 'qa-lead', 'game-designer', 'lead-programmer', 'gameplay-programmer', 'ai-programmer', 'narrative-director', 'level-designer', 'writer', 'world-builder', 'technical-artist', 'engine-programmer', 'tools-programmer', 'network-programmer', 'performance-analyst', 'devops-engineer', 'release-manager', 'sound-designer', 'security-engineer', 'unity-specialist', 'unity-ui-specialist', 'systems-designer', 'ui-programmer', 'ux-designer', 'accessibility-specialist', 'analytics-engineer', 'audio-director', 'economy-designer', 'godot-specialist', 'godot-gdscript-specialist', 'godot-shader-specialist', 'godot-csharp-specialist', 'godot-gdextension-specialist'].map(role => `.codex/agents/game-studio-${role}.toml`);
   for (const role of roles) {
     assert.equal(await readFile(join(project, role), 'utf8'),
       await readFile(join(packageRoot, '..', role), 'utf8'));
   }
   for (const [skill, files] of [
     ['scope-check', ['SKILL.md']],
+    ['team-ui', ['SKILL.md', 'references/coordination.md']],
     ['release-checklist', ['SKILL.md', 'references/evidence.md', 'references/checklist.md']],
     ['write-changelog', ['SKILL.md', 'references/outputs.md']],
     ['patch-notes', ['SKILL.md', 'references/formats.md']],
@@ -183,13 +188,13 @@ try {
   }
   command(globalCli, 'restore', '--project', project, '--archive', archive, '--offline');
   const launcher = join(project, '.game-studio/run.cjs');
-  for (const role of ['ai-programmer', 'narrative-director', 'level-designer', 'writer', 'world-builder', 'technical-artist', 'engine-programmer', 'tools-programmer', 'network-programmer', 'performance-analyst', 'devops-engineer', 'release-manager', 'godot-specialist', 'godot-gdscript-specialist', 'godot-shader-specialist', 'godot-csharp-specialist', 'godot-gdextension-specialist']) {
+  for (const role of ['ai-programmer', 'narrative-director', 'level-designer', 'writer', 'world-builder', 'technical-artist', 'engine-programmer', 'tools-programmer', 'network-programmer', 'performance-analyst', 'devops-engineer', 'release-manager', 'sound-designer', 'security-engineer', 'unity-specialist', 'unity-ui-specialist', 'godot-specialist', 'godot-gdscript-specialist', 'godot-shader-specialist', 'godot-csharp-specialist', 'godot-gdextension-specialist']) {
     const godotRole = `.codex/agents/game-studio-${role}.toml`;
     const restoredGodotRole = command(launcher, 'resource', 'path', godotRole, '--project', project).data.path;
     assert.ok(restoredGodotRole.startsWith(join(project, '.game-studio/node_modules')));
     assert.deepEqual(await readFile(restoredGodotRole), await readFile(join(packageRoot, '..', godotRole)));
   }
-  for (const [skill, count] of [['setup-engine', 14], ['test-setup', 7], ['asset-spec', 3], ['asset-audit', 2], ['art-bible', 5], ['scope-check', 1], ['ux-design', 8], ['ux-review', 4], ['release-checklist', 3], ['write-changelog', 2], ['patch-notes', 2]]) {
+  for (const [skill, count] of [['setup-engine', 14], ['test-setup', 7], ['asset-spec', 3], ['asset-audit', 2], ['art-bible', 5], ['scope-check', 1], ['ux-design', 8], ['ux-review', 4], ['release-checklist', 3], ['write-changelog', 2], ['patch-notes', 2], ['team-ui', 2]]) {
     const setupId = `.agents/skills/game-studio-${skill}`;
     const restoredSetup = JSON.parse(execute(launcher, ['resource', 'path', setupId, '--json'], project)).data.path;
     assert.ok(restoredSetup.startsWith(join(project, '.game-studio/node_modules')));

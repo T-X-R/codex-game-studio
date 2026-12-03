@@ -260,7 +260,8 @@ skills:
     priority: medium
     category: team
     target: .agents/skills/game-studio-team-ui/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/team/team-ui-codex.md
 
   - name: team-combat
     spec: studio-tests/skills/team/team-combat.md
@@ -1162,7 +1163,8 @@ agents:
     last_category_result: ""
     category: specialist
     target: .codex/agents/game-studio-sound-designer.toml
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/roles/sound-designer-codex.md
 
   - name: engine-programmer
     spec: studio-tests/agents/specialists/engine-programmer.md
@@ -1205,7 +1207,8 @@ agents:
     last_category_result: ""
     category: specialist
     target: .codex/agents/game-studio-security-engineer.toml
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/roles/security-engineer-codex.md
 
   - name: accessibility-specialist
     spec: studio-tests/agents/qa/accessibility-specialist.md
@@ -1316,7 +1319,8 @@ agents:
     last_category_result: ""
     category: engine
     target: .codex/agents/game-studio-unity-specialist.toml
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/roles/unity-specialist-codex.md
 
   - name: unity-ui-specialist
     spec: studio-tests/agents/engine/unity/unity-ui-specialist.md
@@ -1326,7 +1330,8 @@ agents:
     last_category_result: ""
     category: engine
     target: .codex/agents/game-studio-unity-ui-specialist.toml
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/roles/unity-ui-specialist-codex.md
 
   - name: unity-shader-specialist
     spec: studio-tests/agents/engine/unity/unity-shader-specialist.md
@@ -1530,10 +1535,13 @@ target_platform: codex
 aliases:
   - name: changelog
     replacement: write-changelog
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/legacy-aliases-codex.md
   - name: help
     replacement: next-step
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/legacy-aliases-codex.md
   - name: settings
     replacement: project-settings
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/legacy-aliases-codex.md

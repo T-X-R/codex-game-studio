@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-03",
+  "baseRevision": "dd71109",
+  "status": "instruction implementation complete; native acceptance pending B/C",
+  "scope": [
+    "S069 team-ui",
+    "A030 security-engineer",
+    "A031 sound-designer",
+    "A044 unity-specialist",
+    "A045 unity-ui-specialist",
+    "S011/S026/S050 retired alias routing"
+  ],
+  "sourceReview": {
+    "team-ui": "All phases and six source cases, active-set/team-size rules, actual authoring/delegation and three review streams retained. Read-only coordinator review and assigned UI programmer runtime checks respect installed role ownership. Missing roles and engines remain explicit dependencies.",
+    "sound-designer": "All five cases, SFX/event/mix/variation/ambience duties and specification-only boundary retained.",
+    "security-engineer": "All five cases, implementation duties, seven-item review, severity/multiplayer escalation, scope and finding format retained. Source cryptographic/transport claims qualified; no native or legal assessment claimed.",
+    "unity-specialist": "All five cases, architecture/configuration and version-specific reference responsibilities preserved. Direct feature-authoring prohibition retained; unavailable sub-specialists remain explicit.",
+    "unity-ui-specialist": "All five cases, actual UXML/USS/C#/UGUI implementation, state binding, focus/input, accessibility/localization and performance duties retained. Version-dependent examples and serialization rules preserved without engine execution claims.",
+    "aliases": "Three approved retirements route through onboarding/README to existing canonical Skills, preserving argument intent without duplicate entrypoints or interception of host commands. Native routing scenarios explicitly queued."
+  },
+  "runtime": "Node.js v24.22.3 on macOS arm64",
+  "checks": [
+    {
+      "command": "npm --prefix toolkit run build",
+      "result": "PASS"
+    },
+    {
+      "command": "npm --prefix toolkit run lint:content",
+      "result": "PASS",
+      "counts": {
+        "skills": 28,
+        "onboarding": 1,
+        "roles": 37
+      },
+      "catalog": {
+        "skills": {
+          "total": 75,
+          "pending": 47,
+          "partial": 28,
+          "verified": 0
+        },
+        "agents": {
+          "total": 49,
+          "pending": 12,
+          "partial": 37,
+          "verified": 0
+        },
+        "aliases": {
+          "total": 3,
+          "pending": 0,
+          "partial": 3,
+          "verified": 0
+        }
+      }
+    },
+    {
+      "command": "node --test toolkit/test/content-*.test.mjs",
+      "result": "PASS",
+      "tests": 31,
+      "failures": 0,
+      "skips": 0
+    },
+    {
+      "command": "npm --prefix toolkit run test:pack",
+      "result": "PASS",
+      "assertions": "New roles and team-ui references match canonical installed/restored resources; all alias replacements present and duplicate alias entrypoints absent. Existing real upgrade, restoration and detach assertions pass."
+    }
+  ],
+  "priorIntegratedRegression": {
+    "revision": "dd71109",
+    "tests": 543,
+    "failures": 0,
+    "skips": 0,
+    "scope": "Precedes this instruction-only batch; not claimed rerun for these additions."
+  },
+  "pending": [
+    "Complete remaining Unity/Unreal specialist implementations",
+    "Native team-ui coordination and mode/ownership behavior",
+    "Native alias routing and argument preservation",
+    "Representative role behavior and final core/platform acceptance"
+  ],
+  "limits": "Instruction/package validation proves no engine execution, measured security/performance, usability, accessibility or native delegation. No catalog item verified and no acceptance checkbox checked."
+}

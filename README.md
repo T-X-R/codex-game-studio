@@ -117,6 +117,12 @@ human play acceptance. Automatic checkpoint hooks remain unverified.
 
 ## Upgrade, recovery and removal
 
+The legacy Game Studio names `changelog`, `help` and `settings` are retired. Use
+`$game-studio-write-changelog`, `$game-studio-next-step` and
+`$game-studio-project-settings`, respectively, with the same requested arguments.
+The onboarding `$game-studio` Skill also explains this mapping. These are not
+aliases for Codex's own slash commands, and no duplicate Skills are installed.
+
 Development builds support an explicit upgrade from a local toolkit archive:
 
 ```bash

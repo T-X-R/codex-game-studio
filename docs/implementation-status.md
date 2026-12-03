@@ -33,6 +33,15 @@ affected reruns in B/C; do not present historical sessions as currently executin
 
 ## Implementation completed under the revised strategy
 
+- S069 team-ui, sound/security and Unity engine/UI roles preserve full source
+  contracts and adapted cases. Three legacy aliases now route through onboarding
+  and README to canonical replacements, with no duplicate entrypoints. Build,
+  content validation, 31 focused tests and actual package checks pass; see
+  [batch evidence](evidence/ui-roles-aliases-content-2026-12-03.json). Catalog at this
+  batch: 28 partial Skills/47 pending, 37 partial roles/12 pending, three partial
+  aliases; none verified. Remaining engine-role dependencies and native acceptance
+  are tracked separately; no engine execution is claimed by this content work.
+
 - T25 local-archive upgrade now stages an independent runtime, verifies target
   startup and transactionally activates its pin and owned integration. Conflicts,
   interrupted recovery, retired owned files, selected-generation restore and safe

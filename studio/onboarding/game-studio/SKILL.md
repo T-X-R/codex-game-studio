@@ -1,9 +1,32 @@
 ---
 name: game-studio
-description: Set up Codex Game Studio for a new game or an existing game workspace, then route to the installed game development workflows. Use when the user wants to make a game or enable this toolkit in a game project.
+description: Set up Codex Game Studio for a new game or an existing workspace, then route to installed game workflows. Use to make a game, enable the toolkit, or map a legacy Game Studio workflow name to its Codex replacement.
 ---
 
 # Game Studio
+
+## Legacy Game Studio names
+
+When the request explicitly refers to a legacy **Game Studio** workflow, use this
+mapping before setup. These are retired names, not installed aliases or intercepted
+Codex slash commands:
+
+| Old workflow | Installed replacement |
+| --- | --- |
+| changelog | `$game-studio-write-changelog` |
+| help | `$game-studio-next-step` |
+| settings | `$game-studio-project-settings` |
+
+Read the corresponding installed Skill and carry the user's arguments unchanged,
+including an empty argument, multiword context, version/sprint or `--local` setting.
+Briefly name the replacement, then follow its actual workflow. Do not invent a
+nested-Skill tool or repeat its work here. If the replacement is missing, report
+the missing capability and setup/upgrade remedy rather than claiming it ran.
+Do not reinitialize an attached project just to route a name. Ambiguous requests
+about Codex's own help or settings are not Game Studio migration requests; clarify
+the intended product when necessary. Native host commands keep their own behavior.
+
+## Set up a game workspace
 
 Use the user's current game directory. Inspect its files before choosing `init`
 for an empty directory or `attach` for an existing project. Preserve the chosen
