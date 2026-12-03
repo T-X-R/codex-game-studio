@@ -1341,7 +1341,8 @@ agents:
     last_category_result: ""
     category: engine
     target: .codex/agents/game-studio-unity-shader-specialist.toml
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/roles/unity-shader-specialist-codex.md
 
   - name: unity-dots-specialist
     spec: studio-tests/agents/engine/unity/unity-dots-specialist.md
@@ -1351,7 +1352,8 @@ agents:
     last_category_result: ""
     category: engine
     target: .codex/agents/game-studio-unity-dots-specialist.toml
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/roles/unity-dots-specialist-codex.md
 
   - name: unity-addressables-specialist
     spec: studio-tests/agents/engine/unity/unity-addressables-specialist.md
@@ -1361,7 +1363,8 @@ agents:
     last_category_result: ""
     category: engine
     target: .codex/agents/game-studio-unity-addressables-specialist.toml
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/roles/unity-addressables-specialist-codex.md
 
   # Engine Specialists — Unreal
   - name: unreal-specialist
@@ -1445,7 +1448,8 @@ agents:
     last_category_result: ""
     category: operations
     target: .codex/agents/game-studio-live-ops-designer.toml
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/roles/live-ops-designer-codex.md
 
   - name: community-manager
     spec: studio-tests/agents/operations/community-manager.md
@@ -1455,7 +1459,8 @@ agents:
     last_category_result: ""
     category: operations
     target: .codex/agents/game-studio-community-manager.toml
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/roles/community-manager-codex.md
 
   - name: analytics-engineer
     spec: studio-tests/agents/operations/analytics-engineer.md
@@ -1487,7 +1492,8 @@ agents:
     last_category_result: ""
     category: operations
     target: .codex/agents/game-studio-localization-lead.toml
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/roles/localization-lead-codex.md
 
   # QA & Creative
   - name: qa-tester
@@ -1508,7 +1514,8 @@ agents:
     last_category_result: ""
     category: specialist
     target: .codex/agents/game-studio-prototyper.toml
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/roles/prototyper-codex.md
 
   - name: writer
     spec: studio-tests/agents/specialists/writer.md

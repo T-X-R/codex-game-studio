@@ -48,7 +48,7 @@ try {
     await assert.rejects(readFile(join(project, `.agents/skills/game-studio-${alias}/SKILL.md`)), { code: 'ENOENT' });
     assert.ok(await readFile(join(project, `.agents/skills/game-studio-${replacement}/SKILL.md`)));
   }
-  const roles = ['qa-tester', 'qa-lead', 'game-designer', 'lead-programmer', 'gameplay-programmer', 'ai-programmer', 'narrative-director', 'level-designer', 'writer', 'world-builder', 'technical-artist', 'engine-programmer', 'tools-programmer', 'network-programmer', 'performance-analyst', 'devops-engineer', 'release-manager', 'sound-designer', 'security-engineer', 'unity-specialist', 'unity-ui-specialist', 'systems-designer', 'ui-programmer', 'ux-designer', 'accessibility-specialist', 'analytics-engineer', 'audio-director', 'economy-designer', 'godot-specialist', 'godot-gdscript-specialist', 'godot-shader-specialist', 'godot-csharp-specialist', 'godot-gdextension-specialist'].map(role => `.codex/agents/game-studio-${role}.toml`);
+  const roles = ['qa-tester', 'qa-lead', 'game-designer', 'lead-programmer', 'gameplay-programmer', 'ai-programmer', 'narrative-director', 'level-designer', 'writer', 'world-builder', 'technical-artist', 'engine-programmer', 'tools-programmer', 'network-programmer', 'performance-analyst', 'devops-engineer', 'release-manager', 'sound-designer', 'security-engineer', 'unity-specialist', 'unity-ui-specialist', 'live-ops-designer', 'community-manager', 'localization-lead', 'prototyper', 'unity-dots-specialist', 'unity-shader-specialist', 'unity-addressables-specialist', 'systems-designer', 'ui-programmer', 'ux-designer', 'accessibility-specialist', 'analytics-engineer', 'audio-director', 'economy-designer', 'godot-specialist', 'godot-gdscript-specialist', 'godot-shader-specialist', 'godot-csharp-specialist', 'godot-gdextension-specialist'].map(role => `.codex/agents/game-studio-${role}.toml`);
   for (const role of roles) {
     assert.equal(await readFile(join(project, role), 'utf8'),
       await readFile(join(packageRoot, '..', role), 'utf8'));
@@ -68,6 +68,14 @@ try {
       assert.deepEqual(await readFile(join(project, path)), await readFile(join(packageRoot, '..', path)));
     }
   }
+  for (const name of ['prototype-report.md', 'vertical-slice-report.md']) {
+    const id = `studio/docs/templates/${name}`;
+    assert.deepEqual(await readFile(command(globalCli, 'resource', 'path', id).data.path),
+      await readFile(join(packageRoot, '..', id)));
+  }
+  const incidentTemplate = 'studio/docs/templates/incident-response.md';
+  assert.deepEqual(await readFile(command(globalCli, 'resource', 'path', incidentTemplate).data.path),
+    await readFile(join(packageRoot, '..', incidentTemplate)));
   const historyResource = 'studio/docs/release-history.md';
   assert.deepEqual(await readFile(command(globalCli, 'resource', 'path', historyResource).data.path),
     await readFile(join(packageRoot, '..', historyResource)));
@@ -198,7 +206,7 @@ try {
   assert.equal(bugStats.data.counts.openBySeverity.S1, 1);
   assert.equal(bugStats.data.oldestOpen.ageDays, 2);
   assert.equal(await readFile(join(project, 'production/qa/bugs/BUG-0001.md'), 'utf8'), bugRecord);
-  for (const role of ['ai-programmer', 'narrative-director', 'level-designer', 'writer', 'world-builder', 'technical-artist', 'engine-programmer', 'tools-programmer', 'network-programmer', 'performance-analyst', 'devops-engineer', 'release-manager', 'sound-designer', 'security-engineer', 'unity-specialist', 'unity-ui-specialist', 'godot-specialist', 'godot-gdscript-specialist', 'godot-shader-specialist', 'godot-csharp-specialist', 'godot-gdextension-specialist']) {
+  for (const role of ['ai-programmer', 'narrative-director', 'level-designer', 'writer', 'world-builder', 'technical-artist', 'engine-programmer', 'tools-programmer', 'network-programmer', 'performance-analyst', 'devops-engineer', 'release-manager', 'sound-designer', 'security-engineer', 'unity-specialist', 'unity-ui-specialist', 'live-ops-designer', 'community-manager', 'localization-lead', 'prototyper', 'unity-dots-specialist', 'unity-shader-specialist', 'unity-addressables-specialist', 'godot-specialist', 'godot-gdscript-specialist', 'godot-shader-specialist', 'godot-csharp-specialist', 'godot-gdextension-specialist']) {
     const godotRole = `.codex/agents/game-studio-${role}.toml`;
     const restoredGodotRole = command(launcher, 'resource', 'path', godotRole, '--project', project).data.path;
     assert.ok(restoredGodotRole.startsWith(join(project, '.game-studio/node_modules')));

@@ -33,6 +33,14 @@ affected reruns in B/C; do not present historical sessions as currently executin
 
 ## Implementation completed under the revised strategy
 
+- Unity Addressables/DOTS/shader, live operations/community, localization and
+  prototyping roles retain full duties and 35 mapped original cases, with required
+  incident/prototype/slice templates. Build/content and installed/restored package
+  checks pass; see [evidence](evidence/unity-operations-content-2026-12-03.json).
+  Catalog at this batch: 28 partial Skills/47 pending, 44 partial roles/5 pending,
+  three partial aliases; none verified. Remaining Unreal roles and native acceptance
+  are tracked separately; these content checks do not establish domain execution.
+
 - T22 `bug stats` now supplies portable read-only bug observations to release
   preparation. First-field/status/date/count behavior matches the retained source;
   missing records stay explicit. Build/content, eight focused core checks, one
