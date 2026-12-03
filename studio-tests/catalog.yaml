@@ -287,7 +287,8 @@ skills:
     priority: medium
     category: team
     target: .agents/skills/game-studio-team-narrative/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/team/team-narrative-codex.md
 
   - name: team-audio
     spec: studio-tests/skills/team/team-audio.md
@@ -300,7 +301,8 @@ skills:
     priority: medium
     category: team
     target: .agents/skills/game-studio-team-audio/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/team/team-audio-codex.md
 
   - name: team-level
     spec: studio-tests/skills/team/team-level.md
@@ -555,7 +557,8 @@ skills:
     priority: low
     category: analysis
     target: .agents/skills/game-studio-balance-check/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/analysis/balance-check-codex.md
 
   - name: asset-audit
     spec: studio-tests/skills/analysis/asset-audit.md
@@ -648,7 +651,8 @@ skills:
     priority: low
     category: analysis
     target: .agents/skills/game-studio-security-audit/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/analysis/security-audit-codex.md
 
   - name: test-evidence-review
     spec: studio-tests/skills/analysis/test-evidence-review.md
@@ -700,7 +704,8 @@ skills:
     priority: low
     category: utility
     target: .agents/skills/game-studio-bug-report/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/utility/bug-report-codex.md
 
   - name: hotfix
     spec: studio-tests/skills/utility/hotfix.md
@@ -713,7 +718,8 @@ skills:
     priority: low
     category: utility
     target: .agents/skills/game-studio-hotfix/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/utility/hotfix-codex.md
 
   - name: prototype
     spec: studio-tests/skills/utility/prototype.md
@@ -832,7 +838,8 @@ skills:
     priority: low
     category: utility
     target: .agents/skills/game-studio-localize/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/utility/localize-codex.md
 
   - name: launch-checklist
     spec: studio-tests/skills/utility/launch-checklist.md
@@ -965,7 +972,8 @@ skills:
     priority: low
     category: utility
     target: .agents/skills/game-studio-bug-triage/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/utility/bug-triage-codex.md
 
   - name: asset-spec
     spec: studio-tests/skills/utility/asset-spec.md

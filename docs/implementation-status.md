@@ -19,14 +19,15 @@ and key Hook behavior. Finally reuse valid prior evidence and fill relevant gaps
 Deep specialist/engine/GPU matrices are not prerequisites for independent content
 development; run them for affected executable behavior, defects or support claims.
 
-Current implementation batch (2026-12-03, based on `95b27d5`): the catalog records
-30 partial Skills/45 pending, all 49 roles partial and three partial aliases;
+Current implementation batch (2026-12-03, based on `b60cdc3`): the catalog records
+38 partial Skills/37 pending, all 49 roles partial and three partial aliases;
 none are verified. These are migration declarations, not a percentage of finished
 functionality. Implementation-complete entries await B/C acceptance; their source
 review and focused checks are recorded below.
 
-Code markers, asset scanning, all Unreal roles and launch/team-release workflows
-are integrated. Remaining workflow/helper candidates stay outside these counts.
+Code markers, asset scanning, all Unreal roles and eight further analysis/bug/
+production workflows are integrated. Remaining workflow/helper candidates stay
+outside these counts; hotfix's conditional team-QA branch still depends on S067.
 See the [active handoff](../tasks/todo.md#current-execution-queue) for the next work.
 The full integrated core suite has not yet passed against the completed product,
 because Phase A is still open.
@@ -44,6 +45,13 @@ the required affected reruns in B/C; distinguish current development from those
 historical sessions.
 
 ## Implementation completed under the revised strategy
+
+- Security audit, balance check, bug reporting/triage/hotfix, localization and audio/
+  narrative teams retain all duties and 51 source-case mappings. Build/content and
+  canonical-byte checks of 22 files in the actual archive pass. This instruction-only
+  batch did not repeat the unchanged full installer lifecycle or validator unit suite.
+  [Evidence](evidence/analysis-bugs-production-content-2026-12-03.json) names conditional
+  dependencies and keeps actual host/game/human acceptance unassessed.
 
 - Asset scanning, launch/team-release and the five Unreal roles retain their source
   contracts and required references. Build/content, 35 affected tests, actual source
