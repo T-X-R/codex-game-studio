@@ -29,9 +29,10 @@ developing the next independent item. Historical results and failures remain int
 During Phase A, test changed executable behavior as it is implemented, including
 meaningful failure/preservation cases. Review every migrated instruction and its
 references for domain fidelity and run content validation. Run package checks when
-installation, bundling or resource resolution changes; use integration checkpoints
-for the full regression suite. Fix a known defect affecting the current feature
-before treating that feature as implemented. A focused host probe is appropriate
+installation, bundling or resource resolution changes. Reserve the full regression
+suite for Phase B after A-READY, rather than every batch integration. Broaden an
+earlier check only for a concrete affected behavior or failure. Fix a known defect
+affecting the current feature before treating that feature as implemented. A focused host probe is appropriate
 when an unresolved host contract blocks implementation; exhaustive host, engine,
 GPU and specialist-domain matrices are not prerequisites for unrelated development.
 
@@ -436,9 +437,18 @@ unresolved requirement, and record that reason briefly in the existing task.
 Combine instruction additions into cohesive batches before packaging. A content
 batch needs resource validation, but unchanged archive/install mechanics do not
 require repeating the full install/upgrade/detach cycle for each Skill or role.
-At the A-to-B checkpoint, run the full core suite on the assembled product. After
-a fix, rerun the affected tests; broaden only when the shared changes or failure
+Close A-READY by reviewing the integrated implementation and its focused-check
+results; then run the full core suite once as the opening work of Phase B. Do not
+run it twice to satisfy both A-READY and B-BASE. After a fix, rerun the affected
+tests; broaden only when the shared changes or failure
 justify it. Validate the final deliverable after the last material change.
+
+Passing a focused check ends that development check. Return to unfinished
+implementation instead of expanding the fixture, adding another reviewer or
+starting a deeper engine exercise without an identified requirement gap. During
+Phase C, each additional run must name the uncovered assertion or invalidated
+evidence it addresses; reuse applicable A/B evidence. Required missing results
+remain open, while optional cases retain an explicit reason for deferral.
 
 Phase A uses the relevant subset of these checks; Phase B runs them together on
 the complete integrated product. These are the required core tests, not a claim

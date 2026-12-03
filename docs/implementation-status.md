@@ -19,7 +19,7 @@ and key Hook behavior. Finally reuse valid prior evidence and fill relevant gaps
 Deep specialist/engine/GPU matrices are not prerequisites for independent content
 development; run them for affected executable behavior, defects or support claims.
 
-Current implementation batch (2026-12-03, based on `b60cdc3`): the catalog records
+Current integrated snapshot (2026-12-03, `f20f118`): the catalog records
 38 partial Skills/37 pending, all 49 roles partial and three partial aliases;
 none are verified. These are migration declarations, not a percentage of finished
 functionality. Implementation-complete entries await B/C acceptance; their source
@@ -31,6 +31,14 @@ outside these counts; hotfix's conditional team-QA branch still depends on S067.
 See the [active handoff](../tasks/todo.md#current-execution-queue) for the next work.
 The full integrated core suite has not yet passed against the completed product,
 because Phase A is still open.
+
+Current work therefore remains implementation and candidate integration. Candidate
+completion is reported separately from canonical integration, and canonical
+integration separately from live acceptance. Full regression starts in B after
+A-READY; it is not repeated for each content batch or separately to close A-READY.
+Phase C adds only required uncovered assertions and affected regressions after
+reviewing usable prior evidence. The active queue in `tasks/todo.md` owns the next
+actions; historical test records below are not a new execution queue.
 
 The [test trigger table](../tasks/plan.md#core-suite-and-timing) now specifies when
 to stop focused development checks and return to implementation. This planning

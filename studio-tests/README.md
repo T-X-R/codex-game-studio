@@ -59,6 +59,10 @@ defines that subset and its stopping point. Documentation-only planning changes
 need consistency review. Instruction changes need source/content and affected
 resource checks, not a rerun of unchanged validator unit tests or a full package
 lifecycle for every role. Batch package checks at relevant integration points.
+The full regression suite starts in B after A-READY; a batch integration does not
+trigger it by itself, and A-READY does not need a duplicate full run. Stop focused
+checks once their relevant assertions pass and return to implementation. In C,
+name the uncovered assertion or affected evidence before adding a test run.
 Build first, then run tests against stable generated resources. `test:browser`
 requires an available Chromium-family browser. These commands do not replace
 scheduled live host checks or prove native-engine execution.

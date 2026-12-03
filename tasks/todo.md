@@ -10,7 +10,7 @@ Source identities and proposed dispositions: [migration-inventory.md](migration-
 - Follow the owner-approved sequence: **A — complete implementation; B — pass integrated core tests; C — close relevant coverage gaps and deliver**. All original capabilities and source identities remain in scope. The revised policy in [plan section 10](plan.md#10-verification-and-release-criteria) governs test scheduling, including earlier per-item specs.
 - Dependencies mean the actual interfaces, resources and behavior needed to implement a task. An open C0–C5 acceptance checkpoint does not by itself block independent development. Resolve a blocking host-contract uncertainty with a focused probe, then continue implementation.
 - Use cohesive, reviewable batches. Keep source-to-target mappings for each item; do not fragment a complete Skill and its references merely to satisfy a five-file limit. Split unrelated features, not inseparable content.
-- During A, run build/type checks when relevant, content validation for instruction changes, and focused tests for changed executable behavior, including meaningful failure/preservation cases. Run packed checks for bundling/install changes and full regression at integration checkpoints. Fix known defects in the current feature; do not postpone them to C.
+- During A, run build/type checks when relevant, content validation for instruction changes, and focused tests for changed executable behavior, including meaningful failure/preservation cases. Run packed checks for bundling/install changes; reserve full regression for B after A-READY, not each batch integration. Broaden an earlier check only for an affected behavior or failure. Fix known defects in the current feature; do not postpone them to C.
 - Reuse valid evidence; rerun affected tests after relevant changes, failures or a required evidence gap. Do not run every engine/GPU/professional-role scenario before migrating the next item. Preserve historical failures and distinguish NOT ASSESSED from PASS.
 - Parallel workers own disjoint paths and dependencies. The coordinator owns shared catalog/status updates, integration and generated-resource builds. Complete a shared build before tests that consume its output; never manually edit generated resources.
 - Record concise revision, environment, assertion/result and log/artifact references. Snapshot/hash files when needed to prove preservation or artifact identity, not as a repeated whole-tree ritual. Retain required final evidence durably rather than relying only on temporary paths.
@@ -24,6 +24,11 @@ annotation when a row's full implementation, source mapping and development chec
 have actually passed. A renamed entrypoint or incomplete references do not qualify.
 Catalog `partial` may therefore include implementation-complete items awaiting
 live acceptance; `verified` requires the applicable migration evidence.
+
+Use these distinctions in handoffs: **candidate ready** means isolated work awaits
+review/integration; **implementation complete** means canonical files, dependencies
+and relevant development checks are complete; **accepted** means the applicable
+B/C evidence is complete. A candidate delivery is not a completed implementation.
 
 Phase A can finish while these acceptance boxes remain open, provided every
 implementation is complete and its remaining tests are explicitly queued. C0–C5
@@ -44,7 +49,7 @@ development verification at the appropriate depth.
 | --- | --- | --- |
 | Runtime helpers | Code markers, asset scanning and review scope are integrated; review/integrate plan-math and remaining T22 helper/rule contracts | Coordinator owns shared command dispatch and builds; helper workers supply isolated changes and affected tests |
 | Specialist roles | All 49 role definitions are integrated; retain representative native acceptance in B/C | Candidate delivery is not installed implementation or native acceptance |
-| Release workflows | Release, bug and audio/narrative/localization batches are integrated; continue story planning/implementation and combat/level/polish teams | Preserve release authorization and real sign-off requirements; do not execute a release while migrating instructions |
+| Workflow integration | Release, bug and audio/narrative/localization batches are integrated; review/integrate perf-profile, combat/level/polish, create-epics, create-stories and dev-story candidates | Integrate dependencies together where necessary; candidates do not enter installed counts before integration and focused checks |
 | Remaining workflows | Continue unimplemented S rows in independent families once their actual resources/interfaces exist | Finish complete workflow/reference sets; queue representative live cases for B/C |
 | Integration and delivery | Reconcile runtime, rules, Hooks, resources and documentation against the inventory, then close A-READY | Shared catalog/status changes and generated-resource operations have one coordinator |
 
@@ -53,6 +58,8 @@ the existing rows as work integrates; do not keep appending competing active
 queues. Report progress as **implemented**, **in development/integration**,
 **core-test result**, and **remaining required gaps**. Catalog counts and unchecked
 acceptance totals are not a completion percentage or a time estimate.
+Preserve release authorization and actual sign-off requirements; migrating a
+release workflow does not authorize executing a release.
 
 ### A — Complete the full implementation
 
@@ -70,6 +77,8 @@ experiments early only for a concrete implementation blocker or affected code.
 
 Run against one identified integrated revision/archive; fix failures and rerun
 related regressions. Use existing tests rather than duplicating their harnesses.
+Start this stage after A-READY; its first full run also serves the A-to-B
+integration checkpoint. Do not repeat that run just to check two task rows.
 
 - [ ] B-BASE Build, typecheck, content/inventory validation and the complete existing deterministic unit/integration suite pass on the supported Node versions. Inspect skips and failures; no blanket success from a zero-test run.
 - [ ] B-INSTALL The real archive and template route pass init/attach/restore, repeated setup, configuration, upgrade/conflict/rollback and safe detach, preserving user-owned files and unrelated settings.

@@ -18,6 +18,9 @@ return to implementation; broaden testing only for an affected behavior, failure
 or required evidence gap. Batch content/resource checks and avoid repeating the
 full package lifecycle for each instruction-only addition. Planning documentation
 changes need consistency review, not runtime regression tests.
+Reserve the full regression run for Phase B after implementation readiness; do
+not run it separately for each batch or duplicate it to close A-READY. Keep
+candidate delivery, canonical implementation and behavioral acceptance distinct.
 
 For toolkit development, work under `toolkit/`; the root `src/` belongs to games
 created from the template. Canonical Codex Skills live in `.agents/skills` and
