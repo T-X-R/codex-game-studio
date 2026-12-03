@@ -20,7 +20,7 @@ Deep specialist/engine/GPU matrices are not prerequisites for independent conten
 development; run them for affected executable behavior, defects or support claims.
 
 This revision changes scheduling, not existing test results or catalog states.
-The 2026-11-13 catalog still records 18 partial Skills and 57 pending, 21 partial
+At the 2026-11-13 checkpoint the catalog recorded 18 partial Skills and 57 pending, 21 partial
 roles and 28 pending, plus three pending aliases; no row is fully verified.
 Those states are not a percentage of implemented functionality. No new runtime
 test or completion claim is made by this documentation change.
@@ -33,13 +33,23 @@ affected reruns in B/C; do not present historical sessions as currently executin
 
 ## Implementation completed under the revised strategy
 
+- S004 art-bible, S005 asset-audit, Technical Artist, Engine Programmer and Tools
+  Programmer now preserve their full source duties and required resources.
+  Build/typecheck/content, 31 focused content tests and actual installed/restored
+  package checks pass; [batch evidence](evidence/art-foundation-content-2026-12-03.json)
+  separates these results from native acceptance. Current catalog: 21 partial
+  Skills/54 pending, 29 partial roles/20 pending, three pending aliases; none verified.
+  The earlier 96ebf5d batch passes all seven [CI jobs](https://github.com/T-X-R/codex-game-studio/actions/runs/47063689812).
+  The actual upgrade command still needs implementation; generic installer tests
+  do not prove upgrade behavior. That runtime work proceeds alongside remaining content.
+
 - S006 asset-spec and the Level Designer, Writer and World Builder roles are
   implemented with complete source mappings. Asset inventory, per-asset text
   specifications, shared IDs and manifest preservation are retained. Build,
   typecheck/content, 532 existing regression tests (zero failures/skips) and
   actual installed/restored package checks pass on Node 24.22.3. See the
   [batch record](evidence/design-narrative-assets-content-2026-12-03.json).
-  Current catalog: 19 partial Skills/56 pending, 26 partial roles/23 pending,
+  Catalog at that batch: 19 partial Skills/56 pending, 26 partial roles/23 pending,
   three pending aliases and no verified rows. Native acceptance remains in B/C.
 
 - A002 AI Programmer and A022 Narrative Director are implemented with full source

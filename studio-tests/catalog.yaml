@@ -510,7 +510,8 @@ skills:
     priority: low
     category: authoring
     target: .agents/skills/game-studio-art-bible/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/authoring/art-bible-codex.md
 
   - name: create-architecture
     spec: studio-tests/skills/authoring/create-architecture.md
@@ -563,7 +564,8 @@ skills:
     priority: low
     category: analysis
     target: .agents/skills/game-studio-asset-audit/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/analysis/asset-audit-codex.md
 
   - name: content-audit
     spec: studio-tests/skills/analysis/content-audit.md
@@ -1143,7 +1145,8 @@ agents:
     last_category_result: ""
     category: specialist
     target: .codex/agents/game-studio-technical-artist.toml
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/roles/technical-artist-codex.md
 
   - name: sound-designer
     spec: studio-tests/agents/specialists/sound-designer.md
@@ -1163,7 +1166,8 @@ agents:
     last_category_result: ""
     category: specialist
     target: .codex/agents/game-studio-engine-programmer.toml
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/roles/engine-programmer-codex.md
 
   - name: tools-programmer
     spec: studio-tests/agents/specialists/tools-programmer.md
@@ -1173,7 +1177,8 @@ agents:
     last_category_result: ""
     category: specialist
     target: .codex/agents/game-studio-tools-programmer.toml
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/roles/tools-programmer-codex.md
 
   - name: network-programmer
     spec: studio-tests/agents/specialists/network-programmer.md
