@@ -1066,7 +1066,8 @@ agents:
     last_category_result: ""
     category: lead
     target: .codex/agents/game-studio-narrative-director.toml
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/roles/narrative-director-codex.md
 
   - name: audio-director
     spec: studio-tests/agents/leads/audio-director.md
@@ -1129,7 +1130,8 @@ agents:
     last_category_result: ""
     category: specialist
     target: .codex/agents/game-studio-ai-programmer.toml
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/roles/ai-programmer-codex.md
 
   - name: technical-artist
     spec: studio-tests/agents/specialists/technical-artist.md

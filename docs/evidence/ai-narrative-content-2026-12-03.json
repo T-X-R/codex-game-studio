@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-03",
+  "scope": "A002 AI Programmer and A022 Narrative Director implementation",
+  "status": "implementation complete; representative native acceptance pending B/C",
+  "runtime": "Node.js v24.22.3 on macOS arm64",
+  "sourceReview": {
+    "ai-programmer": "Retains six engineering duties, five design principles, four exclusions, reporting relationships and all five source-case mappings. Guided writes replace the per-file approval loop; actual host settings inherit.",
+    "narrative-director": "Retains six narrative duties, six world-document fields, ND-CONSISTENCY verdict/input semantics and all six source-case mappings. Adds the missing packaged gate; user canon choices and discipline ownership remain explicit."
+  },
+  "artifacts": [
+    ".codex/agents/game-studio-ai-programmer.toml",
+    ".codex/agents/game-studio-narrative-director.toml",
+    "studio/docs/director-gates/nd-consistency.md",
+    "studio-tests/roles/ai-programmer-codex.md",
+    "studio-tests/roles/narrative-director-codex.md"
+  ],
+  "checks": [
+    {
+      "command": "npm --prefix toolkit run build",
+      "result": "PASS"
+    },
+    {
+      "command": "npm --prefix toolkit run typecheck",
+      "result": "PASS"
+    },
+    {
+      "command": "npm --prefix toolkit run lint:content",
+      "result": "PASS",
+      "counts": {
+        "skills": 18,
+        "onboarding": 1,
+        "roles": 23
+      }
+    },
+    {
+      "command": "node --test toolkit/test/content-*.test.mjs",
+      "result": "PASS",
+      "tests": 31,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command": "npm --prefix toolkit run test:pack",
+      "result": "PASS",
+      "assertions": "New roles are installed byte-for-byte, restored from the private package runtime, and the narrative gate resolves from the archive; existing install, restore, onboarding and detach checks also pass."
+    }
+  ],
+  "retainedFailure": {
+    "check": "initial content lint and packed smoke",
+    "result": "FAIL",
+    "cause": "Unquoted narrative resource command included sentence-final punctuation in the inferred resource path.",
+    "fix": "Put the command in inline code; rebuilt and reran content and packed checks successfully."
+  },
+  "pending": [
+    "Representative native role execution and parent aggregation in B/C",
+    "Full integrated core suite after implementation",
+    "Any engine/performance claims require separate actual observations"
+  ],
+  "limits": "Instruction and package checks do not certify AI game behavior, narrative quality or native host dispatch. Catalog entries remain partial; no acceptance checkboxes promoted."
+}

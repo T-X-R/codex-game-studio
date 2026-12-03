@@ -31,6 +31,16 @@ and prior agents are no longer running. Preserve the recorded outcomes, but trea
 missing original logs/artifacts as reproducibility gaps. Schedule only the required
 affected reruns in B/C; do not present historical sessions as currently executing.
 
+## Implementation completed under the revised strategy
+
+- A002 AI Programmer and A022 Narrative Director are implemented with full source
+  mappings and the required narrative consistency gate. Build/typecheck/content
+  validation, 31 focused content tests and actual packed installation/restoration
+  pass on Node 24.22.3. The initial resource-command punctuation failure and fix
+  are retained in [the batch record](evidence/ai-narrative-content-2026-12-03.json).
+  Live role acceptance stays queued for B/C. Current catalog: 18 partial Skills,
+  57 pending; 23 partial roles, 26 pending; three pending aliases, none verified.
+
 ## Historical implementation and verification records
 
 - [Two GDScript unchanged-input retries](evidence/godot-gdscript-lifecycle-native-2026-11-13.json)
