@@ -44,12 +44,14 @@ try {
   assert.equal(command(globalCli, 'version').status, 'ok');
   const project = join(temp, '我的 game');
   assert.equal(command(globalCli, 'init', project, '--engine', 'web').status, 'ok');
-  const roles = ['qa-tester', 'qa-lead', 'game-designer', 'lead-programmer', 'gameplay-programmer', 'ai-programmer', 'narrative-director', 'level-designer', 'writer', 'world-builder', 'technical-artist', 'engine-programmer', 'tools-programmer', 'systems-designer', 'ui-programmer', 'ux-designer', 'accessibility-specialist', 'analytics-engineer', 'audio-director', 'economy-designer', 'godot-specialist', 'godot-gdscript-specialist', 'godot-shader-specialist', 'godot-csharp-specialist', 'godot-gdextension-specialist'].map(role => `.codex/agents/game-studio-${role}.toml`);
+  const roles = ['qa-tester', 'qa-lead', 'game-designer', 'lead-programmer', 'gameplay-programmer', 'ai-programmer', 'narrative-director', 'level-designer', 'writer', 'world-builder', 'technical-artist', 'engine-programmer', 'tools-programmer', 'network-programmer', 'performance-analyst', 'devops-engineer', 'release-manager', 'systems-designer', 'ui-programmer', 'ux-designer', 'accessibility-specialist', 'analytics-engineer', 'audio-director', 'economy-designer', 'godot-specialist', 'godot-gdscript-specialist', 'godot-shader-specialist', 'godot-csharp-specialist', 'godot-gdextension-specialist'].map(role => `.codex/agents/game-studio-${role}.toml`);
   for (const role of roles) {
     assert.equal(await readFile(join(project, role), 'utf8'),
       await readFile(join(packageRoot, '..', role), 'utf8'));
   }
   for (const [skill, files] of [
+    ['scope-check', ['SKILL.md']],
+    ['ux-review', ['SKILL.md', 'references/ux-spec.md', 'references/hud.md', 'references/patterns.md']],
     ['asset-audit', ['SKILL.md', 'references/report.md']],
     ['art-bible', ['SKILL.md', 'references/lens-art-director.md', 'references/lens-technical-artist.md', 'references/lens-ux-designer.md', 'references/sign-off-and-handoff.md']],
   ]) {
@@ -61,6 +63,15 @@ try {
   const artBibleTemplate = 'studio/templates/art-bible.md';
   assert.deepEqual(await readFile(command(globalCli, 'resource', 'path', artBibleTemplate).data.path),
     await readFile(join(packageRoot, '..', artBibleTemplate)));
+  const uxSkill = '.agents/skills/game-studio-ux-design';
+  for (const entry of (await readdir(join(packageRoot, '..', uxSkill), { recursive: true, withFileTypes: true })).filter(entry => entry.isFile())) {
+    const file = relative(join(packageRoot, '..', uxSkill), join(entry.parentPath, entry.name));
+    assert.deepEqual(await readFile(join(project, uxSkill, file)), await readFile(join(packageRoot, '..', uxSkill, file)));
+  }
+  for (const template of ['ux-spec.md', 'hud-design.md', 'interaction-pattern-library.md', 'accessibility-requirements.md']) {
+    const id = `studio/templates/${template}`;
+    assert.deepEqual(await readFile(command(globalCli, 'resource', 'path', id).data.path), await readFile(join(packageRoot, '..', id)));
+  }
   for (const file of ['SKILL.md', 'references/inventory.md', 'references/spec-and-manifest.md']) {
     const path = `.agents/skills/game-studio-asset-spec/${file}`;
     assert.deepEqual(await readFile(join(project, path)), await readFile(join(packageRoot, '..', path)));
@@ -166,13 +177,13 @@ try {
   }
   command(globalCli, 'restore', '--project', project, '--archive', archive, '--offline');
   const launcher = join(project, '.game-studio/run.cjs');
-  for (const role of ['ai-programmer', 'narrative-director', 'level-designer', 'writer', 'world-builder', 'technical-artist', 'engine-programmer', 'tools-programmer', 'godot-specialist', 'godot-gdscript-specialist', 'godot-shader-specialist', 'godot-csharp-specialist', 'godot-gdextension-specialist']) {
+  for (const role of ['ai-programmer', 'narrative-director', 'level-designer', 'writer', 'world-builder', 'technical-artist', 'engine-programmer', 'tools-programmer', 'network-programmer', 'performance-analyst', 'devops-engineer', 'release-manager', 'godot-specialist', 'godot-gdscript-specialist', 'godot-shader-specialist', 'godot-csharp-specialist', 'godot-gdextension-specialist']) {
     const godotRole = `.codex/agents/game-studio-${role}.toml`;
     const restoredGodotRole = command(launcher, 'resource', 'path', godotRole, '--project', project).data.path;
     assert.ok(restoredGodotRole.startsWith(join(project, '.game-studio/node_modules')));
     assert.deepEqual(await readFile(restoredGodotRole), await readFile(join(packageRoot, '..', godotRole)));
   }
-  for (const [skill, count] of [['setup-engine', 14], ['test-setup', 7], ['asset-spec', 3], ['asset-audit', 2], ['art-bible', 5]]) {
+  for (const [skill, count] of [['setup-engine', 14], ['test-setup', 7], ['asset-spec', 3], ['asset-audit', 2], ['art-bible', 5], ['scope-check', 1], ['ux-design', 8], ['ux-review', 4]]) {
     const setupId = `.agents/skills/game-studio-${skill}`;
     const restoredSetup = JSON.parse(execute(launcher, ['resource', 'path', setupId, '--json'], project)).data.path;
     assert.ok(restoredSetup.startsWith(join(project, '.game-studio/node_modules')));

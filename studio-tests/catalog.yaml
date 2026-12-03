@@ -484,7 +484,8 @@ skills:
     priority: low
     category: authoring
     target: .agents/skills/game-studio-ux-design/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/authoring/ux-design-codex.md
 
   - name: ux-review
     spec: studio-tests/skills/authoring/ux-review.md
@@ -497,7 +498,8 @@ skills:
     priority: low
     category: authoring
     target: .agents/skills/game-studio-ux-review/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/authoring/ux-review-codex.md
 
   - name: art-bible
     spec: studio-tests/skills/authoring/art-bible.md
@@ -604,7 +606,8 @@ skills:
     priority: low
     category: analysis
     target: .agents/skills/game-studio-scope-check/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/analysis/scope-check-codex.md
 
   - name: estimate
     spec: studio-tests/skills/analysis/estimate.md
@@ -1188,7 +1191,8 @@ agents:
     last_category_result: ""
     category: specialist
     target: .codex/agents/game-studio-network-programmer.toml
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/roles/network-programmer-codex.md
 
   - name: security-engineer
     spec: studio-tests/agents/qa/security-engineer.md
@@ -1241,7 +1245,8 @@ agents:
     last_category_result: ""
     category: specialist
     target: .codex/agents/game-studio-performance-analyst.toml
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/roles/performance-analyst-codex.md
 
   # Engine Specialists — Godot
   - name: godot-specialist
@@ -1410,7 +1415,8 @@ agents:
     last_category_result: ""
     category: operations
     target: .codex/agents/game-studio-devops-engineer.toml
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/roles/devops-engineer-codex.md
 
   - name: release-manager
     spec: studio-tests/agents/operations/release-manager.md
@@ -1420,7 +1426,8 @@ agents:
     last_category_result: ""
     category: operations
     target: .codex/agents/game-studio-release-manager.toml
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/roles/release-manager-codex.md
 
   - name: live-ops-designer
     spec: studio-tests/agents/operations/live-ops-designer.md

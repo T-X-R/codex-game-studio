@@ -33,11 +33,20 @@ affected reruns in B/C; do not present historical sessions as currently executin
 
 ## Implementation completed under the revised strategy
 
+- S048 scope-check, S075 UX design, S076 UX review and Network Programmer,
+  Performance Analyst and DevOps Engineer preserve their source behavior and
+  required resources. Build/content, 31 focused tests and actual package checks
+  pass; [batch evidence](evidence/ux-operations-content-2026-12-03.json) records
+  scope and limits. Release Manager role content is installed, but its three
+  release workflows still need integration. Catalog at this batch: 24 partial
+  Skills/51 pending, 33 partial roles/16 pending, three pending aliases; none verified.
+  Native acceptance and the complete core suite remain scheduled for B/C.
+
 - S004 art-bible, S005 asset-audit, Technical Artist, Engine Programmer and Tools
   Programmer now preserve their full source duties and required resources.
   Build/typecheck/content, 31 focused content tests and actual installed/restored
   package checks pass; [batch evidence](evidence/art-foundation-content-2026-12-03.json)
-  separates these results from native acceptance. Current catalog: 21 partial
+  separates these results from native acceptance. Catalog at that batch: 21 partial
   Skills/54 pending, 29 partial roles/20 pending, three pending aliases; none verified.
   The earlier 96ebf5d batch passes all seven [CI jobs](https://github.com/T-X-R/codex-game-studio/actions/runs/47063689812).
   The actual upgrade command still needs implementation; generic installer tests
