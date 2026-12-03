@@ -1,0 +1,139 @@
+{
+  "date": "2026-12-03",
+  "baseRevision": "35d81d4",
+  "scope": [
+    "S016 create-control-manifest",
+    "S039 propagate-design-change",
+    "S064 team-live-ops",
+    "S020 day-one-patch",
+    "S036 playtest-report"
+  ],
+  "status": "implementation complete; native behavioral acceptance pending B/C",
+  "runtime": "Node.js v24.22.3, macOS arm64",
+  "sourceCases": {
+    "create-control-manifest": 6,
+    "propagate-design-change": 6,
+    "team-live-ops": 6,
+    "day-one-patch": 6,
+    "playtest-report": 5
+  },
+  "checks": [
+    {
+      "command": "npm --prefix toolkit run build",
+      "result": "PASS"
+    },
+    {
+      "command": "npm --prefix toolkit run lint:content",
+      "result": "PASS",
+      "skills": 62,
+      "roles": 49,
+      "issues": 0
+    },
+    {
+      "check": "Playtest template matches full source inline template",
+      "result": "PASS"
+    },
+    {
+      "check": "Canonical/generated/actual archive resources equal",
+      "result": "PASS",
+      "resources": 13
+    }
+  ],
+  "archive": {
+    "archive": "/var/folders/9c/15n4n4352453j0stxgkrlkkr0000gn/T/game-studio-trace-liveops-bq_iv3dn/t-x-r-game-studio-0.1.0-alpha.0.tgz",
+    "result": "PASS",
+    "count": 13,
+    "checks": [
+      {
+        "path": ".agents/skills/game-studio-create-control-manifest/SKILL.md",
+        "sha256": "ef40b5473b3c020fe880f4fb8fe5be2dbdc80d54f426410a552128c28cdb44f0",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-create-control-manifest/references/manifest.md",
+        "sha256": "5201dd6ff0ef3c22517394d50e1262b060d67356e0f82a32f652ea9dd523cfdb",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-create-control-manifest/references/runtime.md",
+        "sha256": "c30659e49140839ccb4c8b142367ffa8e0350cdd3ef289d80519816602c47bba",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-day-one-patch/SKILL.md",
+        "sha256": "70436249cf0a7d5f2c0c6c174caed3bb98081dad534b8e46e3ca5948166f4d82",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-day-one-patch/agents/openai.yaml",
+        "sha256": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-day-one-patch/references/record.md",
+        "sha256": "caa73e9d7445f58b80100b59a0726f3a3361573efc7ff84b199e036e824f9d5a",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-playtest-report/SKILL.md",
+        "sha256": "f36af4441c2a530628174f68fdbea59acfa9fae599b9f66b2cf107efd493bb64",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-playtest-report/assets/playtest-report.md",
+        "sha256": "c5761815a1cc8971787005c0082f71a9d9986ba20dd65cf3228a36f938504a04",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-propagate-design-change/SKILL.md",
+        "sha256": "9dc93559d4152b744d24315c6a47a8c5c6be09803980e2056066f66378af9183",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-propagate-design-change/references/diff-and-traceability.md",
+        "sha256": "28cadeccfe66da23119f48380c8c2f43bd6f45469e047c8f219a2d825dfb2116",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-propagate-design-change/references/runtime.md",
+        "sha256": "c30659e49140839ccb4c8b142367ffa8e0350cdd3ef289d80519816602c47bba",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-team-live-ops/SKILL.md",
+        "sha256": "df88fb8be83d5dbd877627e5eab856cf677a8cd7af9f19bb902136f4992307d7",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-team-live-ops/references/ownership-and-outputs.md",
+        "sha256": "87a2e97eb594f05b43d5e5eb3ac02bb45c4abca8e11b369504603d98da4db08a",
+        "result": "PASS"
+      }
+    ]
+  },
+  "preservedContracts": [
+    "Full layer/rule control manifest, real accepted/proposed provenance and native TD-MANIFEST",
+    "Actual Git diff, line-to-heading mapping, registry and ADR traceability; native TD-CHANGE-IMPACT; selected Status-only writes and traceability/impact reports",
+    "Native team-size ownership, dependent narrative/copy, parallel economy/analytics, ethics exception decisions and three final season artifacts",
+    "Explicit-only day-one patch invocation, release-baseline premise, strict under-four-hour fix budget, written rollback before real fixes, independent QA and complete patch records",
+    "Blank template or grounded note analysis with all report sections, source-based routing and actual CD-PLAYTEST verdict separate from report completion"
+  ],
+  "sourceConflictResolutions": [
+    "Proposed-only manifest is provisional, never falsely Accepted/Active",
+    "Impact report saved before ADR links; Update selection remains pending until actually performed",
+    "Lead programmer reviews; matching implementation owner writes; narrative director directs and writer supplies final prose",
+    "QA-failed fixes require actual removal/defer and re-QA, not a renamed PASS",
+    "Required patch notes retained despite source optional menu wording"
+  ],
+  "dependencies": "Sprint-plan and retrospective are integrated; playtest propagation handoff is included in this batch. Missing owner/capability remains explicit in real invocations.",
+  "logs": [
+    "/tmp/game-studio-trace-liveops-build.log",
+    "/tmp/game-studio-trace-liveops-content.log",
+    "/tmp/game-studio-trace-liveops-archive.json"
+  ],
+  "limits": [
+    "No native workflow/role exercise, game patch, live-ops launch or publication performed by this migration batch",
+    "No unchanged full unit or package install lifecycle rerun",
+    "All mapped source cases remain evidence pool for B/C; content validation is not behavioral acceptance"
+  ]
+}

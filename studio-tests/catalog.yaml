@@ -143,7 +143,7 @@ skills:
     priority: high
     category: pipeline
     target: .agents/skills/game-studio-create-control-manifest/SKILL.md
-    migration_state: pending
+    migration_state: partial
 
   - name: propagate-design-change
     spec: studio-tests/skills/pipeline/propagate-design-change.md
@@ -156,7 +156,7 @@ skills:
     priority: high
     category: pipeline
     target: .agents/skills/game-studio-propagate-design-change/SKILL.md
-    migration_state: pending
+    migration_state: partial
 
   - name: architecture-decision
     spec: studio-tests/skills/authoring/architecture-decision.md
@@ -363,7 +363,7 @@ skills:
     priority: medium
     category: team
     target: .agents/skills/game-studio-team-live-ops/SKILL.md
-    migration_state: pending
+    migration_state: partial
 
   - name: team-qa
     spec: studio-tests/skills/team/team-qa.md
@@ -770,7 +770,7 @@ skills:
     priority: low
     category: utility
     target: .agents/skills/game-studio-playtest-report/SKILL.md
-    migration_state: pending
+    migration_state: partial
 
   - name: milestone-review
     spec: studio-tests/skills/sprint/milestone-review.md
@@ -1014,7 +1014,7 @@ skills:
     priority: low
     category: utility
     target: .agents/skills/game-studio-day-one-patch/SKILL.md
-    migration_state: pending
+    migration_state: partial
 
   - name: project-settings
     spec: studio-tests/skills/utility/project-settings.md
