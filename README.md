@@ -121,6 +121,9 @@ fallback limits and the distinction between observed changes and design review.
 `plan days`, `plan pct`, `plan sprint` and `plan progress` provide date, percentage,
 sprint lookup and recorded progress observations; see [planning math](docs/planning-math.md)
 for rounding, ambiguous sprint names and limits of the source-compatible parser.
+`cut read` observes brief scope and recorded evidence; `cut apply` previews and
+transactionally updates approved brief/story/polish changes. See
+[brief cuts](docs/scope-cuts.md) for operations, preview hashes and file protection.
 
 Additional source-only commands are `engine setup`, `engine inspect`,
 `engine scaffold`, `engine verify`, `test` (including

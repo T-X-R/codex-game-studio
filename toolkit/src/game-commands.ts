@@ -25,11 +25,21 @@ import { inspectArtifacts } from './artifact-check.js';
 import { readBugStats } from './bug-stats.js';
 import { readReviewScope } from './review-scope.js';
 import { planDays, planPercentage, findSprint, readPlanProgress } from './plan-math.js';
+import { readCuts, applyCuts } from './cut.js';
 
 const project: Option = { type: 'string', description: 'Game workspace directory' };
 const dryRun: Option = { type: 'boolean', description: 'Describe effects without creating files or starting a server' };
 async function root(input: Input) { return resolveProject(input.values.project as string | undefined); }
 export const gameCommands: Record<string, Command> = {
+  'cut read': { description: 'Observe brief features, recorded checks, polish rows and traced stories without changing the game', effect: 'read',
+    options: { project, today: { type: 'string', description: 'Calendar date YYYY-MM-DD (default local today)' }, target: { type: 'string', description: 'Target date for a 70-percent freeze proposal' } },
+    run: async input => { const data = await readCuts(await root(input), input.values.today as string | undefined, input.values.target as string | undefined); return { ...success('cut read', data), warnings: data.warnings }; } },
+  'cut apply': { description: 'Preview or transactionally apply explicit brief cuts, restorations, dates and polish changes', effect: 'write',
+    options: { project, 'dry-run': dryRun, input: { type: 'string', description: 'Project-relative JSON request with schemaVersion, briefs and operations' }, 'expect-plan': { type: 'string', description: 'planHash from the reviewed dry run; required for writes' } },
+    run: async input => {
+      if (typeof input.values.input !== 'string') throw new StudioError('INVALID_ARGUMENT', '--input is required');
+      return success('cut apply', await applyCuts(await root(input), input.values.input, !!input.values['dry-run'], input.values['expect-plan'] as string | undefined));
+    } },
   'plan days': { description: 'Observe whole-day difference between two real YYYY-MM-DD dates', effect: 'read', minArgs: 2, maxArgs: 2,
     run: input => success('plan days', planDays(input.args[0]!, input.args[1]!)) },
   'plan pct': { description: 'Compute PART / WHOLE * 100 with half-up rounding and an explicit zero denominator', effect: 'read', minArgs: 2, maxArgs: 2,

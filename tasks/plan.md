@@ -44,6 +44,11 @@ acceptance checkpoints, not a serial development queue. Only actual code/interfa
 dependencies block Phase A work. Phase B/C findings can require focused fixes and
 regression tests without restarting all completed work.
 
+Use the [current execution queue](todo.md#current-execution-queue) for scheduling.
+It distinguishes unfinished runtime work, private workflow candidates awaiting
+integration, and implemented items awaiting acceptance. Do not schedule a new
+implementation or test cycle solely because its historical acceptance box is open.
+
 ## 1. Confirmed requirements and proposed decisions
 
 ### Confirmed with the owner

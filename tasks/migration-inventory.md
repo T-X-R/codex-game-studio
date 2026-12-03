@@ -202,8 +202,8 @@ Only registrations in `.claude/settings.json` count as active source bindings. T
 | [compat-inventory.sh](../.claude/scripts/compat-inventory.sh) | `validation` | Reuse validation intent; rewrite Claude metadata/payload assumptions and expose through check or private validators. |
 | [config-set.sh](../.claude/scripts/config-set.sh) | `project-state` | Port filesystem/configuration operations to CLI core; preserve precedence and observed state. |
 | [content-count.sh](../.claude/scripts/content-count.sh) | `validation` | Reuse validation intent; rewrite Claude metadata/payload assumptions and expose through check or private validators. |
-| [cut-apply.sh](../.claude/scripts/cut-apply.sh) | `design-records` | Retain capability as a CLI-backed operation or bundled internal helper; preserve registry and review provenance. |
-| [cut-read.sh](../.claude/scripts/cut-read.sh) | `design-records` | Retain capability as a CLI-backed operation or bundled internal helper; preserve registry and review provenance. |
+| [cut-apply.sh](../.claude/scripts/cut-apply.sh) | `design-records` | Implemented as portable `cut apply`: explicit preview/hash, brief/story/polish transaction and documented preservation fixes; see [contract](../docs/scope-cuts.md). Native workflow acceptance remains open. |
+| [cut-read.sh](../.claude/scripts/cut-read.sh) | `design-records` | Implemented as portable `cut read`: ordered source observations with canonical goal/smoke resolution; see [contract](../docs/scope-cuts.md). Native workflow acceptance remains open. |
 | [debt-register.sh](../.claude/scripts/debt-register.sh) | `project-state` | Port filesystem/configuration operations to CLI core; preserve precedence and observed state. |
 | [door-in.sh](../.claude/scripts/door-in.sh) | `game-operations` | Retain gameplay behavior and evidence contracts; make project root and packaged resource paths explicit. |
 | [engine-row.awk](../.claude/scripts/engine-row.awk) | `host-and-config-adapters` | Replace host/parsing coupling; preserve supported legacy config migration as an explicit command path. |

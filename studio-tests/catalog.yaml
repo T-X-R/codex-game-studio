@@ -757,7 +757,7 @@ skills:
     priority: low
     category: utility
     target: .agents/skills/game-studio-cut/SKILL.md
-    migration_state: pending
+    migration_state: partial
 
   - name: playtest-report
     spec: studio-tests/skills/utility/playtest-report.md

@@ -19,17 +19,18 @@ and key Hook behavior. Finally reuse valid prior evidence and fill relevant gaps
 Deep specialist/engine/GPU matrices are not prerequisites for independent content
 development; run them for affected executable behavior, defects or support claims.
 
-Current integrated snapshot (2026-12-03, code/evidence review batch on `b5f80ed`): the catalog records
-52 partial Skills/23 pending, all 49 roles partial and three partial aliases;
+Current integrated snapshot (2026-12-03, cut batch based on `485f29e`): the catalog records
+53 partial Skills/22 pending, all 49 roles partial and three partial aliases;
 none are verified. These are migration declarations, not a percentage of finished
 functionality. Implementation-complete entries await B/C acceptance; their source
 review and focused checks are recorded below.
 
-Code markers, asset scanning, review scope, plan-math, all 49 roles, and the
+Code markers, asset scanning, review scope, plan-math, cut read/apply and its workflow, all 49 roles, and the
 analysis/bug/production, planning/team, cross-review/QA and code/evidence review
 workflow batches are integrated. Team-QA closes hotfix's content dependency.
 Remaining sprint, manifest/propagation and live-ops candidates stay outside these
-counts until integrated.
+counts until integrated. Milestone/retrospective candidates are also outside the
+integrated counts. Their preparation is not a core-test result.
 See the [active handoff](../tasks/todo.md#current-execution-queue) for the next work.
 The full integrated core suite has not yet passed against the completed product,
 because Phase A is still open.
@@ -55,6 +56,13 @@ the required affected reruns in B/C; distinguish current development from those
 historical sessions.
 
 ## Implementation completed under the revised strategy
+
+- Cut reads the brief/evidence and applies selected cuts, restorations, dates and
+  polish with story synchronization, a reviewed plan hash and transactional file
+  protection. Its complete workflow and eight source cases are mapped. Build/content,
+  15 focused tests, 26 source comparisons and the actual installed archive pass.
+  [Evidence](evidence/scope-cuts-2026-12-03.json) retains preservation fixes and the
+  corrected initial comparison/content failures; live acceptance remains open.
 
 - Code review retains one independent engine reviewer with verified findings;
   test-evidence review retains actual criterion/artifact/signature quality checks

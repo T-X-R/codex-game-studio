@@ -254,6 +254,18 @@ try {
   assert.equal(planningProgress.qualityAssessed, false);
   assert.deepEqual([planningProgress.timePercent, planningProgress.donePercent, planningProgress.gap], [50, 50, 0]);
   assert.equal(await readFile(join(planningProject, 'production/sprint-status.yaml'), 'utf8'), planningInput);
+  await mkdir(join(planningProject, 'design'));
+  const cutBrief = '# Game Brief: Packed demo\n## Features\n- [ ] Jump\n- [x] Dash\n## Out of scope\n';
+  await writeFile(join(planningProject, 'design/game-brief.md'), cutBrief);
+  await writeFile(join(planningProject, 'cut.json'), JSON.stringify({ schemaVersion: 1, briefs: ['design/game-brief.md'], today: '2026-12-03', operations: [{ op: 'cut', number: 1, reason: 'focus on dash' }] }));
+  const cutRead = command(globalCli, 'cut', 'read', '--project', planningProject, '--today', '2026-12-03').data;
+  assert.deepEqual(cutRead.rows.filter(row => row[0] === 'feature'), [['feature', '1', 'not_yet', 'Jump'], ['feature', '2', 'built', 'Dash']]);
+  const cutPreview = command(globalCli, 'cut', 'apply', '--project', planningProject, '--input', 'cut.json', '--dry-run').data;
+  assert.equal(await readFile(join(planningProject, 'design/game-brief.md'), 'utf8'), cutBrief);
+  const cutApplied = command(globalCli, 'cut', 'apply', '--project', planningProject, '--input', 'cut.json', '--expect-plan', cutPreview.planHash).data;
+  assert.deepEqual(cutApplied.wrote, ['design/game-brief.md']);
+  assert.match(await readFile(join(planningProject, 'design/game-brief.md'), 'utf8'), /- \[-\] Jump · cut: focus on dash/);
+  assert.equal(await readFile(join(planningProject, 'production/sprint-status.yaml'), 'utf8'), planningInput);
   for (const role of ['ai-programmer', 'narrative-director', 'level-designer', 'writer', 'world-builder', 'technical-artist', 'engine-programmer', 'tools-programmer', 'network-programmer', 'performance-analyst', 'devops-engineer', 'release-manager', 'sound-designer', 'security-engineer', 'unity-specialist', 'unity-ui-specialist', 'live-ops-designer', 'community-manager', 'localization-lead', 'prototyper', 'unity-dots-specialist', 'unity-shader-specialist', 'unity-addressables-specialist', 'unreal-specialist', 'ue-umg-specialist', 'ue-blueprint-specialist', 'ue-gas-specialist', 'ue-replication-specialist', 'godot-specialist', 'godot-gdscript-specialist', 'godot-shader-specialist', 'godot-csharp-specialist', 'godot-gdextension-specialist']) {
     const godotRole = `.codex/agents/game-studio-${role}.toml`;
     const restoredGodotRole = command(launcher, 'resource', 'path', godotRole, '--project', project).data.path;
