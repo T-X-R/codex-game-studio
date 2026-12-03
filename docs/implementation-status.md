@@ -36,6 +36,10 @@ protocol authoring and real helper-code generation workflows. Onboarding/adoptio
 stage and skill-test/skill-improve candidates stay outside the counts. Their
 preparation is not a core-test result; adopt still needs the portable v1
 migration/finalization helper being implemented.
+Production Hook input/output and ordered dispatch foundations now pass eight
+focused tests and build/typecheck. Policy handlers and installation are still
+missing, so this is not a shipped production guard. The scoped rule bundle and
+its loading guidance are also being implemented.
 See the [active handoff](../tasks/todo.md#current-execution-queue) for the next work.
 The full integrated core suite has not yet passed against the completed product,
 because Phase A is still open.

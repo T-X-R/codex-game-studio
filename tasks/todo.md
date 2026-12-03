@@ -415,6 +415,7 @@ unreleased; full host and workflow acceptance is still open.
 ## M3 Collaboration and recovery
 
 - [ ] T16 Implement the Codex Hook adapter
+  - Implementation in progress: native input/output and ordered dispatch modules now reject unknown/malformed events, preserve failed tool results and bind real cwd to the installed project. Eight focused tests and build/typecheck pass. Production handlers, launcher/configuration and actual host acceptance remain open; see [contract](../docs/hooks-adapter.md).
   - Module: `codex-integration`. Dependencies: T01, T08, T13.
   - Acceptance: normalize real inputs and translate supported outputs; no false success on unknown events; multiple handler side effects have a defined order/ownership.
   - Verification: captured host fixtures plus live allow/deny tests in both clients; malformed input, timeout, missing runtime and untrusted hook paths.
