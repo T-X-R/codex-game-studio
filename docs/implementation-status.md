@@ -33,12 +33,21 @@ affected reruns in B/C; do not present historical sessions as currently executin
 
 ## Implementation completed under the revised strategy
 
+- S006 asset-spec and the Level Designer, Writer and World Builder roles are
+  implemented with complete source mappings. Asset inventory, per-asset text
+  specifications, shared IDs and manifest preservation are retained. Build,
+  typecheck/content, 532 existing regression tests (zero failures/skips) and
+  actual installed/restored package checks pass on Node 24.22.3. See the
+  [batch record](evidence/design-narrative-assets-content-2026-12-03.json).
+  Current catalog: 19 partial Skills/56 pending, 26 partial roles/23 pending,
+  three pending aliases and no verified rows. Native acceptance remains in B/C.
+
 - A002 AI Programmer and A022 Narrative Director are implemented with full source
   mappings and the required narrative consistency gate. Build/typecheck/content
   validation, 31 focused content tests and actual packed installation/restoration
   pass on Node 24.22.3. The initial resource-command punctuation failure and fix
   are retained in [the batch record](evidence/ai-narrative-content-2026-12-03.json).
-  Live role acceptance stays queued for B/C. Current catalog: 18 partial Skills,
+  Live role acceptance stays queued for B/C. Catalog at that batch: 18 partial Skills,
   57 pending; 23 partial roles, 26 pending; three pending aliases, none verified.
 
 ## Historical implementation and verification records

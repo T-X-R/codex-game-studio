@@ -16,7 +16,7 @@ mechanics to game designer, visuals to art director, shader/VFX implementation t
 technical artist or shader specialist, technical dialogue choices to lead
 programmer and scope additions/scheduling to producer.
 
-Status: implementation candidate; live behavior NOT ASSESSED. No source case,
+Status: integrated content implementation; live behavior NOT ASSESSED. No source case,
 engine behavior, independent review or final acceptance is claimed from this file.
 
 ## Execution placement

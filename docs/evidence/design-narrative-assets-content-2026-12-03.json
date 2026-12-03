@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-03",
+  "status": "implementation complete; native acceptance pending B/C",
+  "scope": [
+    "S006 asset-spec",
+    "A019 level-designer",
+    "A048 world-builder",
+    "A049 writer"
+  ],
+  "sourceReview": {
+    "asset-spec": "Preserves original six-case coverage, inventory, per-asset visual/audio specifications, prompt text, art/brief anchors, full/lean/solo collaboration, shared project-wide IDs, rerun preservation and manifest reconciliation. No media generation added.",
+    "level-designer": "Preserves six spatial design duties, nine document sections, five source cases, located findings and creative-director conflict resolution.",
+    "world-builder": "Preserves seven world-building duties, five lore-entry fields, all five source cases, canonical truth/conflict handling and mechanical ownership.",
+    "writer": "Preserves dialogue trees, supplied voice rules, named placeholders, 120-character text limit, defined mechanics, lore/quests/UI text boundaries and five source cases."
+  },
+  "runtime": "Node.js v24.22.3 on macOS arm64",
+  "checks": [
+    {
+      "command": "npm --prefix toolkit run build",
+      "result": "PASS"
+    },
+    {
+      "command": "npm --prefix toolkit run typecheck",
+      "result": "PASS"
+    },
+    {
+      "command": "npm --prefix toolkit run lint:content",
+      "result": "PASS",
+      "counts": {
+        "skills": 19,
+        "onboarding": 1,
+        "roles": 26
+      }
+    },
+    {
+      "command": "npm --prefix toolkit run test",
+      "result": "PASS",
+      "tests": 532,
+      "failures": 0,
+      "skips": 0
+    },
+    {
+      "command": "npm --prefix toolkit run test:pack",
+      "result": "PASS",
+      "assertions": "Three new roles and all three asset-spec files match canonical content in installed and restored packages; existing installation, onboarding, dispatch, restoration and detach checks pass."
+    }
+  ],
+  "pending": [
+    "Integrated final core suite on the completed product and supported Node/OS matrix",
+    "Representative native scenarios and CLI/desktop family integration",
+    "Required risk gaps selected after full implementation"
+  ],
+  "limits": "Content and packaging validation does not prove native role execution, human art acceptance or engine behavior. Catalog stays partial; acceptance checkboxes remain open."
+}
