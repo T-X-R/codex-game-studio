@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, rm, symlink } from 'node:fs/promises';
+import { mkdtemp, mkdir, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { normalizeHook, readHookInput, bindHookProject } from '../dist/hooks/input.js';
@@ -67,11 +67,14 @@ test('project binding accepts descendants and rejects siblings and symlink escap
   const root = join(parent, 'game'), child = join(root, 'source'), sibling = join(parent, 'game-other');
   await mkdir(child, { recursive: true });
   await mkdir(sibling);
+  await writeFile(join(root, 'project.yaml'), 'schema_version: 1\n');
   const event = normalizeHook(wire('SessionStart', { cwd: child, source: 'resume' }));
   assert.equal(await bindHookProject(event, root), await bindHookProject({ ...event, cwd: root }, root));
   await assert.rejects(bindHookProject({ ...event, cwd: sibling }, root), { code: 'HOOK_PROJECT_MISMATCH' });
   await symlink(sibling, join(root, 'escape'), process.platform === 'win32' ? 'junction' : 'dir');
   await assert.rejects(bindHookProject({ ...event, cwd: join(root, 'escape') }, root), { code: 'HOOK_PROJECT_MISMATCH' });
+  await writeFile(join(child, 'project.yaml'), 'schema_version: 1\n');
+  await assert.rejects(bindHookProject(event, root), { code: 'HOOK_PROJECT_MISMATCH' });
 });
 
 test('output uses event-specific native denial and never grants permission or continues Stop', () => {

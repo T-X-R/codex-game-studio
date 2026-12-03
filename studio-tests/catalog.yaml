@@ -391,7 +391,8 @@ skills:
     priority: medium
     category: utility
     target: .agents/skills/game-studio-skill-test/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/utility/skill-test-codex.md
 
   - name: skill-improve
     spec: studio-tests/skills/utility/skill-improve.md
@@ -404,7 +405,8 @@ skills:
     priority: low
     category: utility
     target: .agents/skills/game-studio-skill-improve/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/utility/skill-improve-codex.md
 
   - name: start
     spec: studio-tests/skills/utility/start.md
@@ -457,7 +459,8 @@ skills:
     priority: low
     category: utility
     target: .agents/skills/game-studio-project-stage-detect/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/utility/project-stage-detect-codex.md
 
   - name: setup-engine
     spec: studio-tests/skills/utility/setup-engine.md
@@ -837,7 +840,8 @@ skills:
     priority: low
     category: utility
     target: .agents/skills/game-studio-onboard/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/utility/onboard-codex.md
 
   - name: localize
     spec: studio-tests/skills/utility/localize.md
@@ -892,7 +896,8 @@ skills:
     priority: low
     category: utility
     target: .agents/skills/game-studio-adopt/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/utility/adopt-codex.md
 
   - name: smoke-check
     spec: studio-tests/skills/utility/smoke-check.md

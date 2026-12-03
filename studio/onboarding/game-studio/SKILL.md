@@ -32,6 +32,14 @@ Use the user's current game directory. Inspect its files before choosing `init`
 for an empty directory or `attach` for an existing project. Preserve the chosen
 engine and existing code.
 
+For a legacy project without project.yaml, preview
+`game-studio config migrate --project <directory> --dry-run` before attachment.
+If conversion is needed, review the mapped settings/warnings, apply it within the
+confirmed migration scope, and read the resulting migration report. Keep legacy
+files; `--finalize` is a separate deletion decision, never part of attachment.
+If preview reports no migration needed, continue setup normally. A conflict needs
+reconciliation, not a generated default config that hides the original settings.
+
 Run `game-studio version --json` and `game-studio --help`. The installed CLI is
 the authority for available commands; don't invent operations from a future
 release. If the command is missing, report that the toolkit must be installed

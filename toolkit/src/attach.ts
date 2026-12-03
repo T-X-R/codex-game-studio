@@ -8,6 +8,8 @@ import { metadata } from './metadata.js';
 import { runtimeFiles, inspectRuntime } from './runtime.js';
 import { resourceFiles, resourcePath } from './resources.js';
 import { readConfig } from './config.js';
+import { exists } from './project.js';
+import { planConfigMigration } from './config-migrate.js';
 
 export function appendBlock(before: string | null, block: string, start: string, end: string) {
   if (before?.includes(start)) {
@@ -35,6 +37,12 @@ export async function planAttach(rootInput: string, options: { initialize?: bool
     if (!engine) throw new StudioError('NEEDS_INPUT', 'Choose --engine web, godot, unity, or unreal', 4);
   }
   await readConfig(await safePath(root, 'project.yaml'));
+  if (!options.initialize && await exists(root) && !await exists(await safePath(root, 'project.yaml'))) {
+    const migration = await planConfigMigration(root);
+    if (migration.action === 'migrate') {
+      throw new StudioError('MIGRATION_REQUIRED', 'Legacy settings need explicit migration before attachment. Preview game-studio config migrate --project <directory> --dry-run, then apply the reviewed conversion.', 4);
+    }
+  }
   const runtime = await inspectRuntime(root);
   if (runtime.expectedVersion && runtime.expectedVersion !== metadata.version) {
     throw new StudioError('UNSUPPORTED_MIGRATION', 'This project pins a different toolkit version. Attach cannot silently upgrade it; use its matching archive.', 4);

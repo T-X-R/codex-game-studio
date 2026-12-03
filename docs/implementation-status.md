@@ -19,8 +19,8 @@ and key Hook behavior. Finally reuse valid prior evidence and fill relevant gaps
 Deep specialist/engine/GPU matrices are not prerequisites for independent content
 development; run them for affected executable behavior, defects or support claims.
 
-Current integrated snapshot (2026-12-03, soak/helper batch based on `ab994a8`): the catalog records
-70 partial Skills/5 pending, all 49 roles partial and three partial aliases;
+Current integrated snapshot (2026-12-03, final workflow/rules/migration batch based on `33f2576`): the catalog records
+75 partial Skills/0 pending, all 49 roles partial and three partial aliases;
 none are verified. These are migration declarations, not a percentage of finished
 functionality. Implementation-complete entries await B/C acceptance; their source
 review and focused checks are recorded below.
@@ -33,13 +33,15 @@ Control-manifest/design propagation and live-ops/day-one-patch/playtest-report a
 also integrated, along with debt/flakiness and game-read tools and their consumers,
 quick-design and vertical-slice. Soak-test and test-helpers now supply complete
 protocol authoring and real helper-code generation workflows. Onboarding/adoption/
-stage and skill-test/skill-improve candidates stay outside the counts. Their
-preparation is not a core-test result; adopt still needs the portable v1
-migration/finalization helper being implemented.
+stage and skill-test/skill-improve are also integrated. Native v1 configuration
+migration/finalization and attach preflight now preserve legacy settings; the
+14-rule bundle is connected through explicit managed AGENTS resource guidance.
+All target files are present, but remaining helpers and earlier partial runtime
+implementations still need source-duty reconciliation before A-READY.
 Production Hook input/output and ordered dispatch foundations now pass eight
 focused tests and build/typecheck. Policy handlers and installation are still
-missing, so this is not a shipped production guard. The scoped rule bundle and
-its loading guidance are also being implemented.
+missing, so this is not a shipped production guard. Startup/recovery, command and
+write/registry handlers are being developed in independent tracks.
 See the [active handoff](../tasks/todo.md#current-execution-queue) for the next work.
 The full integrated core suite has not yet passed against the completed product,
 because Phase A is still open.
@@ -68,6 +70,14 @@ the required affected reruns in B/C; distinguish current development from those
 historical sessions.
 
 ## Implementation completed under the revised strategy
+
+- Five remaining workflow definitions preserve all 36 original cases, full stage
+  report and bundled review rubric/templates. All 14 scoped rules and their index
+  are connected through managed AGENTS instructions. V1 migration now plans and
+  atomically writes configuration/report, preserves old inputs, and separately
+  finalizes verified stage/review files. Attach refuses to obscure legacy settings.
+  See [batch evidence](evidence/final-workflows-rules-migration-2026-12-03.json)
+  for focused checks and actual package results; native acceptance remains B/C.
 
 - Soak-test and test-helpers preserve all 12 source cases, the full soak protocol
   template, and actual code generation with framework/API and cleanup requirements.

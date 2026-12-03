@@ -52,6 +52,11 @@ is a fixed-step skeleton; Codex still needs to implement the actual game.
 
 Inspect and attach instead of initializing over existing files:
 
+For legacy Game Studio projects without `project.yaml`, first preview
+`game-studio config migrate --project ./existing-game --dry-run --json` and apply
+the reviewed conversion. Attachment preserves the resulting settings. Legacy file
+retirement remains a separate step; see [configuration migration](docs/config-migration.md).
+
 ```bash
 game-studio attach --project ./existing-game --dry-run
 game-studio attach --project ./existing-game

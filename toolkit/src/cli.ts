@@ -6,7 +6,7 @@ import { inspectRuntime, ownEntry } from './runtime.js';
 import { resolveProject } from './project.js';
 import { pathToFileURL } from 'node:url';
 
-const bootstrap = new Set(['upgrade', 'init', 'attach', 'detach', 'recover', 'restore', 'doctor', 'version', 'schema', 'skills setup', 'skills remove']);
+const bootstrap = new Set(['upgrade', 'init', 'attach', 'detach', 'recover', 'restore', 'doctor', 'version', 'schema', 'skills setup', 'skills remove', 'config migrate']);
 async function dispatch(command: string, project?: string): Promise<boolean> {
   if (bootstrap.has(command)) return false;
   let root;

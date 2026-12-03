@@ -1,0 +1,382 @@
+{
+  "date": "2026-12-03",
+  "baseRevision": "33f2576",
+  "scope": [
+    "S001 adopt",
+    "S033 onboard",
+    "S038 project-stage-detect",
+    "S052 skill-improve",
+    "S053 skill-test",
+    "T22 v1 migration and 14 scoped rules",
+    "attach legacy-settings preflight",
+    "T16 nested project binding correction"
+  ],
+  "status": "latest workflow/rule/configuration implementations complete; full A-READY and native acceptance remain open",
+  "runtime": "Node.js v24.22.3, macOS arm64",
+  "sourceCases": {
+    "adopt": 6,
+    "onboard": 5,
+    "project-stage-detect": 8,
+    "skill-improve": 7,
+    "skill-test": 10
+  },
+  "checks": [
+    {
+      "command": "npm --prefix toolkit run build",
+      "result": "PASS"
+    },
+    {
+      "command": "npm --prefix toolkit run lint:content",
+      "result": "PASS",
+      "skills": 75,
+      "roles": 49,
+      "issues": 0
+    },
+    {
+      "command": "node --test toolkit/test/config-migrate.test.mjs toolkit/test/attach.test.mjs toolkit/test/hooks-adapter.test.mjs",
+      "result": "PASS",
+      "tests": 26,
+      "failures": 0,
+      "skips": 0
+    },
+    {
+      "command": "node toolkit/test/config-migrate-parity.mjs",
+      "result": "PASS",
+      "sourceComparisons": 13
+    },
+    {
+      "command": "npm --prefix toolkit run test:pack",
+      "result": "PASS",
+      "addedAssertions": [
+        "real installed migration preview creates no configuration",
+        "attach refuses unmigrated legacy settings",
+        "installed conversion writes config and report, retaining legacy bytes",
+        "attach after migration preserves configuration",
+        "independent finalization preview/apply/no-op",
+        "actual managed AGENTS points to scoped rules",
+        "all 15 rule/index resource files equal canonical bytes"
+      ]
+    },
+    {
+      "check": "canonical/generated/actual tar resource bytes",
+      "result": "PASS",
+      "files": 38
+    }
+  ],
+  "sourceParity": {
+    "evidence": "/var/folders/9c/15n4n4352453j0stxgkrlkkr0000gn/T/studio-config-migrate-parity-HqVdDs",
+    "node": "v24.22.3",
+    "platform": "darwin",
+    "sourceHash": "b690ebeb8126c3b0884d1516eb5aa1e24388a00bea225a88db6567aa5a6662a5",
+    "comparisons": 13,
+    "result": "PASS",
+    "checks": [
+      {
+        "name": "migration-complete",
+        "result": "PASS",
+        "settings": 27,
+        "sourceExit": 0,
+        "native": "migrate"
+      },
+      {
+        "name": "migration-absent-stage-review",
+        "result": "PASS",
+        "settings": 1,
+        "sourceExit": 0,
+        "native": "migrate"
+      },
+      {
+        "name": "migration-partial-and-prose",
+        "result": "PASS",
+        "settings": 4,
+        "sourceExit": 0,
+        "native": "migrate"
+      },
+      {
+        "name": "migration-short-naming-aliases",
+        "result": "PASS",
+        "settings": 2,
+        "sourceExit": 0,
+        "native": "migrate"
+      },
+      {
+        "name": "migration-quoted-preferences",
+        "result": "PASS",
+        "settings": 1,
+        "sourceExit": 0,
+        "native": "migrate"
+      },
+      {
+        "name": "migration-unknown-stage-review",
+        "result": "PASS",
+        "settings": 2,
+        "sourceExit": 0,
+        "native": "migrate"
+      },
+      {
+        "name": "noop-no-legacy",
+        "result": "PASS",
+        "sourceExit": 0,
+        "native": "noop"
+      },
+      {
+        "name": "noop-fresh-template",
+        "result": "PASS",
+        "sourceExit": 0,
+        "native": "noop"
+      },
+      {
+        "name": "noop-yaml-only",
+        "result": "PASS",
+        "sourceExit": 0,
+        "native": "noop"
+      },
+      {
+        "name": "noop-agreeing-mirrors",
+        "result": "PASS",
+        "sourceExit": 0,
+        "native": "noop"
+      },
+      {
+        "name": "conflict-disagreeing-values",
+        "result": "PASS",
+        "sourceExit": 3,
+        "nativeExit": 4,
+        "note": "Normalized to toolkit conflict exit code"
+      },
+      {
+        "name": "conflict-already-migrated",
+        "result": "PASS",
+        "sourceExit": 3,
+        "nativeExit": 4,
+        "note": "Normalized to toolkit conflict exit code"
+      },
+      {
+        "name": "finalize-mismatch-no-delete",
+        "result": "PASS",
+        "sourceExit": 4,
+        "nativeExit": 4
+      }
+    ],
+    "intentionalDifferences": [
+      "framework.version uses actual Codex toolkit metadata; YAML formatting and report wording are native",
+      "Whole parsed YAML paths/all mapped values replace prefix grep; malformed current YAML is refused",
+      "Unknown enums safely quoted with _migration_warning; numeric coverage range/integer and draw-call integer checks",
+      "Malformed UTF-8/multiline legacy files are preserved and reported, not silently truncated",
+      "Comment/fenced examples and ambiguous duplicate preference keys are not real configuration",
+      "Canonical preferences can migrate; rival canonical/legacy values conflict explicitly",
+      "Existing report is protected; grouped guarded writes/cleanup use transaction rollback and backups",
+      "Unresolved legacy specialist identities reported instead of claiming native role availability",
+      "Source coexistence refusal exit3 maps to toolkit conflict exit4; empty/unverifiable finalize values are refused"
+    ],
+    "scope": "Source normal-input parsed-value/report-key/no-op/conflict/finalize parity; corrected defects tested separately. No live adoption or cross-platform acceptance claim."
+  },
+  "archive": {
+    "path": "/var/folders/9c/15n4n4352453j0stxgkrlkkr0000gn/T/game-studio-final-workflows-archive-37qnlhjl/t-x-r-game-studio-0.1.0-alpha.0.tgz",
+    "sha256": "ba79d09f91bf47923d9f88e1bfbc42cc046ca9e028f012fa9d4f353aae375aa1"
+  },
+  "resources": [
+    {
+      "path": ".agents/skills/game-studio-adopt/SKILL.md",
+      "sha256": "0e886aa8a552942d3a0e6ce59e3664c9bf4fada9a94bc0f070bfd1b6550576c1",
+      "result": "PASS"
+    },
+    {
+      "path": ".agents/skills/game-studio-adopt/references/audit.md",
+      "sha256": "2a874953a2bcf3935a24761f9dd0818a15de1c419fd68c89be4f302127fbd80c",
+      "result": "PASS"
+    },
+    {
+      "path": ".agents/skills/game-studio-adopt/references/detect.md",
+      "sha256": "974325cc9fa2340a670b075df66cd836edee0fe100611a6d3afa620bd72d1ada",
+      "result": "PASS"
+    },
+    {
+      "path": ".agents/skills/game-studio-adopt/references/first-action.md",
+      "sha256": "ade3bc407ea1280b8925f97c2b0498ef0567c744b7c47504f8c26554bfac5868",
+      "result": "PASS"
+    },
+    {
+      "path": ".agents/skills/game-studio-adopt/references/migration.md",
+      "sha256": "82b205b439fb7b797081a917d6a011c3dbcd6a7352ffaffe10edb5784a6823ed",
+      "result": "PASS"
+    },
+    {
+      "path": ".agents/skills/game-studio-adopt/references/plan.md",
+      "sha256": "6068fa48a3d2b2a5e82debfc85ef02a8e2c133bd59dcec73542b36b86f63e52e",
+      "result": "PASS"
+    },
+    {
+      "path": ".agents/skills/game-studio-adopt/references/report.md",
+      "sha256": "30e95aa8e2a3aacad7871bbe0648c6fa9689c5ebeac48ba9b0075c044503a4ca",
+      "result": "PASS"
+    },
+    {
+      "path": ".agents/skills/game-studio-onboard/SKILL.md",
+      "sha256": "6d93ffb7b3ee6655daa4899617f977171a39a37d9df9fdb5f2fe3bf420835bd0",
+      "result": "PASS"
+    },
+    {
+      "path": ".agents/skills/game-studio-project-stage-detect/SKILL.md",
+      "sha256": "05c55099d11ca32943b9708f6d358c0dd2e88e46d5581e884f742355da73c7c0",
+      "result": "PASS"
+    },
+    {
+      "path": ".agents/skills/game-studio-project-stage-detect/references/gaps.md",
+      "sha256": "7b7519dfdaf3ff058381add538a272533067ef070587fc0bc90594f73cb3a9cf",
+      "result": "PASS"
+    },
+    {
+      "path": ".agents/skills/game-studio-project-stage-detect/references/scan.md",
+      "sha256": "76ed83760c960ecaa4fdf29616a2c78dd1870a9e43f054f116c4a1133217d113",
+      "result": "PASS"
+    },
+    {
+      "path": ".agents/skills/game-studio-skill-improve/SKILL.md",
+      "sha256": "b468091f1d8523506bb269689a7de47e8cd7e00d57f19c1f172709cf665b141e",
+      "result": "PASS"
+    },
+    {
+      "path": ".agents/skills/game-studio-skill-test/SKILL.md",
+      "sha256": "43a71bc39e47c4f42c08745377e7c6613f8a83602580fc74538ab8fc849427d4",
+      "result": "PASS"
+    },
+    {
+      "path": ".agents/skills/game-studio-skill-test/references/audit.md",
+      "sha256": "51e1abacdf9307f408142ad015236e33dcca9f731f97f121dac0ad6372ca1e15",
+      "result": "PASS"
+    },
+    {
+      "path": ".agents/skills/game-studio-skill-test/references/spec-and-category.md",
+      "sha256": "70d1bc20140fbf8d5a59588df446f797e86baf66f2afa362f3bb1036b1d8437c",
+      "result": "PASS"
+    },
+    {
+      "path": ".agents/skills/game-studio-skill-test/references/static.md",
+      "sha256": "0ac8245081d54403cd803ae542831e773c63cfdcb22430a9faa60cd6bf3219cf",
+      "result": "PASS"
+    },
+    {
+      "path": ".agents/skills/game-studio-skill-test/references/targets-and-records.md",
+      "sha256": "6443ff1f62245ddf4272df953145b8e313d4728814f1a4315aca312fbcc31f85",
+      "result": "PASS"
+    },
+    {
+      "path": "studio/codex/AGENTS.md.template",
+      "sha256": "4a211ee0c4eee9138007c74799578187f67dc47b1a94dd7c911b1b7e6692ac6e",
+      "result": "PASS"
+    },
+    {
+      "path": "studio/onboarding/game-studio/SKILL.md",
+      "sha256": "2600f889d9a12a7d0f6fb1eb4e8eb8bded7d8affddb25be9b29ec0c949cc62d9",
+      "result": "PASS"
+    },
+    {
+      "path": "studio/rules/agent-memory.md",
+      "sha256": "9097bc327211fb9aef1397830d00328278c6afac876caf8d6ea6d979cb4b0681",
+      "result": "PASS"
+    },
+    {
+      "path": "studio/rules/ai-code.md",
+      "sha256": "ce1f6598e0d9424dc87f3d38f308a01ccbe4241dc4a5e99d0f036ff4a89fcdb6",
+      "result": "PASS"
+    },
+    {
+      "path": "studio/rules/data-files.md",
+      "sha256": "14b7c859c406307d64fce3b24d2bff838a3b6c3acc83fa4f731fcb1a8762b22d",
+      "result": "PASS"
+    },
+    {
+      "path": "studio/rules/design-docs.md",
+      "sha256": "2a672a17dbf7cefcc57ec843f3aba18974981f720b29bc70fe57ff7be0c1fb84",
+      "result": "PASS"
+    },
+    {
+      "path": "studio/rules/engine-code.md",
+      "sha256": "787b8301e4d7f86e1b8cd0de7be5973963643569fb583a0aef991545a297ebe9",
+      "result": "PASS"
+    },
+    {
+      "path": "studio/rules/gameplay-code.md",
+      "sha256": "b0ffd4292c752106611492d0e1a380c05accb14314a6fe16c8a7e34ed1fd1257",
+      "result": "PASS"
+    },
+    {
+      "path": "studio/rules/index.md",
+      "sha256": "8eb54d5b20506cb287834d02774c619701762f48a54e3d69c3bd8e2d64d39baa",
+      "result": "PASS"
+    },
+    {
+      "path": "studio/rules/narrative.md",
+      "sha256": "0a5c3b8cf05deac14377c31a48ed4b4d4e86fbf95828bbed5ffe280e96f6378a",
+      "result": "PASS"
+    },
+    {
+      "path": "studio/rules/network-code.md",
+      "sha256": "e8fb5913c55bb936eddf9f09b0c84be60aaef3a664809ead07413ba22e22bf3b",
+      "result": "PASS"
+    },
+    {
+      "path": "studio/rules/prototype-code.md",
+      "sha256": "807dc653d6c9295b841ca7e12ad3de2149794a10dab293d612bd4cb587770daf",
+      "result": "PASS"
+    },
+    {
+      "path": "studio/rules/scene-files.md",
+      "sha256": "eefa8e8841b52e4f5433e2976eeb99dd774444921e0205c981e23f1989fdbec9",
+      "result": "PASS"
+    },
+    {
+      "path": "studio/rules/shader-code.md",
+      "sha256": "d0938273efa726d2138d005e31185045004bc2f1aab14f1b1ee839438aed3815",
+      "result": "PASS"
+    },
+    {
+      "path": "studio/rules/skill-authoring.md",
+      "sha256": "a43d084c42b848610b2030b03ac0cf2d4b4d436a36bd7fe08c11f953717decc5",
+      "result": "PASS"
+    },
+    {
+      "path": "studio/rules/test-standards.md",
+      "sha256": "5314f3444cc38aee55b55ee6bc438cb5a48ee5001e1652df5f3bf5176b13af47",
+      "result": "PASS"
+    },
+    {
+      "path": "studio/rules/ui-code.md",
+      "sha256": "f27cb26aea7d42dc47b610a66c0e0c4c53e737308689fa54ee9b219339f119b8",
+      "result": "PASS"
+    },
+    {
+      "path": "studio/templates/project-stage-report.md",
+      "sha256": "2497868b6d7ef364d4623c7dff4b48e57dc2ab92dad76d4b42b9d588aad31e0c",
+      "result": "PASS"
+    },
+    {
+      "path": "studio/testing/agent-test-spec.md",
+      "sha256": "830b29d3aa8568950b5ea6eaef66b1015ed277a200a254f655ad5e826f582c27",
+      "result": "PASS"
+    },
+    {
+      "path": "studio/testing/quality-rubric.md",
+      "sha256": "422baffd50a4ecdaf8f47f47b4eb067de843c9748ee883780ce67a707dcab3f9",
+      "result": "PASS"
+    },
+    {
+      "path": "studio/testing/skill-test-spec.md",
+      "sha256": "be5bbb04195983f928c818fa1b8d7dbd52f7139c88d9dd7893359b4ec64a4264",
+      "result": "PASS"
+    }
+  ],
+  "limitations": [
+    "No native invocation of the five workflows or automatic rule-loading claim.",
+    "Instruction assessment is separate from native execution and acceptance records.",
+    "Mechanical skill-lint/agent-check/compatibility observations remain helper implementation work.",
+    "Production Hook handler/launcher/configuration work remains open; module tests do not prove a guard ran.",
+    "The full B core suite has not run on a completed implementation."
+  ],
+  "corrections": [
+    "Attach now requests explicit migration before generating configuration over legacy inputs.",
+    "Fenced HTML-comment examples cannot swallow later real preferences or invent engine values.",
+    "Hook project binding rejects a nested initialized project instead of acting on its parent."
+  ]
+}

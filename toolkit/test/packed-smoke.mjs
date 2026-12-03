@@ -42,8 +42,34 @@ try {
   } finally { await writeFile(reference, referenceBytes); }
   assert.equal((await inspectContent(contentRoot)).status, 'valid');
   assert.equal(command(globalCli, 'version').status, 'ok');
+  const legacy = join(temp, 'legacy game');
+  await mkdir(join(legacy, 'production'), { recursive: true });
+  await writeFile(join(legacy, 'production/stage.txt'), 'Polish\r\n');
+  await writeFile(join(legacy, 'production/review-mode.txt'), 'none\n');
+  const migrationPreview = command(globalCli, 'config', 'migrate', '--project', legacy, '--dry-run').data;
+  assert.equal(migrationPreview.action, 'migrate');
+  assert.deepEqual(migrationPreview.changes.map(change => change.path), ['project.yaml', 'production/migration-report.md']);
+  await assert.rejects(readFile(join(legacy, 'project.yaml')), { code: 'ENOENT' });
+  assert.throws(() => command(globalCli, 'attach', '--project', legacy), error => error.status === 4 && JSON.parse(error.stdout).error.code === 'MIGRATION_REQUIRED');
+  assert.equal(command(globalCli, 'config', 'migrate', '--project', legacy).data.action, 'migrate');
+  assert.match(await readFile(join(legacy, 'project.yaml'), 'utf8'), /stage: Polish/);
+  assert.match(await readFile(join(legacy, 'production/migration-report.md'), 'utf8'), /none renamed to solo/);
+  assert.equal(await readFile(join(legacy, 'production/stage.txt'), 'utf8'), 'Polish\r\n');
+  assert.equal(command(globalCli, 'attach', '--project', legacy).status, 'ok');
+  assert.equal(command(globalCli, 'config', 'migrate', '--project', legacy, '--finalize', '--dry-run').data.action, 'finalize');
+  assert.equal(await readFile(join(legacy, 'production/stage.txt'), 'utf8'), 'Polish\r\n');
+  assert.equal(command(globalCli, 'config', 'migrate', '--project', legacy, '--finalize').data.action, 'finalize');
+  await assert.rejects(readFile(join(legacy, 'production/stage.txt')), { code: 'ENOENT' });
+  assert.equal(command(globalCli, 'config', 'migrate', '--project', legacy, '--finalize').data.action, 'noop');
   const project = join(temp, '我的 game');
   assert.equal(command(globalCli, 'init', project, '--engine', 'web').status, 'ok');
+  assert.match(await readFile(join(project, 'AGENTS.md'), 'utf8'), /resource path studio\/rules\/index.md/);
+  const ruleFiles = (await readdir(join(packageRoot, '..', 'studio/rules'))).filter(file => file.endsWith('.md'));
+  assert.equal(ruleFiles.length, 15);
+  for (const file of ruleFiles) {
+    const id = `studio/rules/${file}`;
+    assert.deepEqual(await readFile(command(globalCli, 'resource', 'path', id).data.path), await readFile(join(packageRoot, '..', id)));
+  }
   for (const [alias, replacement] of [['changelog', 'write-changelog'], ['help', 'next-step'], ['settings', 'project-settings']]) {
     await assert.rejects(readFile(join(project, `.agents/skills/game-studio-${alias}/SKILL.md`)), { code: 'ENOENT' });
     assert.ok(await readFile(join(project, `.agents/skills/game-studio-${replacement}/SKILL.md`)));

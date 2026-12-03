@@ -8,6 +8,8 @@ import { planConfigSet } from './config-write.js';
 import { applyInstall, describePlan } from './install.js';
 import { planCheckpointSave, showCheckpoint } from './checkpoint.js';
 import { readText, safePath } from './files.js';
+import { resolve } from 'node:path';
+import { planConfigMigration } from './config-migrate.js';
 
 export interface Option { type: 'string' | 'boolean'; description: string; multiple?: boolean }
 export interface Input { args: string[]; values: Record<string, string | (string | boolean)[] | boolean | undefined> }
@@ -26,6 +28,21 @@ export const commonOptions: Record<string, Option> = {
 export const commands: Record<string, Command> = {
   ...setupCommands,
   ...gameCommands,
+  'config migrate': {
+    description: 'Convert legacy settings atomically, or separately retire verified legacy stage/review files', effect: 'write',
+    options: { project: { type: 'string', description: 'Legacy or attached project directory (default current directory)' },
+      'dry-run': { type: 'boolean', description: 'Preview conversion or finalization without writing files' },
+      finalize: { type: 'boolean', description: 'Remove only preserved legacy stage/review files after report review' } },
+    run: async ({ values }) => {
+      const result = await planConfigMigration(resolve(values.project as string ?? '.'), { finalize: !!values.finalize });
+      const { plan, warnings, ...data } = result;
+      if (!values['dry-run']) await applyInstall(plan);
+      const changes = plan.changes.filter(change => change.before !== change.after);
+      return { ...success('config migrate', { ...data, ...describePlan({ ...plan, changes }),
+        readGuards: plan.changes.filter(change => change.before === change.after).map(change => change.path),
+        dryRun: !!values['dry-run'] }), warnings };
+    },
+  },
   'checkpoint show': {
     description: 'Read a bounded recovery record and observe current Git state', effect: 'read',
     options: { project: { type: 'string', description: 'Game workspace directory' } },

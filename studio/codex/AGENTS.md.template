@@ -6,6 +6,10 @@ Use `--help` for the installed command set. If the runtime is missing, run
 `game-studio restore --project .` explicitly; no command downloads it implicitly.
 Read installed `.agents/skills/game-studio-*/SKILL.md` for the relevant workflow.
 Use `resource path studio/docs/integration.md` for shared collaboration guidance.
+Before implementing or reviewing game files, resolve and read
+`node .game-studio/run.cjs resource path studio/rules/index.md --json`.
+Load rules for the actual file domain and resolved engine roots, and pass their
+paths to authorized children. These are explicit reads, not automatic glob rules.
 Read project-owned `project.yaml` and `docs/technical-preferences.md` for settled
 engine choices. For engine work, read `docs/engine-reference/<engine>/VERSION.md`
 using the selected engine.name in lower case; if absent, use the installed setup

@@ -1,6 +1,7 @@
 import { realpath } from 'node:fs/promises';
 import { isAbsolute, relative, sep } from 'node:path';
 import { StudioError } from '../contract.js';
+import { resolveProject } from '../project.js';
 
 export const hookEvents = ['SessionStart', 'PreToolUse', 'PostToolUse', 'SubagentStart',
   'SubagentStop', 'PreCompact', 'Stop'] as const;
@@ -104,6 +105,9 @@ export async function bindHookProject(input: HookInput, project: string): Promis
   const path = relative(root, cwd);
   if (isAbsolute(path) || path === '..' || path.startsWith(`..${sep}`)) {
     throw new StudioError('HOOK_PROJECT_MISMATCH', 'Hook cwd is outside its installed project', 4);
+  }
+  if (await resolveProject(undefined, cwd) !== root) {
+    throw new StudioError('HOOK_PROJECT_MISMATCH', 'Hook cwd belongs to a different nested project', 4);
   }
   return root;
 }

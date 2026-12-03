@@ -216,7 +216,7 @@ Only registrations in `.claude/settings.json` count as active source bindings. T
 | [itch-zip.sh](../.claude/scripts/itch-zip.sh) | `game-operations` | Retain gameplay behavior and evidence contracts; make project root and packaged resource paths explicit. |
 | [json-flat.awk](../.claude/scripts/json-flat.awk) | `host-and-config-adapters` | Replace host/parsing coupling; preserve supported legacy config migration as an explicit command path. |
 | [md-section.sh](../.claude/scripts/md-section.sh) | `design-records` | Retain capability as a CLI-backed operation or bundled internal helper; preserve registry and review provenance. |
-| [migrate-v1-config.sh](../.claude/scripts/migrate-v1-config.sh) | `host-and-config-adapters` | Replace host/parsing coupling; preserve supported legacy config migration as an explicit command path. |
+| [migrate-v1-config.sh](../.claude/scripts/migrate-v1-config.sh) | `host-and-config-adapters` | Implemented as explicit `config migrate` preview/conversion and separate `--finalize`, with guarded configuration/report writes and attach preflight. [Contract](../docs/config-migration.md); source comparisons and focused/package evidence remain separate from native adoption acceptance. |
 | [one-shot-check.sh](../.claude/scripts/one-shot-check.sh) | `game-operations` | Retain gameplay behavior and evidence contracts; make project root and packaged resource paths explicit. |
 | [one-shot-driver.js](../.claude/scripts/one-shot-driver.js) | `game-operations` | Retain gameplay behavior and evidence contracts; make project root and packaged resource paths explicit. |
 | [one-shot-grow.sh](../.claude/scripts/one-shot-grow.sh) | `game-operations` | Retain gameplay behavior and evidence contracts; make project root and packaged resource paths explicit. |
@@ -249,7 +249,7 @@ Only registrations in `.claude/settings.json` count as active source bindings. T
 
 ## Scoped rules
 
-Rules move to `studio/rules/` with an applicability index. Skills load the relevant rules for the actual engine/code paths. Use nested AGENTS guidance only where Codex discovery semantics have been verified; renaming a glob rule does not reproduce automatic loading.
+All 14 rules are implemented in `studio/rules/` with an applicability index. The managed AGENTS template directs explicit loading for actual engine/code paths and child-task handoffs. Representative native application remains B/C; renaming a glob rule does not reproduce automatic loading.
 
 | Source | Applicable work | Required verification |
 | --- | --- | --- |
