@@ -19,8 +19,8 @@ and key Hook behavior. Finally reuse valid prior evidence and fill relevant gaps
 Deep specialist/engine/GPU matrices are not prerequisites for independent content
 development; run them for affected executable behavior, defects or support claims.
 
-Current integrated snapshot (2026-12-03, debt/flakiness batch based on `6eb5b6c`): the catalog records
-64 partial Skills/11 pending, all 49 roles partial and three partial aliases;
+Current integrated snapshot (2026-12-03, game-read/design batch based on `c8ca363`): the catalog records
+68 partial Skills/7 pending, all 49 roles partial and three partial aliases;
 none are verified. These are migration declarations, not a percentage of finished
 functionality. Implementation-complete entries await B/C acceptance; their source
 review and focused checks are recorded below.
@@ -30,9 +30,10 @@ analysis/bug/production, planning/team, cross-review/QA and code/evidence review
 workflow batches are integrated, as are estimate, sprint-plan, milestone-review
 and retrospective. Team-QA closes hotfix's content dependency.
 Control-manifest/design propagation and live-ops/day-one-patch/playtest-report are
-also integrated, along with debt/flakiness tools and workflows. New design/slice,
-reverse-document/content-audit, onboarding/adoption/stage and soak/test-helper
-candidates stay outside the counts. Their preparation is not a core-test result.
+also integrated, along with debt/flakiness and game-read tools and their consumers,
+quick-design and vertical-slice. Onboarding/adoption/stage, soak/test-helper and
+skill-test/skill-improve candidates stay outside the counts. Their preparation is
+not a core-test result; adopt still needs portable v1 migration/finalization.
 See the [active handoff](../tasks/todo.md#current-execution-queue) for the next work.
 The full integrated core suite has not yet passed against the completed product,
 because Phase A is still open.
@@ -58,6 +59,13 @@ the required affected reruns in B/C; distinguish current development from those
 historical sessions.
 
 ## Implementation completed under the revised strategy
+
+- Game-read supplies read-only HTML/script observations to full reverse-document
+  authoring. Content-audit, quick-design and vertical-slice are also integrated;
+  all 29 retained source cases and required templates are mapped. Build/content,
+  nine focused tests, nine exact source comparisons, targeted installed-command
+  checks and 19 resource comparisons pass. No full installer cycle was repeated.
+  See [evidence](evidence/game-read-design-content-2026-12-03.json).
 
 - Technical-debt and flakiness helpers/workflows preserve source arithmetic,
   records, result formats and 14 mapped workflow cases. No-result observations

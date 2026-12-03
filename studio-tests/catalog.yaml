@@ -196,7 +196,7 @@ skills:
     priority: high
     category: pipeline
     target: .agents/skills/game-studio-vertical-slice/SKILL.md
-    migration_state: pending
+    migration_state: partial
 
   - name: design-system
     spec: studio-tests/skills/authoring/design-system.md
@@ -484,7 +484,7 @@ skills:
     priority: low
     category: authoring
     target: .agents/skills/game-studio-quick-design/SKILL.md
-    migration_state: pending
+    migration_state: partial
 
   - name: ux-design
     spec: studio-tests/skills/authoring/ux-design.md
@@ -595,7 +595,7 @@ skills:
     priority: low
     category: analysis
     target: .agents/skills/game-studio-content-audit/SKILL.md
-    migration_state: pending
+    migration_state: partial
 
   - name: tech-debt
     spec: studio-tests/skills/analysis/tech-debt.md
@@ -703,7 +703,7 @@ skills:
     priority: low
     category: utility
     target: .agents/skills/game-studio-reverse-document/SKILL.md
-    migration_state: pending
+    migration_state: partial
 
   - name: bug-report
     spec: studio-tests/skills/utility/bug-report.md

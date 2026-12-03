@@ -28,11 +28,17 @@ import { planDays, planPercentage, findSprint, readPlanProgress } from './plan-m
 import { readCuts, applyCuts } from './cut.js';
 import { scoreDebtPair, scoreDebtRegister, debtStats, matchDebt } from './debt.js';
 import { readFlakinessStats } from './flakiness.js';
+import { readGame } from './game-read.js';
 
 const project: Option = { type: 'string', description: 'Game workspace directory' };
 const dryRun: Option = { type: 'boolean', description: 'Describe effects without creating files or starting a server' };
 async function root(input: Input) { return resolveProject(input.values.project as string | undefined); }
 export const gameCommands: Record<string, Command> = {
+  'game read': { description: 'Observe HTML game source, dependencies and lexical behavior without executing or copying it', effect: 'read', minArgs: 1, maxArgs: 1,
+    options: { project }, run: async input => {
+      const data = await readGame(await root(input), input.args[0]!);
+      return { ...success('game read', data), warnings: data.warnings };
+    } },
   'flakiness stats': { description: 'Observe test result occurrences, fail rates and mixed outcomes without asserting run independence', effect: 'read', maxArgs: Number.MAX_SAFE_INTEGER,
     options: { project, format: { type: 'string', description: 'auto, junit, nunit, unreal or text (default auto)' }, runs: { type: 'boolean', description: 'Include per-file result observations' }, all: { type: 'boolean', description: 'Include pure passing test rows' } },
     run: async input => {

@@ -127,6 +127,9 @@ transactionally updates approved brief/story/polish changes. See
 `debt score/stats/match` and `flakiness stats` read technical-debt records and test
 results; see [debt and flakiness](docs/debt-and-flakiness.md) for arithmetic,
 diagnostics and the difference between result occurrences and independent runs.
+`game read` observes an existing HTML game without executing it; see
+[game source reading](docs/game-source-reading.md) for row meanings, import depth
+and the limits of lexical observations used by reverse documentation.
 
 Additional source-only commands are `engine setup`, `engine inspect`,
 `engine scaffold`, `engine verify`, `test` (including
