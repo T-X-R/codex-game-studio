@@ -19,17 +19,29 @@ and key Hook behavior. Finally reuse valid prior evidence and fill relevant gaps
 Deep specialist/engine/GPU matrices are not prerequisites for independent content
 development; run them for affected executable behavior, defects or support claims.
 
-This revision changes scheduling, not existing test results or catalog states.
-At the 2026-11-13 checkpoint the catalog recorded 18 partial Skills and 57 pending, 21 partial
-roles and 28 pending, plus three pending aliases; no row is fully verified.
-Those states are not a percentage of implemented functionality. No new runtime
-test or completion claim is made by this documentation change.
+Current integrated checkpoint: `48241cf` (2026-12-03). The catalog records 28
+partial Skills/47 pending, 44 partial roles/5 pending and three partial aliases;
+none are verified. These are migration declarations, not a percentage of finished
+functionality. Several implementation-complete entries await B/C acceptance;
+their source review and focused checks are recorded below.
 
-The records below are historical observations, including the two pending
-GDScript evidence records. Prior temporary test directories are no longer present
-and prior agents are no longer running. Preserve the recorded outcomes, but treat
-missing original logs/artifacts as reproducibility gaps. Schedule only the required
-affected reruns in B/C; do not present historical sessions as currently executing.
+Code markers are in the working tree; asset scanning, Unreal roles and release
+workflows are being prepared or reviewed for integration. Candidates are excluded
+from the integrated counts. See the [active handoff](../tasks/todo.md#current-execution-queue)
+for the next work. The full integrated core suite has not yet passed against the
+completed product, because Phase A is still open.
+
+The [test trigger table](../tasks/plan.md#core-suite-and-timing) now specifies when
+to stop focused development checks and return to implementation. This planning
+update changes neither historical results nor acceptance states and needs no
+new runtime test claim.
+
+The November records below are historical observations, including the two pending
+GDScript evidence records. Their former temporary test directories are no longer
+present and those sessions are not current work. Preserve the recorded outcomes,
+but treat missing original logs/artifacts as reproducibility gaps. Schedule only
+the required affected reruns in B/C; distinguish current development from those
+historical sessions.
 
 ## Implementation completed under the revised strategy
 

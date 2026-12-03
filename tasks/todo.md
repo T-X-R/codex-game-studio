@@ -32,12 +32,34 @@ record what was observed then; they do not assert that old processes still run.
 
 ## Current execution queue
 
+The rows below are the execution queue; the later T/S/A rows retain the full
+requirements and acceptance records. Do not turn every unchecked acceptance box
+into a new implementation task. Check its implementation annotation and current
+files first. Use the [test trigger table](plan.md#core-suite-and-timing) to stop
+development verification at the appropriate depth.
+
+### Active implementation handoff — 2026-12-03
+
+| Track | Next concrete work | Integration boundary |
+| --- | --- | --- |
+| Runtime helpers | Integrate the current code-markers implementation and asset-scan candidate; continue remaining T22 helper/rule contracts | Coordinator owns shared command dispatch and builds; helper workers supply isolated changes and affected tests |
+| Specialist roles | Integrate the five remaining Unreal role candidates (A036–A039, A046), including source-duty and reference review | Candidate delivery is not installed implementation or native acceptance |
+| Release workflows | Review and integrate launch-checklist/team-release (S028/S068) and their shared recovery reference | Preserve release authorization and real sign-off requirements; do not execute a release while migrating instructions |
+| Remaining workflows | Continue unimplemented S rows in independent families once their actual resources/interfaces exist | Finish complete workflow/reference sets; queue representative live cases for B/C |
+| Integration and delivery | Reconcile runtime, rules, Hooks, resources and documentation against the inventory, then close A-READY | Shared catalog/status changes and generated-resource operations have one coordinator |
+
+This is a handoff snapshot, not a claim that candidate files have landed. Update
+the existing rows as work integrates; do not keep appending competing active
+queues. Report progress as **implemented**, **in development/integration**,
+**core-test result**, and **remaining required gaps**. Catalog counts and unchecked
+acceptance totals are not a completion percentage or a time estimate.
+
 ### A — Complete the full implementation
 
 - [ ] A-IMPL Content: finish T14/T19/T21 and all S001–S078/A001–A049 implementations, required references, adapted specs and alias mappings; review domain fidelity and validate packaged resources. Move remaining live scenarios to B/C instead of blocking the next independent item.
 - [ ] A-RUNTIME Operations: finish T02–T13, T15–T18, T20 and T22–T25 as applicable, including production Hook/guard behavior, recovery, remaining helpers/rules, engine adapters, native platform support and upgrade/detach. Verify each changed behavior with focused tests as it is built.
 - [ ] A-DOCS Delivery preparation: finish T26 and the implementation portion of T27/T28: English instructions, support boundaries, upstream attribution, packaging/CI and release preparation. No publication occurs from this checklist alone.
-- [ ] A-READY Integration checkpoint: reconcile every inventory implementation, resolve missing dependencies/stubs and current-feature defects, run the development regression suite, and list the remaining B/C cases. This is implementation readiness, not final behavioral acceptance.
+- [ ] A-READY Integration checkpoint: reconcile every inventory implementation, resolve missing dependencies/stubs and current-feature defects, confirm affected development checks, and list the remaining B/C cases. Hand the integrated revision to B for the full core run; do not duplicate that same run solely to close this row. This is implementation readiness, not final behavioral acceptance.
 
 Prioritize pending implementations in independent
 content and runtime tracks. Already implemented Godot roles can await B/C native
@@ -274,7 +296,7 @@ unreleased; full host and workflow acceptance is still open.
   - Likely files: `toolkit/package.json`, `toolkit/package-lock.json`, `toolkit/tsconfig.json`, `toolkit/src/cli.ts`, `toolkit/test/cli.test.ts`. Scope: M.
 
 - [ ] C0 Compatibility checkpoint
-  - T01–T03 pass. Record the client/OS/Node baseline and any change to proposed contracts before content conversion.
+  - T01–T03 pass. Record the client/OS/Node baseline and any change to proposed contracts. During A, resolve only host uncertainties that block a dependent implementation; finish the remaining compatibility acceptance in B/C without blocking independent content conversion.
 
 ## M1 Install and inspect
 

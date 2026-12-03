@@ -420,6 +420,26 @@ The prototype migration must preserve the existing seeded input/replay and evide
 
 ### Core suite and timing
 
+Use the following trigger table to select development checks. Completing a row's
+checks means return to the implementation queue; it does not start a new testing
+project. Add another check only for a concrete failure, affected behavior or
+unresolved requirement, and record that reason briefly in the existing task.
+
+| Change during Phase A | Checks now | Checks deferred to B/C |
+| --- | --- | --- |
+| Planning/progress documentation only | Review consistency, links and diff | No runtime rerun solely because these documents changed |
+| Skill/role instructions or references | Full source-duty review, content validation and affected resource checks after building | Native scenarios and engine execution; unchanged validator unit tests and full regressions |
+| CLI/runtime behavior | Build/typecheck and affected behavior tests, including relevant failure and preservation cases | Unrelated suites and the combined host/platform matrix |
+| Installer, archive layout or resource resolution | Affected tests and one actual archive/install check on the integrated batch | Repeating the same package cycle separately for each content file |
+| Uncertain host behavior blocking implementation | One focused probe sufficient to resolve the contract | Exhaustive client/engine/domain matrices |
+
+Combine instruction additions into cohesive batches before packaging. A content
+batch needs resource validation, but unchanged archive/install mechanics do not
+require repeating the full install/upgrade/detach cycle for each Skill or role.
+At the A-to-B checkpoint, run the full core suite on the assembled product. After
+a fix, rerun the affected tests; broaden only when the shared changes or failure
+justify it. Validate the final deliverable after the last material change.
+
 Phase A uses the relevant subset of these checks; Phase B runs them together on
 the complete integrated product. These are the required core tests, not a claim
 that they already pass on the final implementation:

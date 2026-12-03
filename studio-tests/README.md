@@ -54,6 +54,11 @@ npm --prefix toolkit run test:browser
 ```
 
 During A, run the subset appropriate to the change; B uses the integrated suite.
+The [development test trigger table](../tasks/plan.md#core-suite-and-timing)
+defines that subset and its stopping point. Documentation-only planning changes
+need consistency review. Instruction changes need source/content and affected
+resource checks, not a rerun of unchanged validator unit tests or a full package
+lifecycle for every role. Batch package checks at relevant integration points.
 Build first, then run tests against stable generated resources. `test:browser`
 requires an available Chromium-family browser. These commands do not replace
 scheduled live host checks or prove native-engine execution.

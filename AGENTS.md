@@ -13,6 +13,12 @@ preserve original capabilities and honest test results. Acceptance checkpoints a
 not serial development dependencies. A planning-only update does not resume a
 paused development goal.
 
+Use the test trigger table in plan section 10. Once relevant focused checks pass,
+return to implementation; broaden testing only for an affected behavior, failure
+or required evidence gap. Batch content/resource checks and avoid repeating the
+full package lifecycle for each instruction-only addition. Planning documentation
+changes need consistency review, not runtime regression tests.
+
 For toolkit development, work under `toolkit/`; the root `src/` belongs to games
 created from the template. Canonical Codex Skills live in `.agents/skills` and
 shared package resources in `studio/`. Do not edit generated `toolkit/dist` or
