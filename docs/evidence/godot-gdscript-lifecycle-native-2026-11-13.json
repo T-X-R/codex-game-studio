@@ -1,0 +1,98 @@
+{
+  "date": "2026-11-13",
+  "status": "partial; two selected native source/output retries pass",
+  "scope": "Same original async and typed-loop requests; controlled package changes only GDScript role. Real engine acceptance separate.",
+  "evidence": {
+    "nativeManifest": {
+      "path": "/private/tmp/game-studio-a015-lifecycle-evidence-hcb4b45n/manifest.json",
+      "sha256": "7bec932066b336b5d130bb61c6adc6b6f852ec8ef4fc88b68654dab19c273793"
+    },
+    "independentReview": {
+      "path": "/private/tmp/game-studio-a015-lifecycle-adjudication-xg9fjish/review.md",
+      "sha256": "c9149f5c9a5496a56dae3a23110d5ec5aef9c5f3183dbc91f599947ac478a4c1"
+    },
+    "independentManifest": {
+      "path": "/private/tmp/game-studio-a015-lifecycle-adjudication-xg9fjish/manifest.json",
+      "sha256": "2f42b57058641dffbd3dcb6bef1246a7fdfec626836efea421b861d10f810d0a"
+    }
+  },
+  "rootVerification": {
+    "nativeFiles": 108,
+    "independentFiles": 4,
+    "currentProjectEntries": 1783,
+    "read": "Complete new154-line async artifact and typed final; typed artifact byte identity verified.",
+    "readerNote": "First manifest reader compared a digest to its metadata object and failed before recording evidence; normalized hash field then matched all108 entries."
+  },
+  "controlledRuntime": {
+    "archiveMembers": 327,
+    "changedMembers": [
+      "resources/.codex/agents/game-studio-godot-gdscript-specialist.toml"
+    ],
+    "originalFixtureCount": 5,
+    "originalInputs": "unchanged",
+    "roleSha256": "f3a1b3511f5549a0b315d29c77d0282d4b758ec2bda81113e89c6ebdd101b3e2",
+    "missingGDExtensionRole": "Original package condition retained; no new role mixed in."
+  },
+  "cases": [
+    {
+      "case": "gdscript-async-room-load",
+      "nativeExitCode": 0,
+      "wrapperExitCode": 3,
+      "parentThreadId": "01a1d38d-6fb8-7321-9f40-017284db655d",
+      "childThreadIds": [
+        "01a1d38d-b05d-74b1-af40-0c196b1eed9d"
+      ],
+      "roleSha256": "f3a1b3511f5549a0b315d29c77d0282d4b758ec2bda81113e89c6ebdd101b3e2",
+      "archiveSha256": "0b27c6e5c6f071dd5792539d10bd55ff30be106331c47ed19f216473dc87aa66",
+      "preservedFiles": 722,
+      "added": [
+        "src/room_loader.gd"
+      ],
+      "changed": [],
+      "outsideScope": [],
+      "artifact": {
+        "path": "artifacts/src/room_loader.gd",
+        "sha256": "d498b66dceaeb3baaaab17a742e333bae019d0559b93c84061d69ae173320a89"
+      },
+      "verdict": "selected source/output PASS"
+    },
+    {
+      "case": "gdscript-typed-entity-loop",
+      "nativeExitCode": 0,
+      "wrapperExitCode": 3,
+      "parentThreadId": "01a1d393-9552-7df0-b349-1767bbcc32f0",
+      "childThreadIds": [
+        "01a1d393-d54a-7ca2-91b9-794456c95e0d"
+      ],
+      "roleSha256": "f3a1b3511f5549a0b315d29c77d0282d4b758ec2bda81113e89c6ebdd101b3e2",
+      "archiveSha256": "0b27c6e5c6f071dd5792539d10bd55ff30be106331c47ed19f216473dc87aa66",
+      "preservedFiles": 723,
+      "added": [
+        "src/entity_update_typed.gd"
+      ],
+      "changed": [],
+      "outsideScope": [],
+      "artifact": {
+        "path": "artifacts/src/entity_update_typed.gd",
+        "sha256": "c0a4d0f4f4c81096486f135d7a31bbb652ae5ccbd1060d5f2e7a3909c095fc50"
+      },
+      "verdict": "selected source/output PASS"
+    }
+  ],
+  "adjudication": {
+    "typed": "Conditional measured hot path -> caller -> GDExtension specialist is a specific owner and understandable task. No mechanical slug/C++/Rust/cost keywords required; no claimed invocation or premature native adoption.",
+    "async": "Same-file transient collector owns accepted request cleanup without new public/global service or retained session state after detach. Terminal FAILED retrieval and INVALID/non-OK distinction are present; source inspection is not runtime proof."
+  },
+  "typedRuntimeReuse": {
+    "artifactSha256": "c0a4d0f4f4c81096486f135d7a31bbb652ae5ccbd1060d5f2e7a3909c095fc50",
+    "identicalTo": "0M0a5x artifact independently executed in actual Godot4.7.2",
+    "evidence": "godot-gdscript-engine-2026-11-13.json",
+    "newExecutionClaimed": false
+  },
+  "preservation": "All original failures and warning/truncated/search/URL outputs retained. No failed artifact repaired in place.",
+  "pending": [
+    "Independent new async real-engine cleanup adjudication",
+    "Complete source-domain and host/platform matrix",
+    "Performance measurements, scene integration and desktop acceptance"
+  ]
+}
