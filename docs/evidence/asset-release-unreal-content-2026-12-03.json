@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-03",
+  "baseRevision": "95b27d5",
+  "scope": [
+    "T22 asset-scan replacement and asset-audit consumer",
+    "S028 launch-checklist and S068 team-release",
+    "A036-A039 and A046 Unreal roles"
+  ],
+  "status": "implementation complete; native/platform acceptance pending B/C",
+  "runtime": "Node.js v24.22.3 on macOS arm64",
+  "sourceCoverage": {
+    "roles": 5,
+    "roleCases": 25,
+    "skills": 2,
+    "skillCases": 12,
+    "launchChecklistRows": 115
+  },
+  "contracts": [
+    "Read-only asset size/naming/PNG/audio/reference observations, explicit missing tools/roots and per-check states, no domain verdict",
+    "All Unreal engine/Blueprint/GAS/replication/UMG responsibilities, actual editor/source evidence boundaries and full original case mapping",
+    "Complete launch assessment and release orchestration, conditional rosters, actual full-mode TD review, explicit deployment authorization and honest post-release status",
+    "Shared bounded error recovery preserves required missing outputs and original failures"
+  ],
+  "reconciliations": [
+    "Effective engine/code/asset roots replace helper-local legacy resolution",
+    "Asset naming uses C-locale POSIX classes; unsupported JS regex syntax is rejected",
+    "GAS effect replication mode is not universal attribute/ability replication; native Attribute Set replication setup remains required",
+    "Blueprint binary edits require actual editor tooling; old host tool absence is not hardcoded",
+    "Unreal version/backend-dependent dormancy and cull APIs require actual evidence",
+    "Team release full TD review has a concrete output path; required post-release failures cannot become COMPLETE",
+    "Launch explicit-only invocation remains agents/openai.yaml policy; guided writes reuse actual authorization"
+  ],
+  "checks": [
+    {
+      "command": "npm --prefix toolkit run build",
+      "result": "PASS"
+    },
+    {
+      "command": "npm --prefix toolkit run lint:content",
+      "result": "PASS",
+      "skills": 30,
+      "roles": 49,
+      "issues": 0
+    },
+    {
+      "command": "node --test asset-scan, code-markers, cli, artifact-check, gdd-structure, adr-deps",
+      "result": "PASS",
+      "tests": 35,
+      "failures": 0,
+      "skips": 0
+    },
+    {
+      "command": "node toolkit/test/asset-scan-parity.mjs",
+      "result": "matched",
+      "legacyRuns": 1,
+      "assets": 8,
+      "observations": 17,
+      "checkStates": 12,
+      "audioTool": "/usr/bin/file"
+    },
+    {
+      "command": "npm --prefix toolkit run test:pack",
+      "result": "PASS",
+      "assertions": "Actual installed asset command respects extension-over-all budgets and unavailable naming, preserves source data; all added roles/Skill references/invocation YAML and recovery resource match canonical bytes through install/restore"
+    }
+  ],
+  "catalog": {
+    "skills": {
+      "partial": 30,
+      "pending": 45,
+      "verified": 0
+    },
+    "roles": {
+      "partial": 49,
+      "pending": 0,
+      "verified": 0
+    },
+    "aliases": {
+      "partial": 3,
+      "pending": 0,
+      "verified": 0
+    }
+  },
+  "limits": "No engine execution, native role/Skill behavior, deployment, signoff, publication or complete platform matrix claimed. Full migration/core checkpoints remain open."
+}

@@ -70,6 +70,20 @@ An unreadable tree cannot be reported as a successful empty scan.
 
 ## 3. Measure and check
 
+Start with `node .game-studio/run.cjs check --kind assets --files --json` for
+portable measurements and explicit per-check states. Pass the requested category
+and only documented budgets/rules through `--category`, repeatable `--budget`,
+`--max-dim`, `--sample-rates` and `--name-regex` when applicable. Do not invent
+thresholds merely to enable a check. The helper uses the effective roots above;
+its raw observations do not assign this audit's verdict.
+
+Retain `not_run`/`not_checkable`, nullable hits, missing roots and NOTREAD reasons.
+PNG header dimensions do not prove a valid image. The helper does not assess full
+encoded format, duration, modification time or data/schema validity, and only
+Godot has reference observations. Complete the applicable read-only checks below
+with actual available tools/evidence, or name each remaining gap. Missing asset
+roots do not waive the separate known-code search for missing references.
+
 Use available read-only filesystem/metadata tools such as `stat`, `file` or binary
 header inspection, with safely quoted literal paths. Sizes mean actual file bytes,
 not an estimate or allocated-disk-block count. Record actual dimensions, format,

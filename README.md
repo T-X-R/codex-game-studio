@@ -112,6 +112,9 @@ for scope, missing records and the distinction between observations and release 
 `check --kind markers` supplies read-only TODO/debug/placeholder and long-file
 observations across supported source languages; see [code markers](docs/code-markers.md)
 for engine-root selection, repeated exclusions and coverage limits.
+`check --kind assets` adds file sizes, naming, PNG dimensions, optional audio rates
+and scoped Godot reference observations; see [asset scanning](docs/asset-scanning.md)
+for budgets, unavailable measurements and per-check states.
 
 Additional source-only commands are `engine setup`, `engine inspect`,
 `engine scaffold`, `engine verify`, `test` (including

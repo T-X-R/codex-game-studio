@@ -339,7 +339,8 @@ skills:
     priority: medium
     category: team
     target: .agents/skills/game-studio-team-release/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/team/team-release-codex.md
 
   - name: team-live-ops
     spec: studio-tests/skills/team/team-live-ops.md
@@ -844,7 +845,8 @@ skills:
     priority: low
     category: utility
     target: .agents/skills/game-studio-launch-checklist/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/utility/launch-checklist-codex.md
 
   - name: release-checklist
     spec: studio-tests/skills/utility/release-checklist.md
@@ -1375,7 +1377,8 @@ agents:
     last_category_result: ""
     category: engine
     target: .codex/agents/game-studio-unreal-specialist.toml
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/roles/unreal-specialist-codex.md
 
   - name: ue-blueprint-specialist
     spec: studio-tests/agents/engine/unreal/ue-blueprint-specialist.md
@@ -1385,7 +1388,8 @@ agents:
     last_category_result: ""
     category: engine
     target: .codex/agents/game-studio-ue-blueprint-specialist.toml
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/roles/ue-blueprint-specialist-codex.md
 
   - name: ue-gas-specialist
     spec: studio-tests/agents/engine/unreal/ue-gas-specialist.md
@@ -1395,7 +1399,8 @@ agents:
     last_category_result: ""
     category: engine
     target: .codex/agents/game-studio-ue-gas-specialist.toml
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/roles/ue-gas-specialist-codex.md
 
   - name: ue-umg-specialist
     spec: studio-tests/agents/engine/unreal/ue-umg-specialist.md
@@ -1405,7 +1410,8 @@ agents:
     last_category_result: ""
     category: engine
     target: .codex/agents/game-studio-ue-umg-specialist.toml
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/roles/ue-umg-specialist-codex.md
 
   - name: ue-replication-specialist
     spec: studio-tests/agents/engine/unreal/ue-replication-specialist.md
@@ -1415,7 +1421,8 @@ agents:
     last_category_result: ""
     category: engine
     target: .codex/agents/game-studio-ue-replication-specialist.toml
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/roles/ue-replication-specialist-codex.md
 
   # Operations
   - name: devops-engineer

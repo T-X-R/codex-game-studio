@@ -19,17 +19,17 @@ and key Hook behavior. Finally reuse valid prior evidence and fill relevant gaps
 Deep specialist/engine/GPU matrices are not prerequisites for independent content
 development; run them for affected executable behavior, defects or support claims.
 
-Current integrated checkpoint: `48241cf` (2026-12-03). The catalog records 28
-partial Skills/47 pending, 44 partial roles/5 pending and three partial aliases;
+Current implementation batch (2026-12-03, based on `95b27d5`): the catalog records
+30 partial Skills/45 pending, all 49 roles partial and three partial aliases;
 none are verified. These are migration declarations, not a percentage of finished
-functionality. Several implementation-complete entries await B/C acceptance;
-their source review and focused checks are recorded below.
+functionality. Implementation-complete entries await B/C acceptance; their source
+review and focused checks are recorded below.
 
-Code markers now have a complete implementation and focused/package evidence;
-asset scanning, Unreal roles and release workflows await integration. Candidates are excluded
-from the integrated counts. See the [active handoff](../tasks/todo.md#current-execution-queue)
-for the next work. The full integrated core suite has not yet passed against the
-completed product, because Phase A is still open.
+Code markers, asset scanning, all Unreal roles and launch/team-release workflows
+are integrated. Remaining workflow/helper candidates stay outside these counts.
+See the [active handoff](../tasks/todo.md#current-execution-queue) for the next work.
+The full integrated core suite has not yet passed against the completed product,
+because Phase A is still open.
 
 The [test trigger table](../tasks/plan.md#core-suite-and-timing) now specifies when
 to stop focused development checks and return to implementation. This planning
@@ -44,6 +44,13 @@ the required affected reruns in B/C; distinguish current development from those
 historical sessions.
 
 ## Implementation completed under the revised strategy
+
+- Asset scanning, launch/team-release and the five Unreal roles retain their source
+  contracts and required references. Build/content, 35 affected tests, actual source
+  parity (8 assets, 17 observations, 12 check states) and one combined installed-package
+  cycle pass. [Evidence](evidence/asset-release-unreal-content-2026-12-03.json) separates
+  those checks from native role/engine/release behavior. All 49 roles now have canonical
+  definitions; no role is promoted to verified by content/package checks.
 
 - Code markers preserve source counts, debug/placeholder observations and repeated
   POSIX exclusions through `check --kind markers`, consumed by release-checklist.

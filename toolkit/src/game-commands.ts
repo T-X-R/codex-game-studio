@@ -20,6 +20,7 @@ import { planGrowthCopy } from './grow-copy.js';
 import { inspectGdd } from './gdd-structure.js';
 import { inspectAdrDependencies } from './adr-deps.js';
 import { readCodeMarkers } from './code-markers.js';
+import { scanAssets } from './asset-scan.js';
 import { inspectArtifacts } from './artifact-check.js';
 import { readBugStats } from './bug-stats.js';
 
@@ -154,18 +155,37 @@ export const gameCommands: Record<string, Command> = {
     options: { project, 'dry-run': dryRun, output: { type: 'string', description: 'New project-relative output directory (defaults to builds/<name>-<timestamp>)' } },
     run: async input => success('package', await packagePrototype(await root(input), input.args[0]!,
       input.values.output as string ?? `builds/${basename(input.args[0]!)}-${Date.now()}`, !!input.values['dry-run'])) },
-  check: { description: 'Inspect scripts, code markers, toolkit content, GDDs, ADR dependencies or workflow artifacts without executing them', effect: 'read', maxArgs: Number.MAX_SAFE_INTEGER,
-    options: { project, kind: { type: 'string', description: 'prototype (default; requires a path), content (no path), gdd (optional file), adr-deps (optional directory), artifacts (no positional path), or markers (optional paths)' },
+  check: { description: 'Inspect scripts, code markers, assets and workflow artifacts without executing project content', effect: 'read', maxArgs: Number.MAX_SAFE_INTEGER,
+    options: { project, kind: { type: 'string', description: 'prototype (default; requires a path), content (no path), gdd (optional file), adr-deps (optional directory), artifacts (no positional path), markers (optional paths), or assets (no positional path)' },
+      engine: { type: 'string', description: 'For assets only: explicit godot, unity, unreal or web observation rules' },
+      category: { type: 'string', description: 'For assets only: restrict observations to one category' },
+      budget: { type: 'string', multiple: true, description: 'For assets only: repeatable KEY=BYTES budget, with optional K/M suffix' },
+      'max-dim': { type: 'string', description: 'For assets only: maximum measured texture dimension in pixels' },
+      'sample-rates': { type: 'string', description: 'For assets only: allowed Hz values; audio observations require the optional file tool' },
+      'name-regex': { type: 'string', description: 'For assets only: POSIX naming pattern against the filename' },
+      files: { type: 'boolean', description: 'For assets only: include per-file size and metadata observations' },
       long: { type: 'string', description: 'For markers only: report files with more than this many lines (default 500)' },
       exclude: { type: 'string', multiple: true, description: 'For markers only: repeatable project-relative exclusion pattern; * matches across directories' },
       phase: { type: 'string', description: 'For artifacts only: restrict to one phase ID' },
       path: { type: 'string', description: 'For artifacts only: select a tier path ID instead of the phase ladder (exclusive with --phase)' } }, run: async input => {
       const kind = input.values.kind ?? 'prototype';
-      if (!['prototype', 'content', 'gdd', 'adr-deps', 'artifacts', 'markers'].includes(String(kind)) ||
-          (['content', 'artifacts'].includes(String(kind)) && input.args.length !== 0) || (kind === 'prototype' && input.args.length !== 1) ||
+      if (!['prototype', 'content', 'gdd', 'adr-deps', 'artifacts', 'markers', 'assets'].includes(String(kind)) ||
+          (['content', 'artifacts', 'assets'].includes(String(kind)) && input.args.length !== 0) || (kind === 'prototype' && input.args.length !== 1) ||
+          (kind !== 'assets' && ['engine', 'category', 'budget', 'max-dim', 'sample-rates', 'name-regex', 'files'].some(key => input.values[key] !== undefined)) ||
           (kind !== 'markers' && (input.args.length > 1 || input.values.long !== undefined || input.values.exclude !== undefined)) ||
           (kind !== 'artifacts' && (input.values.phase !== undefined || input.values.path !== undefined))) {
-        throw new StudioError('INVALID_ARGUMENT', 'Use check <path> [--kind prototype], check --kind content, check [file] --kind gdd, check [directory] --kind adr-deps, check --kind artifacts [--phase <id> | --path <id>], or check [paths...] --kind markers [--long N] [--exclude PATTERN ...]');
+        throw new StudioError('INVALID_ARGUMENT', 'Use check <path> [--kind prototype], check --kind content, check [file] --kind gdd, check [directory] --kind adr-deps, check --kind artifacts [--phase <id> | --path <id>], or check [paths...] --kind markers [--long N] [--exclude PATTERN ...], or check --kind assets [asset options]');
+      }
+      if (kind === 'assets') {
+        const data = await scanAssets(await root(input), { engine: input.values.engine as string | undefined, category: input.values.category as string | undefined,
+          budget: input.values.budget as string[] | undefined, maxDim: input.values['max-dim'] as string | undefined,
+          sampleRates: input.values['sample-rates'] as string | undefined, nameRegex: input.values['name-regex'] as string | undefined, files: !!input.values.files });
+        const result = success('check', data); result.warnings = data.warnings;
+        if (data.exitCode) {
+          process.exitCode = data.exitCode; result.status = 'not_assessed';
+          result.error = { code: 'ASSESSMENT_INCOMPLETE', message: data.reason! };
+        }
+        return result;
       }
       if (kind === 'markers') {
         const data = await readCodeMarkers(await root(input), { paths: input.args, long: input.values.long as string | undefined,
