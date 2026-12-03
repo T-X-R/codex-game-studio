@@ -38,9 +38,12 @@ stay unresolved. Report the supplied reason. A known root that is absent/empty
 is 'NOT ASSESSED — no source files found to scan'; an invalid root is NOT ASSESSED
 with its reason, not another directory silently substituted.
 
-For '.', exclude the runtime's excluded directories and generated/dependency data.
-Enumerate actual game source files and inspect comment matches for TODO, FIXME,
-HACK; do not count assets, documentation or binary data as scanned code. Report:
+Read `node .game-studio/run.cjs check --kind markers --json` for the resolved
+source scope, file/line denominators and TODO/FIXME/HACK observations. Its default
+flat-root scan excludes the runtime's framework/dependency directories; use scoped
+exclusions for other generated/vendor code where needed. Inspect the literal
+text matches (comments and strings also count); they are not semantic defects.
+Do not count assets, documentation or binary data as scanned code. Report:
 'scanned [N] source files: [M] TODO, [M] FIXME, [M] HACK'. Give locations/severity,
 show top five TODOs if many and all relevant FIXME/HACK findings. State any partial
 scan/access limits. A denominator of zero is not a clean check. A source marker is

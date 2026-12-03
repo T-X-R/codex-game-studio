@@ -206,6 +206,17 @@ try {
   assert.equal(bugStats.data.counts.openBySeverity.S1, 1);
   assert.equal(bugStats.data.oldestOpen.ageDays, 2);
   assert.equal(await readFile(join(project, 'production/qa/bugs/BUG-0001.md'), 'utf8'), bugRecord);
+  await mkdir(join(project, 'marker-source'), { recursive: true });
+  await writeFile(join(project, 'marker-source/main.ts'), '// TODO\nconsole.log("debug");\n');
+  await writeFile(join(project, 'marker-source/1.ts'), '// FIXME\n');
+  const markers = command(launcher, 'check', 'marker-source', '--kind', 'markers', '--project', project,
+    '--long', '1', '--exclude', 'marker-source/[[:digit:]].ts', '--exclude', 'marker-source/vendor/*');
+  assert.equal(markers.data.qualityAssessed, false);
+  assert.deepEqual(markers.data.files, ['marker-source/main.ts']);
+  assert.equal(markers.data.counts.todo, 1);
+  assert.equal(markers.data.counts.debug, 1);
+  assert.equal(markers.data.counts.longFiles, 1);
+  assert.equal(await readFile(join(project, 'marker-source/main.ts'), 'utf8'), '// TODO\nconsole.log("debug");\n');
   for (const role of ['ai-programmer', 'narrative-director', 'level-designer', 'writer', 'world-builder', 'technical-artist', 'engine-programmer', 'tools-programmer', 'network-programmer', 'performance-analyst', 'devops-engineer', 'release-manager', 'sound-designer', 'security-engineer', 'unity-specialist', 'unity-ui-specialist', 'live-ops-designer', 'community-manager', 'localization-lead', 'prototyper', 'unity-dots-specialist', 'unity-shader-specialist', 'unity-addressables-specialist', 'godot-specialist', 'godot-gdscript-specialist', 'godot-shader-specialist', 'godot-csharp-specialist', 'godot-gdextension-specialist']) {
     const godotRole = `.codex/agents/game-studio-${role}.toml`;
     const restoredGodotRole = command(launcher, 'resource', 'path', godotRole, '--project', project).data.path;

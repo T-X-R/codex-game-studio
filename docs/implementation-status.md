@@ -25,8 +25,8 @@ none are verified. These are migration declarations, not a percentage of finishe
 functionality. Several implementation-complete entries await B/C acceptance;
 their source review and focused checks are recorded below.
 
-Code markers are in the working tree; asset scanning, Unreal roles and release
-workflows are being prepared or reviewed for integration. Candidates are excluded
+Code markers now have a complete implementation and focused/package evidence;
+asset scanning, Unreal roles and release workflows await integration. Candidates are excluded
 from the integrated counts. See the [active handoff](../tasks/todo.md#current-execution-queue)
 for the next work. The full integrated core suite has not yet passed against the
 completed product, because Phase A is still open.
@@ -44,6 +44,12 @@ the required affected reruns in B/C; distinguish current development from those
 historical sessions.
 
 ## Implementation completed under the revised strategy
+
+- Code markers preserve source counts, debug/placeholder observations and repeated
+  POSIX exclusions through `check --kind markers`, consumed by release-checklist.
+  All 28 affected tests, 101 source-parity observations and installed-package
+  checks pass. [Evidence](evidence/code-markers-2026-12-03.json) retains the initial
+  bracket-class mismatch and verified fix; native/platform acceptance remains open.
 
 - Unity Addressables/DOTS/shader, live operations/community, localization and
   prototyping roles retain full duties and 35 mapped original cases, with required

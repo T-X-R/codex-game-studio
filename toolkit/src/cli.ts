@@ -35,7 +35,7 @@ try {
   let parsed;
   try {
     parsed = parseArgs({ args: argv, allowPositionals: true, options: Object.fromEntries(
-      Object.entries(options).map(([key, value]) => [key, { type: value.type }]),
+      Object.entries(options).map(([key, value]) => [key, { type: value.type, ...(value.multiple ? { multiple: true } : {}) }]),
     ) });
   } catch (error) {
     throw new StudioError('INVALID_ARGUMENT', error instanceof Error ? error.message : 'Invalid arguments');

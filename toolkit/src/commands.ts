@@ -9,8 +9,8 @@ import { applyInstall, describePlan } from './install.js';
 import { planCheckpointSave, showCheckpoint } from './checkpoint.js';
 import { readText, safePath } from './files.js';
 
-export interface Option { type: 'string' | 'boolean'; description: string }
-export interface Input { args: string[]; values: Record<string, string | boolean | undefined> }
+export interface Option { type: 'string' | 'boolean'; description: string; multiple?: boolean }
+export interface Input { args: string[]; values: Record<string, string | (string | boolean)[] | boolean | undefined> }
 export interface Command {
   description: string;
   effect: 'read' | 'write' | 'process';

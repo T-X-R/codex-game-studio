@@ -19,6 +19,7 @@ import { inspectGrowth } from './grow-check.js';
 import { planGrowthCopy } from './grow-copy.js';
 import { inspectGdd } from './gdd-structure.js';
 import { inspectAdrDependencies } from './adr-deps.js';
+import { readCodeMarkers } from './code-markers.js';
 import { inspectArtifacts } from './artifact-check.js';
 import { readBugStats } from './bug-stats.js';
 
@@ -153,15 +154,28 @@ export const gameCommands: Record<string, Command> = {
     options: { project, 'dry-run': dryRun, output: { type: 'string', description: 'New project-relative output directory (defaults to builds/<name>-<timestamp>)' } },
     run: async input => success('package', await packagePrototype(await root(input), input.args[0]!,
       input.values.output as string ?? `builds/${basename(input.args[0]!)}-${Date.now()}`, !!input.values['dry-run'])) },
-  check: { description: 'Inspect scripts, toolkit content, GDDs, ADR dependencies or workflow artifacts without executing them', effect: 'read', maxArgs: 1,
-    options: { project, kind: { type: 'string', description: 'prototype (default; requires a path), content (no path), gdd (optional file), adr-deps (optional directory), or artifacts (no positional path)' },
+  check: { description: 'Inspect scripts, code markers, toolkit content, GDDs, ADR dependencies or workflow artifacts without executing them', effect: 'read', maxArgs: Number.MAX_SAFE_INTEGER,
+    options: { project, kind: { type: 'string', description: 'prototype (default; requires a path), content (no path), gdd (optional file), adr-deps (optional directory), artifacts (no positional path), or markers (optional paths)' },
+      long: { type: 'string', description: 'For markers only: report files with more than this many lines (default 500)' },
+      exclude: { type: 'string', multiple: true, description: 'For markers only: repeatable project-relative exclusion pattern; * matches across directories' },
       phase: { type: 'string', description: 'For artifacts only: restrict to one phase ID' },
       path: { type: 'string', description: 'For artifacts only: select a tier path ID instead of the phase ladder (exclusive with --phase)' } }, run: async input => {
       const kind = input.values.kind ?? 'prototype';
-      if (!['prototype', 'content', 'gdd', 'adr-deps', 'artifacts'].includes(String(kind)) ||
+      if (!['prototype', 'content', 'gdd', 'adr-deps', 'artifacts', 'markers'].includes(String(kind)) ||
           (['content', 'artifacts'].includes(String(kind)) && input.args.length !== 0) || (kind === 'prototype' && input.args.length !== 1) ||
+          (kind !== 'markers' && (input.args.length > 1 || input.values.long !== undefined || input.values.exclude !== undefined)) ||
           (kind !== 'artifacts' && (input.values.phase !== undefined || input.values.path !== undefined))) {
-        throw new StudioError('INVALID_ARGUMENT', 'Use check <path> [--kind prototype], check --kind content, check [file] --kind gdd, check [directory] --kind adr-deps, or check --kind artifacts [--phase <id> | --path <id>]');
+        throw new StudioError('INVALID_ARGUMENT', 'Use check <path> [--kind prototype], check --kind content, check [file] --kind gdd, check [directory] --kind adr-deps, check --kind artifacts [--phase <id> | --path <id>], or check [paths...] --kind markers [--long N] [--exclude PATTERN ...]');
+      }
+      if (kind === 'markers') {
+        const data = await readCodeMarkers(await root(input), { paths: input.args, long: input.values.long as string | undefined,
+          exclude: input.values.exclude as string[] | undefined });
+        const result = success('check', data); result.warnings = data.warnings;
+        if (!data.assessed) {
+          process.exitCode = 3; result.status = 'not_assessed';
+          result.error = { code: 'ASSESSMENT_INCOMPLETE', message: data.reason! };
+        }
+        return result;
       }
       if (kind === 'artifacts') {
         const data = await inspectArtifacts(await root(input), { phase: input.values.phase as string | undefined, path: input.values.path as string | undefined });
