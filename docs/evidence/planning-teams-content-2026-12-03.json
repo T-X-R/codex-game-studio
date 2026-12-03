@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-03",
+  "baseRevision": "174bd03",
+  "scope": [
+    "S017 create-epics",
+    "S018 create-stories",
+    "S023 dev-story",
+    "S035 perf-profile",
+    "S062 team-combat",
+    "S063 team-level",
+    "S066 team-polish"
+  ],
+  "status": "complete instruction implementations; native/game/host acceptance pending B/C",
+  "runtime": "Node.js v24.22.3 on macOS arm64",
+  "sourceCases": 51,
+  "preserved": [
+    "Epic layer/ADR mapping, original story/index preservation, real producer review and exact output structure",
+    "Story tier/granularity, highest-risk type, full template/test standards, QA lead review and non-overwriting creation",
+    "Actual programmer implementation, configured engine review, bounded parse/test execution, run-and-observe, immutable same-seed evidence and checkpoint recovery",
+    "All CPU/memory/rendering/IO profiling duties, committed budgets, qualified estimates, enforcement and significant-effort decisions",
+    "Combat design, architecture, parallel implementation, integration and real QA",
+    "Level narrative, lore, visual direction, layout/adjacency, systems, accessibility, QA planning and full level template",
+    "Polish measured owner-specific optimization, visual/audio work, hardening, readiness precedence and explicit unfinished handoffs"
+  ],
+  "reconciliations": [
+    "Known budgets do not imply measured costs; no numeric performance invented for source fixtures",
+    "Team-polish required perf-profile is now integrated; native invocation is not yet assessed",
+    "Accepting old manifest rules retains the old version and named drift rather than stamping new compliance",
+    "Dev-story uses actual supported capture/checkpoint commands; unsupported historical replay flags are not advertised",
+    "Small team routing preserves duties without impersonating excluded owners; audio specification is not implemented sound"
+  ],
+  "checks": [
+    {
+      "command": "npm --prefix toolkit run build",
+      "result": "PASS"
+    },
+    {
+      "command": "npm --prefix toolkit run lint:content",
+      "result": "PASS",
+      "skills": 45,
+      "roles": 49,
+      "issues": 0,
+      "behaviorVerified": false
+    },
+    {
+      "command": "npm pack --ignore-scripts plus canonical/generated/archive byte comparisons",
+      "result": "PASS",
+      "runtimeFilesCompared": 22,
+      "archiveIntegrity": "sha512-g90k7R2IynXFOPaK7v+fk2brU0aFxYHSgOGXxMJ177VMMy+42Wa/ZXJDwg74/Xi/XTvoxJwQTFPE0g4MFauHEQ==",
+      "noClaudeRuntime": true
+    }
+  ],
+  "archiveFiles": [
+    {
+      "path": ".agents/skills/game-studio-perf-profile/SKILL.md",
+      "sha256": "956fbbe0e85cf707018006a6e0f7e933bad7f50ba3cc8e83e6e9dda0921af4be"
+    },
+    {
+      "path": ".agents/skills/game-studio-perf-profile/references/analysis-and-report.md",
+      "sha256": "aa8d7b83e99db26b1cb5b3359c1ad40953a9f69bde3dce7f5f1bd27ea4929e77"
+    },
+    {
+      "path": ".agents/skills/game-studio-team-level/SKILL.md",
+      "sha256": "00fb0006b3fabeede4a887e1e82588ac017b8cad82052fe5ad4ff9148138ac2f"
+    },
+    {
+      "path": ".agents/skills/game-studio-team-combat/SKILL.md",
+      "sha256": "7d9255ac4114cae23456b75037d1eca173c7b1a105fab5490407afd963756aa4"
+    },
+    {
+      "path": ".agents/skills/game-studio-team-polish/SKILL.md",
+      "sha256": "ea785ff12854ab2df2b002a77dac781311b738beae5ba6a00d3ce89c2639bde3"
+    },
+    {
+      "path": "studio/templates/level-design-document.md",
+      "sha256": "61b48448c070490ebb0bb5214cfbfa3a926683f687dc1f74c83d310dc063aacb"
+    },
+    {
+      "path": ".agents/skills/game-studio-create-epics/SKILL.md",
+      "sha256": "00fda06cd5448f342d961c652af6686c525b23b06e9064f9b7677ba86935a41a"
+    },
+    {
+      "path": ".agents/skills/game-studio-create-epics/references/runtime.md",
+      "sha256": "1dfe12cb475748ac5906d7171a9f66fdf0865ea3d076a68cdb29535997de262e"
+    },
+    {
+      "path": ".agents/skills/game-studio-create-epics/references/pr-epic-gate.md",
+      "sha256": "0cae5a1448d90e1b6bd2710c7d451bd3855ac7b0bc2124f00c9b93186142a171"
+    },
+    {
+      "path": ".agents/skills/game-studio-create-stories/SKILL.md",
+      "sha256": "2e10c4f18fd463da8e3efe22954623ddb96a13d0b410044a9e17727931771293"
+    },
+    {
+      "path": ".agents/skills/game-studio-create-stories/references/test-standards.md",
+      "sha256": "6b3257ad2170bdcc56c62e70f08ff48cbffd13d32fde3ae9cca71c608634f904"
+    },
+    {
+      "path": ".agents/skills/game-studio-create-stories/references/story.md",
+      "sha256": "b8c95f2f0f14b35811a5a545b530ed8ffc66668d8f5fa2ae4c4feb829338907b"
+    },
+    {
+      "path": ".agents/skills/game-studio-create-stories/references/qa-lead-gate.md",
+      "sha256": "388488899a93f35dcc85a52060f7bcffa6eb517ac15fa4e2e7e191dcedca5351"
+    },
+    {
+      "path": ".agents/skills/game-studio-create-stories/references/runtime.md",
+      "sha256": "1dfe12cb475748ac5906d7171a9f66fdf0865ea3d076a68cdb29535997de262e"
+    },
+    {
+      "path": ".agents/skills/game-studio-dev-story/SKILL.md",
+      "sha256": "312d4ae0aadfa223ce7630bf66f7cd0a6553863e8f414d9ed907b768210ed8cf"
+    },
+    {
+      "path": ".agents/skills/game-studio-dev-story/references/same-seed.md",
+      "sha256": "ebc3e4a788110c72351f59949aa8e2e11fe4f0193b5e43651074b8a6769b6d43"
+    },
+    {
+      "path": ".agents/skills/game-studio-dev-story/references/run-and-observe.md",
+      "sha256": "bb6378c2615fbfb8bdd47b248af00c530f0d418058b41135fbd79384b9b2b65b"
+    },
+    {
+      "path": ".agents/skills/game-studio-dev-story/references/version-mismatch.md",
+      "sha256": "07cfe7fe8f4db3b6ab4268b5232bcd1266d3b73c07f680a8c649bfa3448c8d2d"
+    },
+    {
+      "path": ".agents/skills/game-studio-dev-story/references/engine-checks.md",
+      "sha256": "8fc3f6ea4087e751ef020ead0bea4f61d172d54a479357406edf69f12a03402a"
+    },
+    {
+      "path": ".agents/skills/game-studio-dev-story/references/test-standards.md",
+      "sha256": "6b3257ad2170bdcc56c62e70f08ff48cbffd13d32fde3ae9cca71c608634f904"
+    },
+    {
+      "path": ".agents/skills/game-studio-dev-story/references/runtime.md",
+      "sha256": "5e3939bb07fe35fd8fe19b7c7a0798f703ae053c1d6118cf9ca60e1f1e74dde5"
+    },
+    {
+      "path": ".agents/skills/game-studio-dev-story/agents/openai.yaml",
+      "sha256": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94"
+    }
+  ],
+  "limits": [
+    "No unchanged full installer lifecycle or validator unit suite rerun for this content-only batch",
+    "51 source cases are retained mappings, not 51 executed native sessions",
+    "Actual CLI/desktop delegation, engine/game/play behavior, full core and remaining workflow dependencies remain open"
+  ],
+  "developmentLogs": [
+    "/tmp/game-studio-planning-teams-content.log",
+    "/tmp/game-studio-planning-content-archive.json"
+  ]
+}

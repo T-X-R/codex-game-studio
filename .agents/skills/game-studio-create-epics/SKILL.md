@@ -1,0 +1,252 @@
+---
+name: game-studio-create-epics
+description: "Turns the GDDs and architecture into epics, one per architectural module. Use when the user wants to break the game into epics or plan the work before writing stories. Not for splitting one epic into stories."
+---
+
+Read [runtime and authorization](references/runtime.md) before Phase 1. Accept [system-name | layer: foundation|core|feature|presentation | all] and optional `--review full|lean|solo`.
+
+# Create Epics
+
+An epic is a bounded body of work for one architectural module: **what** gets built
+and which decisions govern it. How to build it is for the stories. Run it once per
+layer as development reaches that layer: Feature epics written before Core is
+nearly done describe a design that will have changed.
+
+**Writes:** `production/epics/[epic-slug]/EPIC.md` per epic and its row in
+`production/epics/index.md`, within the approved scope.
+**Next:** `$game-studio-create-stories [epic-slug]` per epic. This skill never writes a story.
+
+Follow [runtime and authorization](references/runtime.md).
+
+Checklist (copy it and tick as you go):
+
+```
+- [ ] Phase 1: scope and tier
+- [ ] Phase 2: inputs loaded and reported
+- [ ] Phase 3: each epic shown; unresolved scope decisions settled
+- [ ] Phase 4: producer review run, or its skip noted
+- [ ] Phase 5: approved EPIC.md and index changes written without clobbering stories
+- [ ] Phase 6: closing block printed
+```
+
+## Phase 1: Scope and tier
+
+The text typed after the skill name, with any `--review <mode>` pair removed:
+
+- `all`: every system, in layer order.
+- `layer: foundation` (or `core`, `feature`, `presentation`): that layer only.
+- a system name: that system only.
+- nothing: the request's own words when they name a layer or system ("foundation
+  and core"); else ask "Which layer or system would you like epics for?"
+
+**Tier.** The project's `workflow` value sets what is required (Phase 2). Each
+in-scope system's own GDD bar comes from its `system_overrides` row, when it has one.
+
+**At `minimal`, tell the user first:** this step is optional at this tier, because
+`$game-studio-create-stories` builds the epic from `design/game-brief.md` by itself. Then go on
+when they asked for epics.
+
+## Phase 2: Load the inputs
+
+### `minimal`: the brief
+
+Read `design/game-brief.md`. None: stop, "No `design/game-brief.md` — run `$game-studio-start`
+or `$game-studio-brainstorm` first." Never ask for GDDs, a systems index, an architecture
+document, ADRs, a TR registry or a control manifest, and never send the user to
+`$game-studio-design-system`, `$game-studio-map-systems` or `$game-studio-create-architecture` first: this tier has none
+by design.
+
+Report first, word for word:
+
+```
+Loaded: design/game-brief.md · engine [name version from effective engine settings]
+At minimal this step is optional: $game-studio-create-stories builds the epic from the brief by itself.
+```
+
+The epics come from the brief's Features list (MVP in older briefs), in its
+**Build order**. A short
+brief is one epic, slugged from the brief's working title (the slug `$game-studio-create-stories`
+uses when nothing is typed). When the user asks for the work grouped, make one epic
+per group of features that ship together. Every epic names its slug, since
+`$game-studio-create-stories` needs it typed.
+
+### `standard` and `full`: the design and the architecture
+
+1. **The system GDDs.** `node .game-studio/run.cjs check --kind gdd --json` lists every
+   system GDD; the game concept, systems index, pillars, cross-reviews and the other
+   non-system documents are left out for you. Their count is **N**. N is 0: stop,
+   "No system GDDs found in `design/gdd/` — run `$game-studio-design-system` first."
+2. **What is in scope.** Each GDD's `## Summary` quick reference gives its layer and
+   priority. A GDD with no Summary (older GDDs predate it) takes its layer from
+   `design/gdd/systems-index.md`. Never treat an absent `## Summary` as an absent system:
+   it never drops one from scope.
+3. **The architecture.** `docs/architecture/architecture.md` is required at both
+   tiers: missing, stop with
+   "No `docs/architecture/architecture.md` — run `$game-studio-create-architecture` first." Never invent module boundaries.
+4. **For in-scope systems only**, by section, never whole:
+   - each GDD's Overview and Acceptance Criteria
+     (`node <md-section-path> --project . extract design/gdd/<file>.md "Overview"`);
+   - `node <adr-status-path> --project .` for every ADR's status, layer and missing
+     sections; then the GDD Requirements Addressed, Decision and Engine
+     Compatibility sections of the ADRs that cover in-scope systems;
+   - `docs/architecture/tr-registry.yaml`: the entries whose `system:` is an
+     in-scope system;
+   - the control manifest's `Manifest Version` line (read if present at `standard`,
+     required at `full`);
+   - `docs/engine-reference/<engine>/VERSION.md` for the engine's risk levels.
+
+Report before defining anything, with the real state:
+
+```
+Loaded: [N] system GDDs, [n] in scope ([names]) · [M] ADRs ([A] Accepted, [P] Proposed) · manifest v[date | absent] · engine [name version from effective engine settings]
+```
+
+At `full`, every in-scope GDD needs all 8 sections and Approved status, and the TR
+registry and control manifest are required. At `standard`, require Overview, Detailed Rules (or Detailed Design), Edge Cases,
+Dependencies and Acceptance Criteria, plus Formulas when applicable. At `full`,
+all eight are Overview, Player Fantasy, Detailed Rules, Formulas, Edge Cases,
+Dependencies, Tuning Knobs and Acceptance Criteria. Apply each system’s override
+to its GDD bar. Only critical (Foundation-layer) ADRs are expected at standard.
+
+## Phase 3: Define each epic and resolve scope
+
+Process by layer: Foundation, then Core, Feature, Presentation; within a layer, the
+systems index order (at `minimal`, the brief's Build order). For each system, its
+module from `architecture.md` (at `minimal`, the brief's feature group).
+
+**Requirement coverage** (not at `minimal`). Each TR-ID of the system is:
+
+- **covered** when an **Accepted** ADR addresses it;
+- **untraced** otherwise. A requirement whose only ADR is `Proposed` (or any other
+  status) is untraced, never covered: its row reads `❌ No ADR (ADR-NNNN Proposed)`,
+  so `$game-studio-create-stories` still sees that ADR and blocks its story.
+
+Untraced requirements are listed under **Untraced Requirements**. The ⚠️ warning
+below is for each untraced requirement at `full`, and only for untraced
+Foundation-layer requirements at `standard`; any other untraced requirement at
+`standard` is listed as information, with no warning.
+
+```
+## Epic: [System Name]
+**Layer**: [Foundation | Core | Feature | Presentation]
+**GDD**: design/gdd/[file].md   (at minimal: design/game-brief.md, Features [list])
+**Architecture Module**: [module]
+**Governing ADRs**: [Accepted ADRs, or "none"]
+**Engine Risk**: [LOW | MEDIUM | HIGH — the highest among governing ADRs, else VERSION.md's]
+**Requirements covered by Accepted ADRs**: [n / total]
+**Untraced Requirements**: [TR-IDs with why, or "None"]
+```
+
+The warning, when it applies: "⚠️ [N] requirements in [system] have no Accepted ADR.
+Their stories will be written with no governing ADR, or Blocked on a Proposed one.
+Run `$game-studio-architecture-decision` first if they need a decision, or go on and accept the
+gap."
+
+Show each epic's block in dependency order. When its scope is not already
+approved, offer Create / Skip / Pause to write ADRs first. A confirmed batch goal
+may authorize several shown epics; do not invalidate it by demanding the same
+permission once per file. Untraced architecture gaps remain explicit choices,
+not silently accepted assumptions.
+
+## Phase 4: Producer review
+
+Read the effective review gate. `skill-gates=skip` (solo or lean): no agent; note
+`PR-EPIC skipped — [Solo | Lean] mode` in the reply and the closing block.
+`skill-gates=run`: read [producer review](references/pr-epic-gate.md) and
+the runtime reference’s native review contract, and run it now, after every epic in scope is
+defined and before any write. On a skip, do not load it.
+
+## Phase 5: Write each epic
+
+For each approved epic, in order:
+
+**Already has an `EPIC.md`:** update in place only within approved scope, or skip.
+If the intended update is unresolved, offer Update in place / Skip. Edit only this
+Skill's header fields other than Stories, Overview, Governing ADRs, GDD Requirements
+(or minimal Scope) and Definition of Done. Preserve the `**Stories**` line and all
+`## Stories` rows: resetting them orphans existing stories.
+
+**New:** include `production/epics/[epic-slug]/EPIC.md` and its
+`production/epics/index.md` row (creating the index if absent) in the write scope.
+Recheck absence immediately before creating; an existing file takes the in-place
+update branch. Use native file editing under session permissions.
+
+`docs.density` sets the depth of the Overview (`terse` bullets, `balanced` a short
+paragraph, `thorough` full prose with ADR rationale and risks); the tables stay
+whole at every density.
+
+```markdown
+# Epic: [System Name]
+
+> **Layer**: [Foundation | Core | Feature | Presentation]
+> **GDD**: design/gdd/[file].md
+> **Architecture Module**: [module]
+> **Status**: Ready
+> **Stories**: Not yet created — run `$game-studio-create-stories [epic-slug]`
+
+## Overview
+
+[What this epic implements, from the GDD Overview and the module's responsibilities]
+
+## Governing ADRs
+
+| ADR | Decision Summary | Engine Risk |
+|-----|------------------|-------------|
+| ADR-NNNN: [title] | [one line] | LOW/MEDIUM/HIGH |
+
+## GDD Requirements
+
+| TR-ID | Requirement | ADR Coverage |
+|-------|-------------|--------------|
+| TR-[system]-001 | [requirement text from the registry] | ADR-NNNN ✅ |
+| TR-[system]-002 | [requirement text] | ❌ No ADR (ADR-NNNN Proposed) |
+
+## Definition of Done
+
+- Every story implemented, reviewed and closed with `$game-studio-story-done`
+- Every acceptance criterion of design/gdd/[file].md verified
+- Logic and Integration stories have passing tests in the resolved test root
+  when required by qa.level; a waiver is labeled, not a passing test
+- Visual/Feel and UI stories have retained screenshots in `production/qa/evidence/`
+  (each screen touched for UI; a lead sign-off too for Visual/Feel)
+```
+
+At `minimal`, the GDD line names `design/game-brief.md`, the Governing ADRs and GDD
+Requirements tables are left out, and a **Scope** list holds the epic's
+Features items in Build order.
+
+**`production/epics/index.md`:** one row per epic. An epic that already has a row
+keeps it: update it in place, never add a second row, never reset its Stories cell.
+
+```markdown
+# Epics Index
+
+Last Updated: [date]
+Engine: [name version]
+
+| Epic | Layer | System | GDD | Stories | Status |
+|------|-------|--------|-----|---------|--------|
+| [name] | [layer] | [system] | [file] | Not yet created | Ready |
+```
+
+## Phase 6: Close
+
+At `standard` and `full`, once Foundation and Core epics exist, add: "Foundation and
+Core epics are what the Pre-Production → Production gate needs. `$game-studio-gate-check
+production` checks readiness." Never at `minimal`.
+
+Every epic's content comes from the GDDs, ADRs and architecture docs (the brief at
+`minimal`); none is invented.
+
+**The run's last reply ends with this block** (repeat it if you showed it earlier):
+
+```
+Verdict: COMPLETE — [N] epics written: [slugs]
+Review: [PR-EPIC skipped — Solo mode | skipped — Lean mode | its verdict]
+Index: production/epics/index.md [created | updated]
+Next step: $game-studio-create-stories [first-epic-slug]
+```
+
+When the user skipped or declined every epic: `Verdict: BLOCKED — no epic written
+([why])`. No in-scope system found: `Verdict: BLOCKED — no eligible systems in
+[scope]`.

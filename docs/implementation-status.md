@@ -19,15 +19,16 @@ and key Hook behavior. Finally reuse valid prior evidence and fill relevant gaps
 Deep specialist/engine/GPU matrices are not prerequisites for independent content
 development; run them for affected executable behavior, defects or support claims.
 
-Current integrated snapshot (2026-12-03, `f20f118`): the catalog records
-38 partial Skills/37 pending, all 49 roles partial and three partial aliases;
+Current integrated snapshot (2026-12-03, planning/team batch on `174bd03`): the catalog records
+45 partial Skills/30 pending, all 49 roles partial and three partial aliases;
 none are verified. These are migration declarations, not a percentage of finished
 functionality. Implementation-complete entries await B/C acceptance; their source
 review and focused checks are recorded below.
 
-Code markers, asset scanning, review scope, all Unreal roles and eight further analysis/bug/
-production workflows are integrated. Remaining workflow/helper candidates stay
-outside these counts; hotfix's conditional team-QA branch still depends on S067.
+Code markers, asset scanning, review scope, plan-math, all 49 roles, and the
+analysis/bug/production and planning/team workflow batches are integrated. Cross-GDD
+and QA candidates stay outside these counts until integration; hotfix's conditional
+team-QA branch still depends on S067.
 See the [active handoff](../tasks/todo.md#current-execution-queue) for the next work.
 The full integrated core suite has not yet passed against the completed product,
 because Phase A is still open.
@@ -53,6 +54,13 @@ the required affected reruns in B/C; distinguish current development from those
 historical sessions.
 
 ## Implementation completed under the revised strategy
+
+- Epic/story planning and actual story development, performance profiling and the
+  combat/level/polish teams preserve 51 source cases and all required references.
+  Build/content and 22 actual archive-resource comparisons pass.
+  [Evidence](evidence/planning-teams-content-2026-12-03.json) distinguishes complete
+  instructions from live game/host acceptance; perf-profile is now available to
+  team-polish. No unchanged full package lifecycle was repeated.
 
 - Planning math supplies four portable read-only commands with source-compatible
   dates, rounding, numbered sprint lookup and progress observations. Build, 12

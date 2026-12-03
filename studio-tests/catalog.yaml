@@ -100,7 +100,8 @@ skills:
     priority: high
     category: pipeline
     target: .agents/skills/game-studio-create-epics/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/pipeline/create-epics-codex.md
 
   - name: create-stories
     spec: studio-tests/skills/pipeline/create-stories.md
@@ -113,7 +114,8 @@ skills:
     priority: high
     category: pipeline
     target: .agents/skills/game-studio-create-stories/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/pipeline/create-stories-codex.md
 
   - name: dev-story
     spec: studio-tests/skills/pipeline/dev-story.md
@@ -126,7 +128,8 @@ skills:
     priority: high
     category: pipeline
     target: .agents/skills/game-studio-dev-story/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/pipeline/dev-story-codex.md
 
   - name: create-control-manifest
     spec: studio-tests/skills/pipeline/create-control-manifest.md
@@ -274,7 +277,8 @@ skills:
     priority: medium
     category: team
     target: .agents/skills/game-studio-team-combat/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/team/team-combat-codex.md
 
   - name: team-narrative
     spec: studio-tests/skills/team/team-narrative.md
@@ -315,7 +319,8 @@ skills:
     priority: medium
     category: team
     target: .agents/skills/game-studio-team-level/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/team/team-level-codex.md
 
   - name: team-polish
     spec: studio-tests/skills/team/team-polish.md
@@ -328,7 +333,8 @@ skills:
     priority: medium
     category: team
     target: .agents/skills/game-studio-team-polish/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/team/team-polish-codex.md
 
   - name: team-release
     spec: studio-tests/skills/team/team-release.md
@@ -638,7 +644,8 @@ skills:
     priority: low
     category: analysis
     target: .agents/skills/game-studio-perf-profile/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/analysis/perf-profile-codex.md
 
   - name: security-audit
     spec: studio-tests/skills/analysis/security-audit.md
