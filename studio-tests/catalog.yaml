@@ -72,7 +72,8 @@ skills:
     priority: critical
     category: review
     target: .agents/skills/game-studio-review-all-gdds/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/review/review-all-gdds-codex.md
 
   - name: architecture-review
     spec: studio-tests/skills/review/architecture-review.md
@@ -222,7 +223,8 @@ skills:
     priority: high
     category: analysis
     target: .agents/skills/game-studio-consistency-check/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/analysis/consistency-check-codex.md
 
   # Medium — sprint planning and status, and the team skills
   - name: sprint-plan
@@ -374,7 +376,8 @@ skills:
     priority: medium
     category: team
     target: .agents/skills/game-studio-team-qa/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/team/team-qa-codex.md
 
   # Medium, then low — skill testing first, then authoring, analysis, sprint reporting and utility skills
   - name: skill-test
@@ -953,7 +956,8 @@ skills:
     priority: low
     category: utility
     target: .agents/skills/game-studio-regression-suite/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/utility/regression-suite-codex.md
 
   - name: qa-plan
     spec: studio-tests/skills/utility/qa-plan.md
@@ -966,7 +970,8 @@ skills:
     priority: low
     category: utility
     target: .agents/skills/game-studio-qa-plan/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/utility/qa-plan-codex.md
 
   - name: bug-triage
     spec: studio-tests/skills/utility/bug-triage.md

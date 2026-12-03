@@ -19,16 +19,16 @@ and key Hook behavior. Finally reuse valid prior evidence and fill relevant gaps
 Deep specialist/engine/GPU matrices are not prerequisites for independent content
 development; run them for affected executable behavior, defects or support claims.
 
-Current integrated snapshot (2026-12-03, planning/team batch on `174bd03`): the catalog records
-45 partial Skills/30 pending, all 49 roles partial and three partial aliases;
+Current integrated snapshot (2026-12-03, cross-review/QA batch on `466d270`): the catalog records
+50 partial Skills/25 pending, all 49 roles partial and three partial aliases;
 none are verified. These are migration declarations, not a percentage of finished
 functionality. Implementation-complete entries await B/C acceptance; their source
 review and focused checks are recorded below.
 
 Code markers, asset scanning, review scope, plan-math, all 49 roles, and the
-analysis/bug/production and planning/team workflow batches are integrated. Cross-GDD
-and QA candidates stay outside these counts until integration; hotfix's conditional
-team-QA branch still depends on S067.
+analysis/bug/production, planning/team and cross-review/QA workflow batches are
+integrated. Team-QA closes hotfix's content dependency. Remaining review, sprint
+and live-ops candidates stay outside these counts until integrated.
 See the [active handoff](../tasks/todo.md#current-execution-queue) for the next work.
 The full integrated core suite has not yet passed against the completed product,
 because Phase A is still open.
@@ -54,6 +54,13 @@ the required affected reruns in B/C; distinguish current development from those
 historical sessions.
 
 ## Implementation completed under the revised strategy
+
+- Registry consistency, cross-GDD design review, QA planning/team execution and
+  regression-suite maintenance preserve 44 source cases. The complete visual
+  evidence template and hotfix QA-consumption rule are integrated. Build/content
+  and 20 actual archive-resource comparisons pass.
+  [Evidence](evidence/cross-review-qa-content-2026-12-03.json) retains a corrected
+  command-example failure and distinguishes QA process completion from approval.
 
 - Epic/story planning and actual story development, performance profiling and the
   combat/level/polish teams preserve 51 source cases and all required references.

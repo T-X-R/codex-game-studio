@@ -103,6 +103,9 @@ results and actual callers/adjacent systems touching changed files. It chooses:
 - Full QA required: execute that workflow for the sprint/full relevant scope; S1
   core-system changes may require this despite the emergency time pressure.
 
+Read team-QA's assessment, conditions and tested build identity. Its process
+COMPLETE only means the cycle finished; it is not QA approval.
+
 A smoke FAIL or team-QA NOT APPROVED/BLOCKED sends the issue back to Phase 4:
 review and approve the revised concrete fix, implement it, rerun all three Phase 5
 sign-offs including regression, then re-enter QA. Do not reuse approvals of the old
