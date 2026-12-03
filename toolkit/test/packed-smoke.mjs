@@ -627,6 +627,18 @@ try {
   await writeFile(packageFile, JSON.stringify(metadata));
   const resource = command(globalCli, 'resource', 'path', 'studio/docs/integration.md', '--project', project);
   assert.ok(resource.data.path.startsWith(join(project, '.game-studio/node_modules')));
+  const pinnedVersion = JSON.parse(await readFile(join(project, '.game-studio/package.json'), 'utf8')).dependencies['@t-x-r/game-studio'];
+  const upgradeArgs = ['upgrade', '--project', project, '--to', pinnedVersion, '--archive', join(project, '.game-studio/runtime.tgz'), '--offline'];
+  const upgraded = command(globalCli, ...upgradeArgs);
+  const generation = join(project, upgraded.data.runtimeDirectory);
+  assert.ok(generation.startsWith(join(project, '.game-studio/runtimes')));
+  assert.equal(command(launcher, 'version').data.version, pinnedVersion);
+  assert.ok(command(globalCli, 'resource', 'path', 'studio/docs/integration.md', '--project', project).data.path.startsWith(generation));
+  assert.equal(command(globalCli, ...upgradeArgs).data.changes.length, 0);
+  await rm(join(generation, 'node_modules'), { recursive: true });
+  command(globalCli, 'restore', '--project', project, '--offline');
+  assert.equal(command(launcher, 'version').data.version, pinnedVersion);
+  assert.ok(command(launcher, 'resource', 'path', 'studio/docs/integration.md', '--project', project).data.path.startsWith(generation));
   command(globalCli, 'skills', 'setup', '--home', join(temp, 'codex-home'));
   command(globalCli, 'skills', 'remove', '--home', join(temp, 'codex-home'));
   command(globalCli, 'detach', '--project', project);
@@ -634,5 +646,5 @@ try {
   assert.ok(await readFile(join(project, 'project.yaml'), 'utf8'));
   assert.match(await readFile(join(project, 'docs/technical-preferences.md'), 'utf8'), /Web 7\.3\.1/);
   assert.match(await readFile(join(project, 'production/session-state/active.md'), 'utf8'), /Test controls/);
-  console.log('Packed install, exact runtime restore, single-hop dispatch, onboarding and detach passed.');
+  console.log('Packed install, exact runtime restore, upgrade, generation restore, single-hop dispatch, onboarding and detach passed.');
 } finally { await rm(temp, { recursive: true, force: true }); }

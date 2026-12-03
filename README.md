@@ -115,7 +115,29 @@ Additional source-only commands are `engine setup`, `engine inspect`,
 a successful shell command do not establish editor licensing, test coverage or
 human play acceptance. Automatic checkpoint hooks remain unverified.
 
-## Recovery and removal
+## Upgrade, recovery and removal
+
+Development builds support an explicit upgrade from a local toolkit archive:
+
+```bash
+game-studio upgrade --project ./my-game --to <exact-version> --archive /absolute/path/to/game-studio.tgz --dry-run
+game-studio upgrade --project ./my-game --to <exact-version> --archive /absolute/path/to/game-studio.tgz
+```
+
+Use an upgrade-capable CLI and an archive declaring installation schema 1; the
+previously published alpha does not include this command. The target version must
+match the archive exactly. Preview lists managed changes without writing or running
+npm. Upgrade stages a separate runtime with lifecycle scripts disabled, verifies
+its startup, then activates the runtime pin and integration through a recoverable
+transaction. Modified owned files and conflicting unowned files stop the upgrade.
+Downgrades and unknown schemas are refused. Add `--offline` to require cached
+dependencies; otherwise npm may fetch the archive's dependencies.
+
+Finish existing game commands before upgrading. New CLI calls are blocked during
+activation; already-running older processes cannot be stopped by the new lock.
+Commit the selected `runtime.json` and generation's package, lock and archive under
+`.game-studio/runtimes/`, keeping its `node_modules` ignored. Restore uses that
+generation; previous runtime data remains available. See [upgrade details](docs/upgrades.md).
 
 ```bash
 game-studio recover --project ./my-game --dry-run
@@ -128,8 +150,8 @@ game-studio skills remove
 Recovery only rolls back an interrupted integration transaction after its writer
 has exited, and refuses to overwrite subsequent user changes. Detach restores or
 removes unchanged owned integration files; game artifacts, runtime archives,
-dependencies, lock and backups remain. Resolve conflicts explicitly. Automatic
-version upgrade is not available yet.
+dependencies, lock and backups remain. Resolve conflicts explicitly. Recovery
+handles interrupted transactions; it is not a general version downgrade command.
 
 ## Develop the toolkit
 

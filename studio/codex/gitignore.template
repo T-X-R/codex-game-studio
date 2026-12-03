@@ -1,0 +1,9 @@
+# game-studio:start
+.game-studio/node_modules/
+.game-studio/runtimes/*/node_modules/
+.game-studio/backups/
+.game-studio/cache/
+.game-studio/*.lock
+.game-studio/transaction.json
+project.local.yaml
+# game-studio:end

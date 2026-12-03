@@ -8,11 +8,21 @@ import { setupSkill } from './skills-setup.js';
 import { inspectRuntime, restoreRuntime } from './runtime.js';
 import { resourcePath } from './resources.js';
 import { resolveProject } from './project.js';
+import { upgradeProject } from './upgrade.js';
 
 const project: Option = { type: 'string', description: 'Game workspace directory' };
 const dryRun: Option = { type: 'boolean', description: 'Describe effects without writing files or launching processes' };
 const engine: Option = { type: 'string', description: 'Engine: web, godot, unity, or unreal' };
 export const setupCommands: Record<string, Command> = {
+  upgrade: { description: 'Stage an exact local toolkit archive and transactionally upgrade owned integration', effect: 'process',
+    options: { project, 'dry-run': dryRun, to: { type: 'string', description: 'Exact target toolkit version; downgrades are refused' },
+      archive: { type: 'string', description: 'Local GitHub installation archive matching --to' },
+      offline: { type: 'boolean', description: 'Use only local archives and the npm cache for dependency staging' } },
+    run: async ({ values }) => {
+      if (!values.to || !values.archive) throw new StudioError('INVALID_ARGUMENT', 'upgrade requires --to VERSION and --archive PATH');
+      return success('upgrade', await upgradeProject(await resolveProject(values.project as string | undefined), values.to as string,
+        values.archive as string, !!values['dry-run'], !!values.offline));
+    } },
   init: { description: 'Create a game workspace with managed Codex integration', effect: 'write', minArgs: 1, maxArgs: 1,
     options: { engine, 'dry-run': dryRun },
     run: async ({ args, values }) => {

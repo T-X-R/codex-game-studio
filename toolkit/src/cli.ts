@@ -6,7 +6,7 @@ import { inspectRuntime, ownEntry } from './runtime.js';
 import { resolveProject } from './project.js';
 import { pathToFileURL } from 'node:url';
 
-const bootstrap = new Set(['init', 'attach', 'detach', 'recover', 'restore', 'doctor', 'version', 'schema', 'skills setup', 'skills remove']);
+const bootstrap = new Set(['upgrade', 'init', 'attach', 'detach', 'recover', 'restore', 'doctor', 'version', 'schema', 'skills setup', 'skills remove']);
 async function dispatch(command: string, project?: string): Promise<boolean> {
   if (bootstrap.has(command)) return false;
   let root;
@@ -17,6 +17,7 @@ async function dispatch(command: string, project?: string): Promise<boolean> {
   }
   const runtime = await inspectRuntime(root);
   if (runtime.state === 'unattached') return false;
+  if (runtime.state === 'installing') throw new StudioError('INSTALL_LOCKED', 'Wait for installation or run game-studio recover after its writer exits', 4);
   if (runtime.state !== 'ready') throw new StudioError('RUNTIME_UNAVAILABLE', `Run game-studio restore --project ${JSON.stringify(root)}`, 3);
   if (runtime.entry === ownEntry) return false;
   await import(pathToFileURL(runtime.entry!).href);

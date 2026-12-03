@@ -70,6 +70,13 @@ available Chromium-family browser; live host/engine checks are separate.
 
 ## Progress note
 
+2026-12-03 runtime batch: explicit local-archive upgrade is implemented with safe
+staging, activation/recovery and selected-generation restoration. All 543 existing
+and new tests pass (zero skips), alongside type/content checks and real packed
+activation/idempotency/restore/detach. See [evidence](../docs/evidence/runtime-upgrade-2026-12-03.json)
+for initial environment failures, corrections and support limits. This closes the
+implementation gap, not final platform/host acceptance or the entire migration.
+
 2026-12-03 release-workflow batch: release-checklist, write-changelog and patch-notes
 are implemented, closing Release Manager's three instruction dependencies. Build,
 content validation, 31 focused tests and actual package checks pass after correcting
@@ -427,6 +434,7 @@ unreleased; full host and workflow acceptance is still open.
 ## M5 Upgrade and publication readiness
 
 - [ ] T25 Implement project upgrade and safe detach
+  - Implementation: complete; acceptance: pending B/C. Explicit local-archive staging, startup verification, transactional integration/pin activation, conflict/retirement preservation and generation-aware restore/detach are implemented. Build/typecheck/content, 38 affected tests, 543 full tests and actual full-archive checks pass on macOS Node 24.22.3. See [upgrade contract](../docs/upgrades.md) and [evidence](../docs/evidence/runtime-upgrade-2026-12-03.json). Remaining Node/OS/native-host acceptance stays open.
   - Module: `codex-integration`. Dependencies: T07, T08 and the relevant bundle/schema interfaces; C4 acceptance is not a development prerequisite.
   - Acceptance: explicit version upgrades protect modified files; interrupted application restores owned integration; detach preserves all user game artifacts.
   - Verification: old/new packed releases, same-version rerun, conflicting content, incompatible schema, failed install, global/local mismatch and detach snapshots.

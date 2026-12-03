@@ -33,6 +33,14 @@ affected reruns in B/C; do not present historical sessions as currently executin
 
 ## Implementation completed under the revised strategy
 
+- T25 local-archive upgrade now stages an independent runtime, verifies target
+  startup and transactionally activates its pin and owned integration. Conflicts,
+  interrupted recovery, retired owned files, selected-generation restore and safe
+  detach are covered. Build/typecheck/content, 38 affected tests, 543 full tests
+  (zero skips) and the real full-archive upgrade/restore check pass on macOS Node
+  24.22.3. See [usage and limitations](upgrades.md) and [evidence](evidence/runtime-upgrade-2026-12-03.json).
+  Final supported-platform and native-host acceptance remains queued for B/C.
+
 - S034 patch-notes, S044 release-checklist and S078 write-changelog are implemented,
   closing Release Manager's required instruction dependencies. All source cases
   are mapped, shared history provenance is bundled, and build/content, 31 focused
@@ -973,7 +981,7 @@ independent implementation. In particular:
   not shipped as an active compatibility layer.
 - Broader validators, remaining configuration helper parity, engine scaffolding and
   live native-engine build/test acceptance, prototype growth/tuning, checkpoint
-  automation and version upgrade.
+  automation and final platform/host acceptance of version upgrade.
 - Native platform evidence for the remaining operations, full natural-language journeys,
   human play acceptance, and stable-release review.
 

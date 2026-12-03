@@ -1,4 +1,4 @@
-import { readdir } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { basename } from 'node:path';
 import { stringify } from 'yaml';
 import { StudioError } from './contract.js';
@@ -9,32 +9,7 @@ import { runtimeFiles, inspectRuntime } from './runtime.js';
 import { resourceFiles, resourcePath } from './resources.js';
 import { readConfig } from './config.js';
 
-const pointer = `<!-- game-studio:start -->
-## Codex Game Studio
-
-Run toolkit operations from this directory with \`node .game-studio/run.cjs\`.
-Use \`--help\` for the installed command set. If the runtime is missing, run
-\`game-studio restore --project .\` explicitly; no command downloads it implicitly.
-Read installed \`.agents/skills/game-studio-*/SKILL.md\` for the relevant workflow.
-Use \`resource path studio/docs/integration.md\` for shared collaboration guidance.
-Read project-owned \`project.yaml\` and \`docs/technical-preferences.md\` for settled
-engine choices. For engine work, read \`docs/engine-reference/<engine>/VERSION.md\`
-using the selected engine.name in lower case; if absent, use the installed setup
-workflow. Bundled references are historical snapshots, not proof of the project's
-installed version. Keep project choices and research in those project-owned files.
-Respect existing project instructions and the user's confirmed scope. In guided
-mode, continue implementation and verification without per-file approvals.
-<!-- game-studio:end -->`;
-const ignores = `# game-studio:start
-.game-studio/node_modules/
-.game-studio/backups/
-.game-studio/cache/
-.game-studio/*.lock
-.game-studio/transaction.json
-project.local.yaml
-# game-studio:end`;
-
-function appendBlock(before: string | null, block: string, start: string, end: string) {
+export function appendBlock(before: string | null, block: string, start: string, end: string) {
   if (before?.includes(start)) {
     if (before.split(start).length !== 2 || before.split(end).length !== 2 || before.indexOf(end) < before.indexOf(start)) {
       throw new StudioError('FILE_CONFLICT', 'Malformed or duplicate managed integration markers', 4);
@@ -65,6 +40,8 @@ export async function planAttach(rootInput: string, options: { initialize?: bool
     throw new StudioError('UNSUPPORTED_MIGRATION', 'This project pins a different toolkit version. Attach cannot silently upgrade it; use its matching archive.', 4);
   }
   const files = await runtimeFiles();
+  const pointer = (await readFile(await resourcePath('studio/codex/AGENTS.md.template'), 'utf8')).trimEnd();
+  const ignores = (await readFile(await resourcePath('studio/codex/gitignore.template'), 'utf8')).trimEnd();
   const merges: Record<string, string> = {};
   for (const [path, block, start, end] of [
     ['AGENTS.md', pointer, '<!-- game-studio:start -->', '<!-- game-studio:end -->'],

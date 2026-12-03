@@ -239,7 +239,7 @@ The table defines command families. Each leaf will have one argument schema, eff
 | `attach` | Integrate an existing project | Project write |
 | `detach` | Remove unchanged owned integration; preserve game artifacts | Project write |
 | `restore` | Install the exact project runtime from its lockfile | Dependency/network write |
-| `upgrade --to <version>` | Prepare and apply a project toolkit update | Dependency/network and owned integration write |
+| `upgrade --to <version> --archive <path>` | Prepare and apply a project toolkit update | Dependency/network and owned integration write |
 | `status` | Report stage, engine, artifacts and open work from evidence | Read |
 | `config get`, `config set` | Read provenance-aware settings or update an allowed key | Read / project write |
 | `resource path <id>` | Resolve a known bundled reference/template for Codex to read | Read |
@@ -388,7 +388,7 @@ Installation mutations use a per-project lock, a preparation directory and a jou
 
 Version domains are distinct: toolkit package version, command result schema, project configuration schema, and content bundle version. A bundle is tied to its toolkit release. Preserve the upstream configuration semantics first; introduce an explicit schema migration only when a structural change requires it. Adding fields does not by itself justify rewriting every existing config.
 
-Global CLI upgrades do not rewrite project bundles. Project `upgrade --to VERSION` stages the exact runtime, dependencies and content; compares managed files; applies a reviewed plan; and records the old state. There is no mutable remote “latest” lookup in normal game commands or hooks. Downgrades/schema rollback are permitted only when defined and tested, otherwise return a clear conflict. Keep prior backups until explicit cleanup.
+Global CLI upgrades do not rewrite project bundles. Project `upgrade --to VERSION --archive PATH` stages the exact runtime, dependencies and content; compares managed files; applies a reviewed plan; and records the old state. There is no mutable remote “latest” lookup in normal game commands or hooks. Downgrades/schema rollback are permitted only when defined and tested, otherwise return a clear conflict. Keep prior backups until explicit cleanup.
 
 Toolkit-generated launchers, copied Skills and role definitions must change together with the runtime pin. Refuse a partially upgraded bundle instead of mixing new instructions with an old command contract. A local customization remains a conflict to resolve, not a file to overwrite for version consistency.
 
