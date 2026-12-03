@@ -33,7 +33,7 @@ List all captured evidence below. Store files in the same directory as this
 document or in `production/qa/evidence/[story-slug]/`.
 
 **The file must actually be on disk.** Visual/Feel and UI gates are BLOCKING by
-default, and `$game-studio-story-done` and `the test-evidence review workflow` glob for the image — a
+default, and `$game-studio-story-done` and `$game-studio-test-evidence-review` glob for the image — a
 filename listed here with no file beside it does not satisfy the gate.
 
 | # | Filename | What It Shows | Acceptance Criterion |
@@ -82,7 +82,7 @@ someone deliberately reviews the evidence before marking complete.
 | Lead (art-director / designer) | | | [ ] Approved |
 
 *Optional:* add a row for anyone else whose review your team wants, such as the
-developer or the QA lead. `$game-studio-story-done` and `the test-evidence review workflow` treat every
+developer or the QA lead. `$game-studio-story-done` and `$game-studio-test-evidence-review` treat every
 row in this table as required, so add one only for someone who will sign.
 
 **Any sign-off can be marked "Deferred — [reason]"** if the person is

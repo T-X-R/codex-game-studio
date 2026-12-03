@@ -13,7 +13,7 @@
     `Automation RunTests <Project>.`, runs every test whose name contains
     `<Project>.` (a substring match, not a prefix). `<Project>.` is the root
     that filter in `commands.test` uses: the project name, or the distinct root
-    `/setup-engine` chose when the project's name is also an engine area
+    `$game-studio-setup-engine` chose when the project's name is also an engine area
     (`Audio`, `Core`, `Input`, …) — name tests under whichever it is
   - **Web (Vitest, Playwright):** file `[module].test.ts` under `tests/unit/`
     (Vitest) or `[system].spec.ts` under `tests/integration/` (Playwright),

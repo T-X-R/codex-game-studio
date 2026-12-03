@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-03",
+  "baseRevision": "b5f80ed",
+  "scope": [
+    "S012 code-review",
+    "S071 test-evidence-review",
+    "story test-standard invocation corrections",
+    "shared test-evidence review link"
+  ],
+  "status": "complete instruction implementations; live acceptance pending B/C",
+  "runtime": "Node.js v24.22.3 on macOS arm64",
+  "sourceCases": 16,
+  "preserved": [
+    "Nine-phase read-only code review, source standards and SOLID checks, bounded ADR reading, actual semantic testability and one independent Primary engine reviewer",
+    "Complete engine lens, helper-result/1 validation, per-finding coordinator verification and CHANGES REQUIRED before missing evidence before approvals",
+    "Evidence scope, actual files/images and full criteria, semantic assertions and edge coverage, formula traceability, Visual sign-off and UI screenshot-only distinction",
+    "Integration-playtest and Config-smoke content quality, source freshness notes, per-type gates/QA waivers, explicit unknowns and optional report-only write"
+  ],
+  "reconciliations": [
+    "A deliberate fixed timestep is not frame dependence; a lookup is not necessarily allocation; UI commands are not authoritative state ownership",
+    "Assertion counts are quality signals, not arbitrary quotas or proof of criterion coverage",
+    "Complete bounded sections replace truncated fixed-line searches",
+    "Test quality review does not establish execution, current-build evidence, human approval or shipping readiness"
+  ],
+  "checks": [
+    {
+      "command": "npm --prefix toolkit run build",
+      "result": "PASS"
+    },
+    {
+      "command": "npm --prefix toolkit run lint:content",
+      "result": "PASS",
+      "skills": 52,
+      "roles": 49,
+      "issues": 0,
+      "behaviorVerified": false
+    },
+    {
+      "command": "npm pack --ignore-scripts plus canonical/generated/archive byte comparisons",
+      "result": "PASS",
+      "runtimeFilesCompared": 9,
+      "archiveIntegrity": "sha512-Z0jfHYceNSnuWfQ9X1L3imUg68Gy+TaJtykTllFnXWYssb6F+eZyjnU0OPbzG3oCgKIEZD7MXQuY6gt0DKPmpg==",
+      "noClaudeRuntime": true
+    }
+  ],
+  "retainedCorrection": {
+    "finding": "Three copied test-standard references retained the legacy /setup-engine invocation",
+    "fix": "Use $game-studio-setup-engine in create-stories, dev-story and test-evidence-review",
+    "recheck": "Rebuilt content and final archive; all nine affected runtime files match canonical bytes"
+  },
+  "archiveFiles": [
+    {
+      "path": ".agents/skills/game-studio-test-evidence-review/SKILL.md",
+      "sha256": "e405070cf75e5f457540e9eb26015fb1008cf72750bda0fde4234a041a7e7288"
+    },
+    {
+      "path": ".agents/skills/game-studio-test-evidence-review/references/test-standards.md",
+      "sha256": "fd23015f2e6b75c585df81a361227205ab6ecf64937aae01a5583796f39f4b64"
+    },
+    {
+      "path": ".agents/skills/game-studio-test-evidence-review/references/runtime.md",
+      "sha256": "dd1655370aaded534fba86bf52a47a3006714f24415013e833ab4bf41805378a"
+    },
+    {
+      "path": ".agents/skills/game-studio-code-review/SKILL.md",
+      "sha256": "7cbd252775a44e214ec84f3b32d8851a2093e478679c1f20dd3eea66d98e8956"
+    },
+    {
+      "path": ".agents/skills/game-studio-code-review/references/lens-engine.md",
+      "sha256": "b812161ac51dfbda2821c156940443522e84c760d72f3c596b0e48ab56b06885"
+    },
+    {
+      "path": ".agents/skills/game-studio-code-review/references/runtime.md",
+      "sha256": "d8a154c8c2ec216cf0e910800948d0edc75f4452e5e4b5a88bcfe252d459b654"
+    },
+    {
+      "path": "studio/templates/test-evidence.md",
+      "sha256": "513753b5dbb0b232d5f7914e1877c290c4b792b77fbb018d6fbf6fb452a27f9b"
+    },
+    {
+      "path": ".agents/skills/game-studio-create-stories/references/test-standards.md",
+      "sha256": "abdcba3306c6e2d0cbc88bf01e4afadafbef5624e6f5bf8c85a60fe7a979ba50"
+    },
+    {
+      "path": ".agents/skills/game-studio-dev-story/references/test-standards.md",
+      "sha256": "abdcba3306c6e2d0cbc88bf01e4afadafbef5624e6f5bf8c85a60fe7a979ba50"
+    }
+  ],
+  "limits": [
+    "16 original cases are mapped, not executed native sessions",
+    "No test/engine execution or independent review result is inferred from instruction validation",
+    "No unchanged full unit suite or installer lifecycle repeated; final core/host acceptance stays B/C"
+  ],
+  "developmentLogs": [
+    "/tmp/game-studio-code-evidence-content.log",
+    "/tmp/game-studio-code-evidence-archive.json",
+    "/tmp/game-studio-code-evidence-content-final.log",
+    "/tmp/game-studio-code-evidence-archive-final.json"
+  ]
+}

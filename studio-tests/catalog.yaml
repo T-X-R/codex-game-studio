@@ -553,7 +553,8 @@ skills:
     priority: low
     category: analysis
     target: .agents/skills/game-studio-code-review/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/analysis/code-review-codex.md
 
   - name: balance-check
     spec: studio-tests/skills/analysis/balance-check.md
@@ -675,7 +676,8 @@ skills:
     priority: low
     category: analysis
     target: .agents/skills/game-studio-test-evidence-review/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/analysis/test-evidence-review-codex.md
 
   - name: test-flakiness
     spec: studio-tests/skills/analysis/test-flakiness.md
