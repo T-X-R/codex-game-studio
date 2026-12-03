@@ -4,6 +4,15 @@ This repository is being migrated from Claude Code Game Studios into a Codex
 CLI-and-Skills toolkit. The approved scope and remaining acceptance work are in
 `tasks/plan.md`, `tasks/todo.md`, and `docs/implementation-status.md`.
 
+Follow the owner-approved execution order in the plan: complete all implementation
+with focused development checks, pass the integrated core suite, then close relevant
+coverage gaps. Track implementation readiness separately from final acceptance.
+Do not block independent migration on exhaustive per-role/engine testing or repeat
+unchanged evidence reviews. Fix defects affecting the current feature as discovered;
+preserve original capabilities and honest test results. Acceptance checkpoints are
+not serial development dependencies. A planning-only update does not resume a
+paused development goal.
+
 For toolkit development, work under `toolkit/`; the root `src/` belongs to games
 created from the template. Canonical Codex Skills live in `.agents/skills` and
 shared package resources in `studio/`. Do not edit generated `toolkit/dist` or

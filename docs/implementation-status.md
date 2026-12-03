@@ -1,10 +1,51 @@
-# Implementation status — 2026-11-13
+# Implementation status — execution strategy updated 2026-12-03
 
 This is an initial executable alpha, not completion of the full migration plan.
 The owner authorized implementation and chose GitHub owner `T-X-R`, repository
 `codex-game-studio`, and GitHub archive distribution without npm publication.
 
-## Implemented and exercised
+## Current execution strategy
+
+The owner approved **complete implementation → integrated core tests → final gap
+testing** on 2026-12-03 and resumed the development goal under that strategy.
+The full feature inventory remains in scope. See the [current task queue](../tasks/todo.md#current-execution-queue)
+and [test policy](../tasks/plan.md#10-verification-and-release-criteria).
+
+Implementation readiness and behavioral acceptance are tracked separately. Finish
+the remaining workflows, roles, rules, helpers, Hook adapters and CLI operations
+with source-fidelity review and focused development checks. Then validate the
+complete package, CLI/desktop integration, Web journey, collaboration, recovery
+and key Hook behavior. Finally reuse valid prior evidence and fill relevant gaps.
+Deep specialist/engine/GPU matrices are not prerequisites for independent content
+development; run them for affected executable behavior, defects or support claims.
+
+This revision changes scheduling, not existing test results or catalog states.
+The 2026-11-13 catalog still records 18 partial Skills and 57 pending, 21 partial
+roles and 28 pending, plus three pending aliases; no row is fully verified.
+Those states are not a percentage of implemented functionality. No new runtime
+test or completion claim is made by this documentation change.
+
+The records below are historical observations, including the two pending
+GDScript evidence records. Prior temporary test directories are no longer present
+and prior agents are no longer running. Preserve the recorded outcomes, but treat
+missing original logs/artifacts as reproducibility gaps. Schedule only the required
+affected reruns in B/C; do not present historical sessions as currently executing.
+
+## Historical implementation and verification records
+
+- [Two GDScript unchanged-input retries](evidence/godot-gdscript-lifecycle-native-2026-11-13.json)
+  pass specific conditional native handoff and async source/interface ownership.
+  Root verified108 frozen files and1,783 current project entries. The typed
+  artifact exactly matches the independently engine-tested version; no new run
+  is invented. [Actual new async engine evidence](evidence/godot-gdscript-async-engine-retry-2026-11-13.json)
+  passes17 checks after bounded terminal cleanup, with seven requests removed
+  and collectors freed. Omitting the getter fails all seven cleanup checks.
+  The original same-harness one-object exit residue remains; early whole-app
+  termination is not guaranteed safe. Full A015 acceptance remains open.
+
+- All seven [CI jobs at9c0bd6c](https://github.com/T-X-R/codex-game-studio/actions/runs/43377903910)
+  pass, including the GDExtension scenarios, GDScript clarification and canonical
+  reference correction. The subsequent Shader output correction needs its own CI.
 
 - [Six actual Shader native cases](evidence/godot-shader-specialist-native-2026-11-13.json)
   retain four scoped passes and two output omissions: concrete compute-owner
@@ -873,7 +914,10 @@ uses whitespace-separated tokens; the documented example and regression now use
 
 ## Open release gates
 
-The full acceptance contract remains in `tasks/todo.md`. In particular:
+The areas below include both unfinished implementation and acceptance work.
+Finish their implementation in phase A of `tasks/todo.md`; schedule integrated
+acceptance in B and remaining relevant gaps in C. Open acceptance does not block
+independent implementation. In particular:
 
 - Codex desktop live discovery, role selection, hook trust and permission tests.
 - CLI subdirectory role discovery, actual sandbox write-boundary tests,
@@ -887,11 +931,11 @@ The full acceptance contract remains in `tasks/todo.md`. In particular:
 - Native platform evidence for the remaining operations, full natural-language journeys,
   human play acceptance, and stable-release review.
 
-The implementation order was adjusted to exercise deterministic installation and
-Web operations while host compatibility remains open. This does not waive C0–C5
-or make the final migration complete. The published alpha does not install roles
-or hooks. Development packages now install ten roles; their verified CLI scenarios
-do not establish desktop support. No production Hooks are installed.
+The 2026-12-03 execution revision supersedes the earlier local-test-first ordering.
+C0–C5 remain acceptance checkpoints; they no longer form serial implementation
+prerequisites. Historical alpha/package counts above describe their recorded
+revisions, not today's integrated release. CLI results do not establish desktop
+support, and test-Hook evidence does not establish production Hook implementation.
 
 Detach retains game configuration, runtime archives/dependencies/lock and backups.
 It restores/removes only unchanged files that its manifest owns. Edited managed

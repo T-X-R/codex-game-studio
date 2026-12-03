@@ -4,7 +4,13 @@ This is the Codex migration rubric for the categories in `catalog.yaml`.
 Source names below identify the retained workflows; their active names and paths
 are the catalog's `target` fields. Category metrics preserve upstream domain
 requirements while replacing Claude metadata and per-file approval mechanics.
-The approved policy is in `tasks/plan.md` sections 6–7.
+The domain policy is in `tasks/plan.md` sections 6–7; its 2026-12-03 execution
+revision and section 10 govern test scheduling and acceptance scope. Review all
+applicable instruction metrics during implementation. Select live assertions for
+integrated core testing and the final gap review; this rubric is a coverage pool,
+not a requirement to run every metric/client/engine combination before developing
+the next item. Unexecuted metrics remain NOT ASSESSED, with required gaps and
+optional deeper coverage distinguished. Preserve the actual domain requirements.
 
 Record two separate assessments per applicable metric:
 

@@ -1,19 +1,93 @@
 # Codex Game Studio implementation tasks
 
-Status: Implementation in progress. Initial executable alpha; full migration gates remain open. See [implementation evidence](../docs/implementation-status.md).
+Status: Development active under the execution plan revised on 2026-12-03. Initial executable alpha; full migration gates remain open. See [implementation evidence](../docs/implementation-status.md).
 Requirements and interfaces: [plan.md](plan.md)  
 Source identities and proposed dispositions: [migration-inventory.md](migration-inventory.md)
 
 ## Execution rules
 
-- Implementation was authorized on 2026-11-11. GitHub owner is T-X-R; deliver a GitHub repository and local installation archive, without npm registry publication.
-- Complete dependencies before a task. Record changed paths and evidence below its checkbox when finishing it.
-- Limit one execution slice to approximately five implementation/test/content files. A Skill with many references must be split into numbered child slices before editing, and its parent stays open until all references and behavior pass. The same rule applies to the script/rule work queues.
-- Use implemented maintainer scripts under `toolkit/`; remaining verification commands below are target contracts. Current names are `build`, `typecheck`, `test`, `test:pack` and `test:browser`. Live host checks require fresh disposable projects.
-- A migration row requires static validation and the stated behavioral evidence. No row is completed solely because its name/path changed.
-- Checkpoints are release criteria, not requests to reapprove an unchanged scope. User decisions or external publication actions still follow their actual authorization.
+- Implementation was authorized on 2026-11-11. GitHub owner is T-X-R; deliver a GitHub repository and installation archive, without npm registry publication. The owner resumed development on 2026-12-03 with the revised goal: implement all capabilities and pass the core tests.
+- Follow the owner-approved sequence: **A — complete implementation; B — pass integrated core tests; C — close relevant coverage gaps and deliver**. All original capabilities and source identities remain in scope. The revised policy in [plan section 10](plan.md#10-verification-and-release-criteria) governs test scheduling, including earlier per-item specs.
+- Dependencies mean the actual interfaces, resources and behavior needed to implement a task. An open C0–C5 acceptance checkpoint does not by itself block independent development. Resolve a blocking host-contract uncertainty with a focused probe, then continue implementation.
+- Use cohesive, reviewable batches. Keep source-to-target mappings for each item; do not fragment a complete Skill and its references merely to satisfy a five-file limit. Split unrelated features, not inseparable content.
+- During A, run build/type checks when relevant, content validation for instruction changes, and focused tests for changed executable behavior, including meaningful failure/preservation cases. Run packed checks for bundling/install changes and full regression at integration checkpoints. Fix known defects in the current feature; do not postpone them to C.
+- Reuse valid evidence; rerun affected tests after relevant changes, failures or a required evidence gap. Do not run every engine/GPU/professional-role scenario before migrating the next item. Preserve historical failures and distinguish NOT ASSESSED from PASS.
+- Parallel workers own disjoint paths and dependencies. The coordinator owns shared catalog/status updates, integration and generated-resource builds. Complete a shared build before tests that consume its output; never manually edit generated resources.
+- Record concise revision, environment, assertion/result and log/artifact references. Snapshot/hash files when needed to prove preservation or artifact identity, not as a repeated whole-tree ritual. Retain required final evidence durably rather than relying only on temporary paths.
+
+### Progress semantics
+
+Existing T/S/A checkboxes continue to mean **accepted completion**, not merely
+implemented files. Do not bulk-check old rows or promote catalog states during
+this replan. Add a short `Implementation: complete; acceptance: pending B/C`
+annotation when a row's full implementation, source mapping and development checks
+have actually passed. A renamed entrypoint or incomplete references do not qualify.
+Catalog `partial` may therefore include implementation-complete items awaiting
+live acceptance; `verified` requires the applicable migration evidence.
+
+Phase A can finish while these acceptance boxes remain open, provided every
+implementation is complete and its remaining tests are explicitly queued. C0–C5
+close after their applicable B/C assertions pass. Historical dated notes below
+record what was observed then; they do not assert that old processes still run.
+
+## Current execution queue
+
+### A — Complete the full implementation
+
+- [ ] A-IMPL Content: finish T14/T19/T21 and all S001–S078/A001–A049 implementations, required references, adapted specs and alias mappings; review domain fidelity and validate packaged resources. Move remaining live scenarios to B/C instead of blocking the next independent item.
+- [ ] A-RUNTIME Operations: finish T02–T13, T15–T18, T20 and T22–T25 as applicable, including production Hook/guard behavior, recovery, remaining helpers/rules, engine adapters, native platform support and upgrade/detach. Verify each changed behavior with focused tests as it is built.
+- [ ] A-DOCS Delivery preparation: finish T26 and the implementation portion of T27/T28: English instructions, support boundaries, upstream attribution, packaging/CI and release preparation. No publication occurs from this checklist alone.
+- [ ] A-READY Integration checkpoint: reconcile every inventory implementation, resolve missing dependencies/stubs and current-feature defects, run the development regression suite, and list the remaining B/C cases. This is implementation readiness, not final behavioral acceptance.
+
+Prioritize pending implementations in independent
+content and runtime tracks. Already implemented Godot roles can await B/C native
+acceptance while other capabilities are developed. Reopen deep Shader/C# engine
+experiments early only for a concrete implementation blocker or affected code.
+
+### B — Pass the integrated core tests
+
+Run against one identified integrated revision/archive; fix failures and rerun
+related regressions. Use existing tests rather than duplicating their harnesses.
+
+- [ ] B-BASE Build, typecheck, content/inventory validation and the complete existing deterministic unit/integration suite pass on the supported Node versions. Inspect skips and failures; no blanket success from a zero-test run.
+- [ ] B-INSTALL The real archive and template route pass init/attach/restore, repeated setup, configuration, upgrade/conflict/rollback and safe detach, preserving user-owned files and unrelated settings.
+- [ ] B-JOURNEY The Web reference journey creates/imports, previews, changes, tests, recovers, grows and packages a game; actual browser observations and a meaningful regression support the result.
+- [ ] B-HOST CLI and desktop each discover/use installed Skills and demonstrate representative role collaboration, dependency order, guided authorization, restart and honest missing/failed capability handling.
+- [ ] B-HOOK Key startup and write allow/deny cases pass in the real host; untrusted/broken states are distinguished and denied changes leave files intact. Existing trust authorization applies only within its original scope.
+- [ ] B-PLATFORM The claimed Node/OS core matrix passes and the final package contains required resources without maintainer paths, secrets or incidental game outputs. Qualify engine execution separately.
+
+### C — Close gaps after implementation and core integration
+
+- [ ] C-COVERAGE Review requirements, S/A rows and shared-rule/helper/Hook mappings against prior and B-phase evidence. Record only uncovered assertions and affected regressions, with the reason each additional test is needed.
+- [ ] C-LIVE Fill missing representative live migration scenarios for each primary Skill/role, reusing shared journeys that actually exercised the item. Cover remaining workflow-family differences between desktop and CLI without duplicating every domain case on both.
+- [ ] C-RISK Test remaining required permission, recovery, preservation, concurrency and platform boundaries. Run deeper engine/GPU/performance cases only for changed executable behavior, known defects or explicit support claims; retain other cases as optional/unassessed with a reason.
+- [ ] C-DELIVERY Resolve required failures, reconcile C0–C5 and catalog acceptance with actual evidence, validate the final archive, and complete authorized GitHub/archive delivery. Record support limits and genuinely required human observations without inventing sign-off.
+
+Use current maintainer commands: `npm --prefix toolkit ci --ignore-scripts`,
+then `npm --prefix toolkit run build`, `typecheck`, `lint:content`, `test`,
+`test:pack` and `test:browser` as scheduled above. The browser test requires an
+available Chromium-family browser; live host/engine checks are separate.
 
 ## Progress note
+
+2026-12-03: The owner changed the execution strategy to full implementation first,
+integrated core tests second, and final gap testing third. No product capability,
+source identity, historical result or existing acceptance checkbox is removed.
+No runtime test was run or item promoted by this documentation update. The owner
+then resumed development under this revised strategy. Old temporary test directories are no longer present; historical
+reports remain, but missing raw artifacts are recorded as reproducibility gaps
+and only required, affected checks should be rerun during B/C.
+
+
+2026-11-13: A015 async and typed-loop unchanged-input retries pass selected source
+contracts. Actual new async code passes bounded terminal cleanup with17 assertions;
+a negative control detects all7 missing collections. Original early-exit residue
+remains explicit; no whole-app shutdown guarantee. A016 original6 native cases
+have4 scoped passes and2 output omissions; minimal correction is installed and
+same-input retries await final independent review. C# and GDExtension native
+fixtures are integrated, and actual C# sessions are underway. Seven CI jobs at
+9c0bd6c pass. Catalog remains18 partial Skills/57 pending,21 partial roles/28
+pending, zero fully verified. Full migration gates remain open.
 
 2026-11-13: A014 GDExtension content is independently reviewed and installed with
 complete C++/Rust duties; build/typecheck, 38 content tests per Node24/26 and actual
@@ -195,7 +269,7 @@ unreleased; full host and workflow acceptance is still open.
 ## M2 Complete Web prototype slice
 
 - [ ] T11 Scaffold and import a prototype
-  - Module: `game-operations`. Dependencies: C1.
+  - Module: `game-operations`. Dependencies: T09 integration and T10 diagnostics interfaces; C1 acceptance is scheduled in B.
   - Acceptance: selected genre/template resources create a valid skeleton; import copies the source without changing it; reruns protect existing work.
   - Verification: reference prototype and imported standalone game fixtures; dry-run and destination conflicts; no arbitrary deletion.
   - Likely files: `toolkit/src/prototype/scaffold.ts`, `toolkit/src/prototype/import.ts`, `toolkit/test/prototype-files.test.ts`, two selected resource files. Scope: M.
@@ -220,7 +294,7 @@ unreleased; full host and workflow acceptance is still open.
   - Work queue: the individual Skill rows for `start`, `prototype`, `next-step`, `project-settings`, `smoke-check`; execute each in bounded slices.
   - Acceptance: natural-language request reaches a brief, built game and evidence; subsequent change preserves agreed requirements; guided behavior avoids per-file approval loops.
   - Verification: one full scenario in each client plus the individual Skill specifications. Missing runtime/approval returns a clear next action.
-  - Likely files per slice: one Skill body, up to three references, its behavior spec. Scope: M per slice; this parent closes only after all child rows pass.
+  - Likely files per slice: one Skill body, up to three references, its behavior spec. Scope: M per cohesive slice; implementation readiness and final child acceptance are tracked separately.
 
 - [ ] T15 Grow a prototype and configure an engine
   - 2026-11-12 semantic conversion fixture: strict TypeScript, existing JSON/live configuration, actual extracted rule tests (5), Chrome integration (3), smoke (1), normal/single-file builds, mutation red/green and independent injected-type-error checks passed. Same-seed state/screenshot equality and original bytes survived. The evaluation found a missing-hook capture false positive; `f389fd5` fixes the verdict and `a047f73` adds packed regression. This is one supplied-Skill fixture, not proof for all game/import/tuning/starter/host/human-play gates.
@@ -276,13 +350,13 @@ unreleased; full host and workflow acceptance is still open.
   - 2026-11-12 rubric slice: `studio-tests/quality-rubric.md` preserves all 15 categories and 57 metric identities while adapting host mechanics and guided authorization. The maintainer README, Codex AGENTS instructions and both spec templates separate instruction review from observed behavior, retain source-case mapping, and require native/negative/mode evidence. Manual semantic review plus source/current metric identity and local-link checks pass; no live behavior is inferred from this documentation change. Individual source specs, remaining legacy consumers and rule/hook/helper inventory coverage still require migration.
   - 2026-11-12 command-example slice: explicit inline/fenced invocations are checked against actual command metadata for leaves, options, positional counts and schema targets. Negative fixtures cover entrypoints, role bodies, nested references and an installed archive; the archive is restored before continuing smoke checks. Build/typecheck/content lint, 153 tests and packed installation pass. See [evidence](../docs/evidence/command-examples-2026-11-12.json). Handler values, prose/abbreviated commands and native behavior still require review; no migration row is promoted.
   - 2026-11-12 foundation: `lint:content` parses canonical Skill YAML and role TOML, checks names/types/entrypoints, recursive local references, literal bundled resource paths, symlinks and active legacy runtime syntax. Catalog v3 preserves all 75 workflow/49 role source contracts plus three explicit alias mappings, records Codex targets and partial/pending states, and rejects omitted sources, untracked targets and unsupported verified declarations. `--complete` correctly fails while migration is open; static success always retains `behaviorVerified: false`. Tests include malformed metadata, missing references/roles/specs/evidence, duplicate names and alias conflicts; packed verification runs the installed validator and rejects an intentionally removed resource before restoring it. See [validation contract](../docs/content-validation.md). Command-example checking, rule/hook/helper inventory cross-checks, Codex rubric/legacy-consumer replacement and dependent host/journey gates remain open; this does not close T20 or any migration row.
-  - Module: `verification`. Dependencies: T02, T05, C2.
+  - Module: `verification`. Dependencies: T02 and T05; C2 acceptance is scheduled in B.
   - Acceptance: validate Codex metadata, names, resources and inventory coverage; retire Claude-only linter requirements; aliases remain explicitly accounted for.
   - Verification: invalid frontmatter, missing resource, duplicate name, omitted role, stale command example and residual Claude runtime fixtures.
   - Likely files: `toolkit/src/content-check.ts`, `toolkit/test/content-check.test.ts`, `studio-tests/catalog.yaml`, `studio-tests/quality-rubric.md`, `toolkit/package.json`. Scope: M.
 
 - [ ] T21 Complete the individual Skill and role queues
-  - Module: `codex-integration`. Dependencies: T20, C3 for advanced orchestration; core rows may be completed earlier under T14/T19.
+  - Module: `codex-integration`. Dependencies: T20 and the relevant T19 role interfaces for orchestration; C3 acceptance does not block independent content implementation.
   - Acceptance: all S/A rows below complete with evidence; no omitted references or undocumented functionality losses.
   - Verification: catalog lint plus individual live scenarios and cross-workflow regression runs.
   - Likely files: specified by each S/A row contract below. Scope: S/M per row, not one bulk task.
@@ -305,7 +379,7 @@ unreleased; full host and workflow acceptance is still open.
   - GdUnit follow-up `6f22e7d`: a real 4.7.2/6.2.2 suite exposed a false command failure from the explicitly configured port-zero debugger pair. Only the two exact diagnostics in that GdUnit test context are now expected; raw logs, script/parse errors and other engine failures remain intact. Fresh packed execution passes 12 assertions; an injected parse error returns process 105/CLI 5. Independent formula and orphan controls return 100/101 and restore to 12 passes/zero orphans. See [Godot QA evidence](../docs/evidence/qa-godot-2026-11-12.json). Native sandbox editor/user-data/certificate errors remain open and are not suppressed.
   - Implemented shared slice: engine-specific root inspection and configured OS-aware command execution with failure/unavailable/timeout evidence. Tests exercise actual Node/npm processes; they do not certify Godot, Unity or Unreal editor/license/build execution. Engine setup remains open.
   - Module: `game-operations`. Dependencies: T15, T22 relevant helpers.
-  - Work queue: separate Web, Godot, Unity and Unreal slices; further split build and test adapters if more than five files are needed.
+  - Work queue: separate Web, Godot, Unity and Unreal implementations; split by behavior/interface when useful. Deep runtime acceptance is scheduled in B/C.
   - Acceptance per engine: preserve configured roots/version and command semantics; missing editor/license/tests cannot pass; evidence names the actual environment.
   - Verification: fixtures for configuration and exit interpretation, then an installed-engine smoke run when available. Record unverified live execution explicitly.
   - Likely files per slice: engine descriptor, command adapter, scaffold resource, adapter test, compatibility record. Scope: M.
@@ -322,21 +396,21 @@ unreleased; full host and workflow acceptance is still open.
 ## M5 Upgrade and publication readiness
 
 - [ ] T25 Implement project upgrade and safe detach
-  - Module: `codex-integration`. Dependencies: T07, T08, C4.
+  - Module: `codex-integration`. Dependencies: T07, T08 and the relevant bundle/schema interfaces; C4 acceptance is not a development prerequisite.
   - Acceptance: explicit version upgrades protect modified files; interrupted application restores owned integration; detach preserves all user game artifacts.
   - Verification: old/new packed releases, same-version rerun, conflicting content, incompatible schema, failed install, global/local mismatch and detach snapshots.
   - Likely files: `toolkit/src/upgrade.ts`, `toolkit/src/detach.ts`, `toolkit/test/upgrade.test.ts`, `toolkit/test/detach.test.ts`. Scope: M.
 
 - [ ] T26 Finalize public documentation and identity
-  - Module: `distribution`. Dependencies: C4; identity decision resolved.
+  - Module: `distribution`. Dependencies: actual command/install contracts and source mappings; identity decision resolved. Final support claims wait for B/C.
   - Acceptance: English setup examples match the package; install-plus-Skills and template use both explained; upstream notice/history preserved; support limits clear.
   - Verification: follow README from a clean environment; inspect links/commands and attribution. No placeholder owner is published.
-  - Likely files per slice: at most five of README, CONTRIBUTING, SECURITY, UPGRADING, CHANGELOG, attribution and GitHub metadata. Scope: M per slice.
+  - Likely files per cohesive batch: related README, CONTRIBUTING, SECURITY, UPGRADING, CHANGELOG, attribution and GitHub metadata. Scope: M per batch.
 
 - [ ] T27 Build release gates and test the archive
   - Module: `verification`. Dependencies: T24, T25, T26.
   - Acceptance: static/contract/integration/package checks run in CI; archive contains needed runtime/resources and excludes secrets, local state and generated games.
-  - Verification: `npm --prefix toolkit run build`, `typecheck`, `lint:content`, `test`, `test:integration`, `test:package`; clean packed install and template scenario.
+  - Verification in B/C: `npm --prefix toolkit run build`, `typecheck`, `lint:content`, `test`, `test:pack`, `test:browser`; clean packed install and template scenario. Implement CI/package changes during A.
   - Likely files: `.github/workflows/ci.yml`, `toolkit/test/package.test.ts`, `toolkit/package.json`, package file list/build rules, release evidence index. Scope: M.
 
 - [ ] T28 Prepare and publish the first release
@@ -354,10 +428,10 @@ unreleased; full host and workflow acceptance is still open.
 Each S-row is an individual task owned by `codex-integration`.
 
 - Dependencies: T05 and T20; core journey rows may start under T14 before T20 and must be revalidated afterward. Agent/team workflows also need T19 and their selected role rows; engine workflows need the corresponding T23 adapter.
-- Files: one source Skill converted to `.agents/skills/game-studio-<name>/SKILL.md`, its necessary reference files, and its behavior spec. Split references into child slices to respect the five-file limit.
+- Files: the canonical `.agents/skills/game-studio-<name>/SKILL.md`, its complete necessary references and adapted spec; review these as a coherent workflow.
 - Acceptance: valid metadata and trigger boundaries; explicit CLI/config calls; no Claude tool/model substitution; guided behavior; original domain outcomes retained; all references resolved.
-- Verification: `lint:content`, one positive and one negative trigger, and the linked behavioral spec in a live Codex scenario. Alias rows verify the replacement mapping and absence of duplicate active entries instead.
-- Record the tested client, scenario, artifact and result before checking a row. The inventory contains each row's exact source/spec paths.
+- Verification: A — complete source mapping, instruction/reference review, content validation and relevant package checks. B/C — representative live workflow and trigger coverage; test additional mapped cases when the gap review requires them. Aliases verify replacement mapping and absence of duplicate entrypoints.
+- Record implementation readiness separately; keep the acceptance box open until required B/C evidence exists. The inventory contains each row's exact source/spec paths.
 
 - [ ] S001 Migrate `adopt` to `game-studio-adopt`. Evidence: pending.
 - [ ] S002 Migrate `architecture-decision` to `game-studio-architecture-decision`. Partial: author/retrofit/accept Skill, references and complete ADR template; [12 reviewed native cases](../docs/evidence/architecture-decision-skill-2026-11-12.json), retaining the first Layer failure and recovered temporary-file ownership risk. Actual Web expert/TD sequence, authorized Status-only changes and precise story effects verified. Full native/engine/desktop acceptance remains pending in [the Codex matrix](../studio-tests/skills/authoring/architecture-decision-codex.md).
@@ -457,10 +531,10 @@ Each S-row is an individual task owned by `codex-integration`.
 Each A-row is an individual task owned by `codex-integration`.
 
 - Dependencies: T01, T05, T20; core roles may start under T19 and must pass the final validator.
-- Files: one `.codex/agents/game-studio-<name>.toml`, at most two role-specific references, its behavior spec, and one fixture.
+- Files: the canonical `.codex/agents/game-studio-<name>.toml`, all required role-specific references and its adapted behavior spec; add fixtures when needed for the scheduled check.
 - Acceptance: expertise and output responsibilities preserved; only supported Codex fields; session model inherited by default; no claims of permissions the role does not actually have.
-- Verification: TOML/content validation and one actual delegated task using the linked behavior spec. Check role identity, write boundaries, meaningful output and parent aggregation.
-- Record evidence before checking a row. Schema conversion alone is insufficient.
+- Verification: A — full source-duty mapping, instruction review, TOML/content validation and relevant package checks. B/C — one representative actual delegated task with role identity, write boundaries, meaningful output and parent aggregation; deeper cases follow the gap review.
+- Record implementation readiness separately from the acceptance checkbox. Schema conversion alone does not prove either domain fidelity or native behavior.
 
 - [ ] A001 Migrate `accessibility-specialist` to `game-studio-accessibility-specialist`. Partial: [source/content and installed-byte review](../docs/evidence/accessibility-specialist-content-2026-11-13.json) covers all six responsibilities, five domain baselines and eight audit checks, separating studio thresholds, WCAG applicability, severity and gate status. Build/typecheck/content/packed checks and 293 tests per Node 24/26 pass. [Seven initial native cases and one retry](../docs/evidence/accessibility-specialist-native-2026-11-13.json) retain two original failures; ownership correction passes the same-input flow retry (latest six selected PASS, one gate-attribution FAIL). Root rehashed 3,970 initial files plus 567 retry originals. [The gate-basis retry](../docs/evidence/accessibility-specialist-gate-retry-2026-11-13.json) now passes with 569 originals preserved and only the authorized audit added. Latest seven selected scenarios pass across recorded revisions; both historical failures remain. Full behavior, runtime/assistive-technology evidence, desktop and final archive acceptance remain open.
 - [ ] A002 Migrate `ai-programmer` to `game-studio-ai-programmer`. Evidence: pending.
@@ -523,5 +597,5 @@ Each A-row is an individual task owned by `codex-integration`.
 | R05 CLI plus Skills | T03–T15 | Packed install, discovery and real operations |
 | R06 Guided autonomy | T14, T19, every relevant S/A row | Scenario with key decisions and uninterrupted authorized execution |
 | R07 User-owned GitHub | T26, T28 | Verified owner, attribution and authorized release |
-| R08 Design before code | Current documents | This task adds planning documents only |
+| R08 Design before code | Current documents | Original design preceded authorized implementation; this revision changes execution and verification scheduling only |
 

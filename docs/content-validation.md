@@ -1,5 +1,13 @@
 # Canonical content validation
 
+The [revised execution plan](../tasks/plan.md#execution-revision-agreed-on-2026-12-03)
+uses default content validation during implementation, integrated core tests after
+feature completion, and targeted gap testing last. This changes test scheduling,
+not the validator or catalog schema. A fully implemented item awaiting live
+acceptance remains `partial`; record implementation readiness separately in
+`tasks/todo.md`. Do not require `--complete` to pass before developing the next
+item, or promote a row merely to make that command pass.
+
 In an attached game with its runtime restored, run:
 
 ```sh

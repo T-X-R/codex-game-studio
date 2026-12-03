@@ -17,6 +17,13 @@ Status: Retained source identities and intended dispositions. Baseline: upstream
 
 All retained Skills receive the prefix `game-studio-`. Category comes from the corresponding behavioral specification. Every retained entry requires a Codex trigger/negative-trigger case, explicit configuration resolution, correct command/role calls, appropriate guided-mode behavior, valid references, and one recorded live scenario. The task list uses S001–S078 to refer to these rows.
 
+Execution timing follows the [2026-12-03 plan revision](plan.md#execution-revision-agreed-on-2026-12-03):
+complete every implementation and its source/reference review in A; run integrated
+core checks in B; close missing representative live and relevant risk coverage in C.
+These source tables define capability scope, not a requirement to exhaust every
+domain test before implementing the next item. Keep implementation readiness
+separate from final acceptance; do not alter source rows or counts to fit results.
+
 | ID | Source Skill | Category | Proposed Codex target | Behavioral specification |
 | --- | --- | --- | --- | --- |
 | S001 | [adopt](../.claude/skills/adopt/SKILL.md) | utility | `game-studio-adopt` | [adopt.md](../studio-tests/skills/utility/adopt.md) |

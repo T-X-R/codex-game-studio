@@ -13,17 +13,50 @@ proof that it is installed. Source specs and historical result fields are not
 Codex acceptance evidence. Current support and limitations are recorded in
 [implementation status](../docs/implementation-status.md).
 
-## Static checks
+## Verification sequence
+
+Follow the [2026-12-03 execution revision](../tasks/plan.md#execution-revision-agreed-on-2026-12-03):
+
+1. **A — Implement everything:** preserve every domain contract and reference;
+   review instructions and run content checks, relevant build/type checks and
+   focused tests for changed code. Test installation/bundling when affected.
+   Do not wait for exhaustive per-item live acceptance to develop other items.
+2. **B — Test the integrated core:** run the commands below on the complete
+   package, plus the CLI/desktop, installation, Web journey, collaboration,
+   recovery and key Hook checks listed in the plan. Fix and retest failures.
+3. **C — Close gaps:** reuse existing applicable evidence, then test uncovered
+   representative Skill/role behaviors and relevant risk/platform boundaries.
+   Deep engine/GPU/professional-domain cases need a changed executable behavior,
+   known defect or explicit support claim; they are not default per-role gates.
+
+Older specs retain their source requirements and scenario pools. Their exhaustive
+case lists do not override this schedule or require every case to run. Map required
+migration assertions to evidence and explain deferred optional coverage. Never
+reclassify a known required failure as optional just to complete a row.
+
+Record implementation readiness in `tasks/todo.md` independently of final
+acceptance. Catalog `partial` can include fully implemented content awaiting live
+verification. This distinction does not change the catalog schema or automatically
+promote existing entries.
+
+## Maintainer checks
 
 From the repository root, after installing maintainer dependencies:
 
 ```sh
+npm --prefix toolkit ci --ignore-scripts
 npm --prefix toolkit run build
 npm --prefix toolkit run typecheck
 npm --prefix toolkit run lint:content
 npm --prefix toolkit run test
 npm --prefix toolkit run test:pack
+npm --prefix toolkit run test:browser
 ```
+
+During A, run the subset appropriate to the change; B uses the integrated suite.
+Build first, then run tests against stable generated resources. `test:browser`
+requires an available Chromium-family browser. These commands do not replace
+scheduled live host checks or prove native-engine execution.
 
 `lint:content` checks canonical metadata, references, explicit command examples
 and the source catalog. `-- --complete` additionally checks complete declarations
@@ -47,10 +80,13 @@ map changed host mechanics, automation policy and unsupported capabilities.
 Do not silently waive an upstream requirement because a current implementation
 cannot satisfy it.
 
-Run fresh, disposable installed-package fixtures. Record exact host/OS/Node and
-engine versions where relevant, installed content hashes, input state, actual
-native transcripts, process results, file changes and expected-vs-observed
-assertions. Keep instruction review separate from live behavior. Test the CLI
+For scheduled live tests, use disposable installed-package fixtures. Record the
+tested revision/package, relevant host/OS/Node/engine versions, input state,
+native observations, process results and expected-vs-observed assertions. Use
+content hashes and file snapshots when they prove an actual identity/preservation
+claim; avoid repeated whole-tree inventories. Keep concise durable result/log
+references, reuse valid evidence and retain failures. Keep instruction review
+separate from live behavior. Test the CLI
 and desktop independently; delegated fixtures or CLI success alone do not prove
 native Skill discovery or desktop compatibility. Human play and approval need
 actual human observations.
@@ -68,9 +104,11 @@ and the exact subsequent recheck, rather than replacing them with later success.
 - Add `codex_spec` pointing to the adapted behavior specification. Record sanitized
   results under `docs/evidence/`; transcripts may be summarized with trace IDs,
   hashes and concrete assertions, without secrets or private source payloads.
-- Set `verified` only after reviewing all applicable source, rubric, host and
-  workflow assertions. Supply the evidence path list required by the catalog.
-  Static green status and evidence-file existence are insufficient.
+- Set `verified` only after full source/domain implementation review and the
+  required migration acceptance under plan section 10, including a representative
+  live scenario for that item and its applicable core/risk assertions. Account
+  for remaining optional source/rubric cases without pretending they ran. Supply
+  the catalog evidence paths; static green status or file existence is insufficient.
 - Update the corresponding S/A task and any parent gate only when its complete
   acceptance scope is proved. Alias rows require the approved replacement and
   absence of a duplicate active entrypoint. Rules/Hooks/helpers retain their

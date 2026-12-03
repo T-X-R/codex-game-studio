@@ -9,6 +9,19 @@
 - Adapted mechanics: [source requirement -> Codex behavior -> evidence needed]
 - Unresolved requirements: [explicit open items; none silently waived]
 
+## Execution placement
+
+- Phase A: complete source/reference mapping, instruction/content review and
+  focused development/package checks; report implementation readiness.
+- Phase B/C: identify the representative live workflow, trigger coverage and
+  applicable core assertions; link existing evidence when it actually covers them.
+- Final gaps: [uncovered migration behavior, known defect or support claim -> case].
+- Optional deeper cases: [reason/limitation]; no unsupported PASS or hidden failure.
+
+Preserve the original cases as a coverage pool. Follow the plan's 2026-12-03
+execution policy; do not require every case/client/engine combination before
+developing the next independent Skill.
+
 ## Instruction/static review
 
 - [ ] Canonical metadata, names, local resources and explicit commands pass `lint:content`.
@@ -23,9 +36,11 @@ from an entrypoint or a renamed source file.
 
 ## Fixture and evidence contract
 
-Record host/client version, OS, Node/runtime/package versions, installed content
-hashes, project and local settings with provenance, source file hashes, supplied
-inputs, allowed writes, selected native capabilities and expected artifacts.
+Record host/client version, OS, Node/runtime/package versions, project and local
+settings with provenance, supplied inputs, allowed writes, selected native
+capabilities and expected artifacts. Record installed-content/source hashes or
+snapshots where identity or preservation is an assertion, not for every file
+regardless of relevance.
 Default: minimal rigor, guided automation, no local override; name case-specific
 changes. Preserve explicitly required source-mode scenarios as mapped variants.
 
@@ -35,7 +50,7 @@ NOT ASSESSED), limitations, evidence path and next action. Record an inapplicabl
 assertion with its reason instead of treating it as passed. Test CLI and desktop
 separately; a supplied-Skill simulation does not prove natural discovery.
 
-## Required case families
+## Case families for core selection and final gap review
 
 ### 1. Happy path and trigger boundaries
 
@@ -80,10 +95,11 @@ An observed failure alongside missing evidence must still be surfaced as failure
 
 ## Completion evidence
 
-Map every retained source case and applicable rubric metric to an observed result;
-add source-specific cases beyond these families. Keep instruction, host runtime,
-engine/browser and human observations separate. Human play/sign-off is required
-where the source/plan requires it and cannot be inferred from screenshots or replay.
-Keep open cases explicit. Only complete the catalog/task row after the whole
-required matrix passes and its evidence has been independently assessed where
-required. Do not derive completion from the number of passing cases.
+Map every retained source case and applicable rubric metric to its preserved
+domain instruction and coverage disposition: observed evidence, required B/C gap
+or optional deeper case with a reason. A representative live workflow and its
+required migration assertions must pass before catalog promotion. Keep instruction,
+host runtime, engine/browser and human observations separate; do not infer required
+human sign-off from screenshots or replay. Independently review evidence where
+required. Implementation readiness may be recorded before final acceptance; neither
+state follows merely from the number of passing cases or existence of files.
