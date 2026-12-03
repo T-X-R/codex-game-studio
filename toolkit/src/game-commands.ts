@@ -26,11 +26,42 @@ import { readBugStats } from './bug-stats.js';
 import { readReviewScope } from './review-scope.js';
 import { planDays, planPercentage, findSprint, readPlanProgress } from './plan-math.js';
 import { readCuts, applyCuts } from './cut.js';
+import { scoreDebtPair, scoreDebtRegister, debtStats, matchDebt } from './debt.js';
+import { readFlakinessStats } from './flakiness.js';
 
 const project: Option = { type: 'string', description: 'Game workspace directory' };
 const dryRun: Option = { type: 'boolean', description: 'Describe effects without creating files or starting a server' };
 async function root(input: Input) { return resolveProject(input.values.project as string | undefined); }
 export const gameCommands: Record<string, Command> = {
+  'flakiness stats': { description: 'Observe test result occurrences, fail rates and mixed outcomes without asserting run independence', effect: 'read', maxArgs: Number.MAX_SAFE_INTEGER,
+    options: { project, format: { type: 'string', description: 'auto, junit, nunit, unreal or text (default auto)' }, runs: { type: 'boolean', description: 'Include per-file result observations' }, all: { type: 'boolean', description: 'Include pure passing test rows' } },
+    run: async input => {
+      const data = await readFlakinessStats(await root(input), input.args, { format: input.values.format as string | undefined, runs: !!input.values.runs, all: !!input.values.all });
+      const result = { ...success('flakiness stats', data), warnings: data.warnings };
+      if (data.exitCode) {
+        process.exitCode = data.exitCode; result.status = 'not_assessed';
+        result.error = { code: 'NO_TEST_RESULTS', message: data.reason! };
+      }
+      return result;
+    } },
+  'debt score': { description: 'Score impact/effort or rank observed debt register rows without changing priorities', effect: 'read', maxArgs: 2,
+    options: { project, register: { type: 'string', description: 'Project-relative debt register (default docs/tech-debt-register.md)' } },
+    run: async input => {
+      if (input.args.length !== 0 && input.args.length !== 2) throw new StudioError('INVALID_ARGUMENT', 'Supply IMPACT EFFORT or no arguments');
+      if (input.args.length && input.values.register !== undefined) throw new StudioError('INVALID_ARGUMENT', '--register does not apply to an impact/effort pair');
+      return success('debt score', input.args.length ? scoreDebtPair(input.args[0]!, input.args[1]!) : await scoreDebtRegister(await root(input), input.values.register as string | undefined));
+    } },
+  'debt stats': { description: 'Observe debt states, categories, effort buckets, inclusive date-window counts and open ages', effect: 'read',
+    options: { project, register: { type: 'string', description: 'Project-relative debt register' }, today: { type: 'string', description: 'Age reference YYYY-MM-DD (default local today)' },
+      since: { type: 'string', description: 'Inclusive window start YYYY-MM-DD' }, until: { type: 'string', description: 'Inclusive window end (default today); requires --since' }, 'older-than': { type: 'string', description: 'Flag Open items strictly older than this many days' } },
+    run: async input => success('debt stats', await debtStats(await root(input), { register: input.values.register as string | undefined, today: input.values.today as string | undefined,
+      since: input.values.since as string | undefined, until: input.values.until as string | undefined, olderThan: input.values['older-than'] as string | undefined })) },
+  'debt match': { description: 'Find Open debt rows whose Files contain an exact path and optional category', effect: 'read',
+    options: { project, register: { type: 'string', description: 'Project-relative debt register' }, file: { type: 'string', description: 'Exact path in the Files cell; required' }, category: { type: 'string', description: 'Optional category, with or without Debt suffix' } },
+    run: async input => {
+      if (typeof input.values.file !== 'string') throw new StudioError('INVALID_ARGUMENT', '--file is required');
+      return success('debt match', await matchDebt(await root(input), input.values.file, input.values.category as string | undefined, input.values.register as string | undefined));
+    } },
   'cut read': { description: 'Observe brief features, recorded checks, polish rows and traced stories without changing the game', effect: 'read',
     options: { project, today: { type: 'string', description: 'Calendar date YYYY-MM-DD (default local today)' }, target: { type: 'string', description: 'Target date for a 70-percent freeze proposal' } },
     run: async input => { const data = await readCuts(await root(input), input.values.today as string | undefined, input.values.target as string | undefined); return { ...success('cut read', data), warnings: data.warnings }; } },

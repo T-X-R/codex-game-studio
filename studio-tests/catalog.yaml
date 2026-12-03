@@ -608,7 +608,7 @@ skills:
     priority: low
     category: analysis
     target: .agents/skills/game-studio-tech-debt/SKILL.md
-    migration_state: pending
+    migration_state: partial
 
   - name: scope-check
     spec: studio-tests/skills/analysis/scope-check.md
@@ -690,7 +690,7 @@ skills:
     priority: low
     category: analysis
     target: .agents/skills/game-studio-test-flakiness/SKILL.md
-    migration_state: pending
+    migration_state: partial
 
   - name: reverse-document
     spec: studio-tests/skills/utility/reverse-document.md

@@ -124,6 +124,9 @@ for rounding, ambiguous sprint names and limits of the source-compatible parser.
 `cut read` observes brief scope and recorded evidence; `cut apply` previews and
 transactionally updates approved brief/story/polish changes. See
 [brief cuts](docs/scope-cuts.md) for operations, preview hashes and file protection.
+`debt score/stats/match` and `flakiness stats` read technical-debt records and test
+results; see [debt and flakiness](docs/debt-and-flakiness.md) for arithmetic,
+diagnostics and the difference between result occurrences and independent runs.
 
 Additional source-only commands are `engine setup`, `engine inspect`,
 `engine scaffold`, `engine verify`, `test` (including

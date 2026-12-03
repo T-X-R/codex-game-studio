@@ -19,8 +19,8 @@ and key Hook behavior. Finally reuse valid prior evidence and fill relevant gaps
 Deep specialist/engine/GPU matrices are not prerequisites for independent content
 development; run them for affected executable behavior, defects or support claims.
 
-Current integrated snapshot (2026-12-03, traceability/live-ops batch based on `35d81d4`): the catalog records
-62 partial Skills/13 pending, all 49 roles partial and three partial aliases;
+Current integrated snapshot (2026-12-03, debt/flakiness batch based on `6eb5b6c`): the catalog records
+64 partial Skills/11 pending, all 49 roles partial and three partial aliases;
 none are verified. These are migration declarations, not a percentage of finished
 functionality. Implementation-complete entries await B/C acceptance; their source
 review and focused checks are recorded below.
@@ -30,7 +30,8 @@ analysis/bug/production, planning/team, cross-review/QA and code/evidence review
 workflow batches are integrated, as are estimate, sprint-plan, milestone-review
 and retrospective. Team-QA closes hotfix's content dependency.
 Control-manifest/design propagation and live-ops/day-one-patch/playtest-report are
-also integrated. New design/slice, debt/flakiness and reverse-document/content-audit
+also integrated, along with debt/flakiness tools and workflows. New design/slice,
+reverse-document/content-audit, onboarding/adoption/stage and soak/test-helper
 candidates stay outside the counts. Their preparation is not a core-test result.
 See the [active handoff](../tasks/todo.md#current-execution-queue) for the next work.
 The full integrated core suite has not yet passed against the completed product,
@@ -57,6 +58,12 @@ the required affected reruns in B/C; distinguish current development from those
 historical sessions.
 
 ## Implementation completed under the revised strategy
+
+- Technical-debt and flakiness helpers/workflows preserve source arithmetic,
+  records, result formats and 14 mapped workflow cases. No-result observations
+  remain available with a non-success status; copied results do not prove independent
+  runs. Build/content, 21 focused tests, 26 actual source comparisons and installed
+  archive execution pass. See [evidence](evidence/debt-flakiness-2026-12-03.json).
 
 - Control-manifest, design propagation, live-ops, day-one-patch and playtest-report
   preserve complete source duties and 29 mapped cases. Real author/reviewer ownership,
