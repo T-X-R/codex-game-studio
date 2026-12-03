@@ -789,7 +789,8 @@ skills:
     priority: low
     category: sprint
     target: .agents/skills/game-studio-write-changelog/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/sprint/write-changelog-codex.md
 
   - name: patch-notes
     spec: studio-tests/skills/sprint/patch-notes.md
@@ -802,7 +803,8 @@ skills:
     priority: low
     category: sprint
     target: .agents/skills/game-studio-patch-notes/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/sprint/patch-notes-codex.md
 
   - name: onboard
     spec: studio-tests/skills/utility/onboard.md
@@ -854,7 +856,8 @@ skills:
     priority: low
     category: utility
     target: .agents/skills/game-studio-release-checklist/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/utility/release-checklist-codex.md
 
   - name: adopt
     spec: studio-tests/skills/utility/adopt.md

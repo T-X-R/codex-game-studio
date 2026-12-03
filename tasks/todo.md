@@ -70,6 +70,13 @@ available Chromium-family browser; live host/engine checks are separate.
 
 ## Progress note
 
+2026-12-03 release-workflow batch: release-checklist, write-changelog and patch-notes
+are implemented, closing Release Manager's three instruction dependencies. Build,
+content validation, 31 focused tests and actual package checks pass after correcting
+one unsupported multi-key config example. Catalog: 27 partial Skills/48 pending,
+33 partial roles/16 pending, three pending aliases; none verified. See
+[batch evidence](../docs/evidence/release-workflows-content-2026-12-03.json).
+
 2026-12-03 UX/operations batch: scope-check, UX design/review and Network Programmer,
 Performance Analyst and DevOps Engineer implementations pass build/content, 31
 focused tests and actual installed/restored archive checks. Release Manager role
@@ -503,7 +510,7 @@ Each S-row is an individual task owned by `codex-integration`.
 - [ ] S031 Migrate `milestone-review` to `game-studio-milestone-review`. Evidence: pending.
 - [ ] S032 Migrate `next-step` to `game-studio-next-step`. Partial: complete source routes, installed capability checks, pinned artifact/story observations and 40 native scenarios defined. [43 native sessions](../docs/evidence/next-step-skill-2026-11-12.json) retain 39 scoped passes and four initial failures; all 40 defined labels have selected passes, with two identical labels sharing one actual session. [Independent reconciliation](../docs/evidence/navigation-revision-integration-2026-11-12.json) verifies all regular bytes/raw hashes; broader source variants and both-host acceptance remain open. See [Codex specification](../studio-tests/skills/utility/next-step-codex.md).
 - [ ] S033 Migrate `onboard` to `game-studio-onboard`. Evidence: pending.
-- [ ] S034 Migrate `patch-notes` to `game-studio-patch-notes`. Evidence: pending.
+- [ ] S034 Migrate `patch-notes` to `game-studio-patch-notes`. Implementation: complete; acceptance: pending B/C. Full source cases and required resources are installed; build/content, 31 focused tests and actual package checks pass. See [batch evidence](../docs/evidence/release-workflows-content-2026-12-03.json).
 - [ ] S035 Migrate `perf-profile` to `game-studio-perf-profile`. Evidence: pending.
 - [ ] S036 Migrate `playtest-report` to `game-studio-playtest-report`. Evidence: pending.
 - [ ] S037 Migrate `project-settings` to `game-studio-project-settings`. Evidence: partial; installed Skill, five supplied-Skill cases, two regressions and native CLI read in `docs/evidence/project-settings-skill-2026-11-12.json`. Remaining cases in `studio-tests/skills/utility/project-settings-codex.md`.
@@ -513,7 +520,7 @@ Each S-row is an individual task owned by `codex-integration`.
 - [ ] S041 Migrate `qa-plan` to `game-studio-qa-plan`. Evidence: pending.
 - [ ] S042 Migrate `quick-design` to `game-studio-quick-design`. Evidence: pending.
 - [ ] S043 Migrate `regression-suite` to `game-studio-regression-suite`. Evidence: pending.
-- [ ] S044 Migrate `release-checklist` to `game-studio-release-checklist`. Evidence: pending.
+- [ ] S044 Migrate `release-checklist` to `game-studio-release-checklist`. Implementation: complete; acceptance: pending B/C. Full source cases and required resources are installed; build/content, 31 focused tests and actual package checks pass. See [batch evidence](../docs/evidence/release-workflows-content-2026-12-03.json).
 - [ ] S045 Migrate `retrospective` to `game-studio-retrospective`. Evidence: pending.
 - [ ] S046 Migrate `reverse-document` to `game-studio-reverse-document`. Evidence: pending.
 - [ ] S047 Migrate `review-all-gdds` to `game-studio-review-all-gdds`. Evidence: pending.
@@ -548,7 +555,7 @@ Each S-row is an individual task owned by `codex-integration`.
 - [ ] S075 Migrate `ux-design` to `game-studio-ux-design`. Implementation: complete; acceptance: pending B/C. Full source mapping and required resources are installed; build/content, 31 focused tests and actual package checks pass. See [batch evidence](../docs/evidence/ux-operations-content-2026-12-03.json).
 - [ ] S076 Migrate `ux-review` to `game-studio-ux-review`. Implementation: complete; acceptance: pending B/C. Full source mapping and required resources are installed; build/content, 31 focused tests and actual package checks pass. See [batch evidence](../docs/evidence/ux-operations-content-2026-12-03.json).
 - [ ] S077 Migrate `vertical-slice` to `game-studio-vertical-slice`. Evidence: pending.
-- [ ] S078 Migrate `write-changelog` to `game-studio-write-changelog`. Evidence: pending.
+- [ ] S078 Migrate `write-changelog` to `game-studio-write-changelog`. Implementation: complete; acceptance: pending B/C. Full source cases and required resources are installed; build/content, 31 focused tests and actual package checks pass. See [batch evidence](../docs/evidence/release-workflows-content-2026-12-03.json).
 
 ## Role migration work queue
 
@@ -588,7 +595,7 @@ Each A-row is an individual task owned by `codex-integration`.
 - [ ] A026 Migrate `prototyper` to `game-studio-prototyper`. Evidence: pending.
 - [ ] A027 Migrate `qa-lead` to `game-studio-qa-lead`. Partial: canonical role and two portable QL gate definitions pass TOML parsing, packed installation/resource resolution and detach. Native CLI readiness and minimal-policy scenarios preserve all 321 existing files per fixture; read-only work creates no artifact, while an authorized plan adds only its named report. Readiness initially confused missing GDD input with a story defect; a definition/role correction and identical-input native rerun restore NOT ASSESSED. Standard coverage correctly rejects zero-test PASS, distinguishes advisory Config evidence, triages reported data loss and refuses release, but initially misroutes test-harness ownership; its corrected native rerun assigns the actual QA tester and preserves all 327 original files, adding only the named report. See [behavior spec](../studio-tests/roles/qa-lead-codex.md) and [five-run evidence including both failures](../docs/evidence/qa-lead-2026-11-12.json). Desktop, nested collaboration, remaining matrix and final validator acceptance remain open.
 - [ ] A028 Migrate `qa-tester` to `game-studio-qa-tester`. Partial: canonical TOML and packed install/detach pass; native CLI selected the real role, inherited model/permissions, rejected zero-test PASS, reported the static score defect and returned nine unexecuted test cases plus pending decisions. All 322 pre-existing files were unchanged; only two authorized Markdown reports were added. See [behavior spec](../studio-tests/roles/qa-tester-codex.md) and [initial evidence](../docs/evidence/qa-role-2026-11-12.json). Additional [workflow evidence](../docs/evidence/qa-role-workflows-2026-11-12.json) verifies read-only output with no changes, targeted save regression/edge cases, explicit gate policy, unavailable-lead/S1 escalation and no release approval. A first regression run invented an extra UI sign-off gate; the role was corrected and a fresh run with identical inputs returned 11 unexecuted cases without extra approval gates, preserving all 321 existing files. [Godot evidence](../docs/evidence/qa-godot-2026-11-12.json) now verifies actual role-authored GdUnit tests, 12 passing assertions/zero orphans, honest engine-error reporting and independent failure/cleanup controls; all 836 original files were preserved. Clean native engine execution, Unity/Unreal scaffolds and the final validator remain open.
-- [ ] A029 Migrate `release-manager` to `game-studio-release-manager`. Role content and source mapping installed; required release-checklist/write-changelog/patch-notes dependencies pending integration. Content/package checks pass; native acceptance remains pending B/C. See [batch evidence](../docs/evidence/ux-operations-content-2026-12-03.json).
+- [ ] A029 Migrate `release-manager` to `game-studio-release-manager`. Implementation: complete; acceptance: pending B/C. Role and its three release workflows are installed with source mappings and passing content/package checks. See [workflow evidence](../docs/evidence/release-workflows-content-2026-12-03.json) and [role evidence](../docs/evidence/ux-operations-content-2026-12-03.json).
 - [ ] A030 Migrate `security-engineer` to `game-studio-security-engineer`. Evidence: pending.
 - [ ] A031 Migrate `sound-designer` to `game-studio-sound-designer`. Evidence: pending.
 - [ ] A032 Migrate `systems-designer` to `game-studio-systems-designer`. Partial: native role and complete formula/interaction/tuning methods; [17 recorded native scenarios](../docs/evidence/systems-designer-role-2026-11-12.json) include 15 scoped passes and two retained initial failures, plus [independent file/trace reconciliation](../docs/evidence/systems-designer-integration-2026-11-12.json). Static and installed-package checks pass; missing-resource/denial, desktop/subdirectory, concurrent-write and remaining domain acceptance stay open.

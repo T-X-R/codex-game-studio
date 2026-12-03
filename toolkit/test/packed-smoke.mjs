@@ -51,6 +51,9 @@ try {
   }
   for (const [skill, files] of [
     ['scope-check', ['SKILL.md']],
+    ['release-checklist', ['SKILL.md', 'references/evidence.md', 'references/checklist.md']],
+    ['write-changelog', ['SKILL.md', 'references/outputs.md']],
+    ['patch-notes', ['SKILL.md', 'references/formats.md']],
     ['ux-review', ['SKILL.md', 'references/ux-spec.md', 'references/hud.md', 'references/patterns.md']],
     ['asset-audit', ['SKILL.md', 'references/report.md']],
     ['art-bible', ['SKILL.md', 'references/lens-art-director.md', 'references/lens-technical-artist.md', 'references/lens-ux-designer.md', 'references/sign-off-and-handoff.md']],
@@ -60,6 +63,9 @@ try {
       assert.deepEqual(await readFile(join(project, path)), await readFile(join(packageRoot, '..', path)));
     }
   }
+  const historyResource = 'studio/docs/release-history.md';
+  assert.deepEqual(await readFile(command(globalCli, 'resource', 'path', historyResource).data.path),
+    await readFile(join(packageRoot, '..', historyResource)));
   const artBibleTemplate = 'studio/templates/art-bible.md';
   assert.deepEqual(await readFile(command(globalCli, 'resource', 'path', artBibleTemplate).data.path),
     await readFile(join(packageRoot, '..', artBibleTemplate)));
@@ -183,7 +189,7 @@ try {
     assert.ok(restoredGodotRole.startsWith(join(project, '.game-studio/node_modules')));
     assert.deepEqual(await readFile(restoredGodotRole), await readFile(join(packageRoot, '..', godotRole)));
   }
-  for (const [skill, count] of [['setup-engine', 14], ['test-setup', 7], ['asset-spec', 3], ['asset-audit', 2], ['art-bible', 5], ['scope-check', 1], ['ux-design', 8], ['ux-review', 4]]) {
+  for (const [skill, count] of [['setup-engine', 14], ['test-setup', 7], ['asset-spec', 3], ['asset-audit', 2], ['art-bible', 5], ['scope-check', 1], ['ux-design', 8], ['ux-review', 4], ['release-checklist', 3], ['write-changelog', 2], ['patch-notes', 2]]) {
     const setupId = `.agents/skills/game-studio-${skill}`;
     const restoredSetup = JSON.parse(execute(launcher, ['resource', 'path', setupId, '--json'], project)).data.path;
     assert.ok(restoredSetup.startsWith(join(project, '.game-studio/node_modules')));

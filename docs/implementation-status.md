@@ -33,6 +33,14 @@ affected reruns in B/C; do not present historical sessions as currently executin
 
 ## Implementation completed under the revised strategy
 
+- S034 patch-notes, S044 release-checklist and S078 write-changelog are implemented,
+  closing Release Manager's required instruction dependencies. All source cases
+  are mapped, shared history provenance is bundled, and build/content, 31 focused
+  tests and actual package checks pass. [Batch evidence](evidence/release-workflows-content-2026-12-03.json)
+  retains the initial CLI example failure and correction. Catalog at this batch:
+  27 partial Skills/48 pending, 33 partial roles/16 pending, three pending aliases;
+  none verified. Native release behavior remains queued for B/C.
+
 - S048 scope-check, S075 UX design, S076 UX review and Network Programmer,
   Performance Analyst and DevOps Engineer preserve their source behavior and
   required resources. Build/content, 31 focused tests and actual package checks
