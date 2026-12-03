@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-03",
+  "baseRevision": "bacccd7",
+  "scope": "T22 plan-math.sh portable CLI replacement",
+  "status": "helper implementation complete; consuming workflows and final acceptance pending",
+  "runtime": "Node.js v24.22.3 on macOS arm64",
+  "checks": [
+    { "command": "npm --prefix toolkit run build", "result": "PASS", "includes": "TypeScript compilation and generated resources" },
+    { "command": "node --test toolkit/test/plan-math.test.mjs toolkit/test/cli.test.mjs", "result": "PASS", "tests": 12, "failures": 0, "skips": 0 },
+    { "command": "node toolkit/test/plan-math-parity.mjs", "result": "PASS", "actualBashComparisons": 13, "operations": ["days", "pct", "sprint", "progress"] },
+    { "command": "npm --prefix toolkit run test:pack", "result": "PASS", "assertions": "All four commands execute from the real installed archive; padded sprint lookup, leap-day difference, half-up percentage, dated progress and unchanged input bytes verified; existing install/restore/upgrade/detach lifecycle passes" }
+  ],
+  "coveredBoundaries": ["Real/invalid/leap/reversed dates", "Exact decimal half-up rounding and zero denominator", "Padded, missing and ambiguous sprint numbers; highest number distinct from mtime", "Missing/empty status data, invalid recorded dates, before-start and reversed durations", "Line parser semantics and no quality verdict", "Linked path rejection and input preservation"],
+  "developmentLogs": ["/tmp/game-studio-plan-math-integrated-tests.log", "/tmp/game-studio-plan-math-integrated-parity.log", "/tmp/game-studio-plan-math-pack.log"],
+  "limits": ["Progress is source-compatible line observation, not general YAML validation", "Band names are arithmetic labels, not delivery or test acceptance", "No unchanged full unit suite, live planning workflow or native Windows run claimed", "Final integrated core remains scheduled for Phase B"]
+}

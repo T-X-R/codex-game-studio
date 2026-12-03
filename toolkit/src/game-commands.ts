@@ -24,11 +24,22 @@ import { scanAssets } from './asset-scan.js';
 import { inspectArtifacts } from './artifact-check.js';
 import { readBugStats } from './bug-stats.js';
 import { readReviewScope } from './review-scope.js';
+import { planDays, planPercentage, findSprint, readPlanProgress } from './plan-math.js';
 
 const project: Option = { type: 'string', description: 'Game workspace directory' };
 const dryRun: Option = { type: 'boolean', description: 'Describe effects without creating files or starting a server' };
 async function root(input: Input) { return resolveProject(input.values.project as string | undefined); }
 export const gameCommands: Record<string, Command> = {
+  'plan days': { description: 'Observe whole-day difference between two real YYYY-MM-DD dates', effect: 'read', minArgs: 2, maxArgs: 2,
+    run: input => success('plan days', planDays(input.args[0]!, input.args[1]!)) },
+  'plan pct': { description: 'Compute PART / WHOLE * 100 with half-up rounding and an explicit zero denominator', effect: 'read', minArgs: 2, maxArgs: 2,
+    options: { places: { type: 'string', description: 'Decimal places, 0–9 (default 0)' } },
+    run: input => success('plan pct', planPercentage(input.args[0]!, input.args[1]!, input.values.places as string | undefined)) },
+  'plan sprint': { description: 'Find one numbered sprint plan; latest means highest number, not newest modification time', effect: 'read', minArgs: 1, maxArgs: 1,
+    options: { project }, run: async input => success('plan sprint', await findSprint(await root(input), input.args[0]!)) },
+  'plan progress': { description: 'Observe sprint-status.yaml dates, counts, percentages and matched progress band without a verdict', effect: 'read',
+    options: { project, today: { type: 'string', description: 'Real YYYY-MM-DD date; defaults to the local date' } },
+    run: async input => success('plan progress', await readPlanProgress(await root(input), input.values.today as string | undefined)) },
   'review scope': { description: 'Observe changed system GDDs and their declared dependencies since the latest cross-review', effect: 'read',
     options: { project }, run: async input => {
       const data = await readReviewScope(await root(input));

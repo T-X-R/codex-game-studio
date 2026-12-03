@@ -54,6 +54,12 @@ historical sessions.
 
 ## Implementation completed under the revised strategy
 
+- Planning math supplies four portable read-only commands with source-compatible
+  dates, rounding, numbered sprint lookup and progress observations. Build, 12
+  affected tests, 13 actual Bash comparisons and real installed commands pass.
+  [Evidence](evidence/planning-math-2026-12-03.json) keeps arithmetic observations
+  separate from workflow, delivery and platform acceptance.
+
 - Review scope reports changed current GDDs with explicit Git/mtime/full basis and
   source-compatible dependency observations. Eleven affected tests, three actual
   source-parity modes and installed-package checks pass. [Evidence](evidence/review-scope-2026-12-03.json)

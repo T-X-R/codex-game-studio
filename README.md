@@ -118,6 +118,9 @@ for budgets, unavailable measurements and per-check states.
 `review scope` reports changed system GDDs and declared dependencies using an
 identified Git or mtime baseline; see [review scope](docs/review-scope.md) for
 fallback limits and the distinction between observed changes and design review.
+`plan days`, `plan pct`, `plan sprint` and `plan progress` provide date, percentage,
+sprint lookup and recorded progress observations; see [planning math](docs/planning-math.md)
+for rounding, ambiguous sprint names and limits of the source-compatible parser.
 
 Additional source-only commands are `engine setup`, `engine inspect`,
 `engine scaffold`, `engine verify`, `test` (including

@@ -241,6 +241,19 @@ try {
   assert.deepEqual(reviewScope.data.dependencies, []);
   assert.equal(await readFile(join(project, 'design/gdd/scope-example.md'), 'utf8'), '## Dependencies\ninventory.md\n');
   await rm(join(project, 'design/gdd/scope-example.md'));
+  assert.equal(command(launcher, 'plan', 'days', '2024-02-28', '2024-03-01').data.days, 2);
+  assert.equal(command(launcher, 'plan', 'pct', '23', '40').data.value, '58');
+  const planningProject = join(temp, 'planning fixture');
+  await mkdir(join(planningProject, 'production/sprints'), { recursive: true });
+  await writeFile(join(planningProject, 'project.yaml'), 'engine: { name: web }\n');
+  await writeFile(join(planningProject, 'production/sprints/sprint-003.md'), '# Sprint 3\n');
+  const planningInput = 'start: 2026-11-01\nend: 2026-11-11\nstories:\n - status: done\n - status: ready-for-dev\n';
+  await writeFile(join(planningProject, 'production/sprint-status.yaml'), planningInput);
+  assert.equal(command(globalCli, 'plan', 'sprint', '3', '--project', planningProject).data.path, 'production/sprints/sprint-003.md');
+  const planningProgress = command(globalCli, 'plan', 'progress', '--project', planningProject, '--today', '2026-11-06').data;
+  assert.equal(planningProgress.qualityAssessed, false);
+  assert.deepEqual([planningProgress.timePercent, planningProgress.donePercent, planningProgress.gap], [50, 50, 0]);
+  assert.equal(await readFile(join(planningProject, 'production/sprint-status.yaml'), 'utf8'), planningInput);
   for (const role of ['ai-programmer', 'narrative-director', 'level-designer', 'writer', 'world-builder', 'technical-artist', 'engine-programmer', 'tools-programmer', 'network-programmer', 'performance-analyst', 'devops-engineer', 'release-manager', 'sound-designer', 'security-engineer', 'unity-specialist', 'unity-ui-specialist', 'live-ops-designer', 'community-manager', 'localization-lead', 'prototyper', 'unity-dots-specialist', 'unity-shader-specialist', 'unity-addressables-specialist', 'unreal-specialist', 'ue-umg-specialist', 'ue-blueprint-specialist', 'ue-gas-specialist', 'ue-replication-specialist', 'godot-specialist', 'godot-gdscript-specialist', 'godot-shader-specialist', 'godot-csharp-specialist', 'godot-gdextension-specialist']) {
     const godotRole = `.codex/agents/game-studio-${role}.toml`;
     const restoredGodotRole = command(launcher, 'resource', 'path', godotRole, '--project', project).data.path;
