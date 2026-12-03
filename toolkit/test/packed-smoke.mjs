@@ -232,6 +232,15 @@ try {
   assert.equal(assetStats.data.hits.naming, null);
   assert.equal(assetStats.data.observations.find(row => row.kind === 'SIZE').budget, 2);
   assert.equal(await readFile(join(project, 'assets/data/large.json'), 'utf8'), '{"score":123}');
+  await mkdir(join(project, 'design/gdd'), { recursive: true });
+  await writeFile(join(project, 'design/gdd/scope-example.md'), '## Dependencies\ninventory.md\n');
+  const reviewScope = command(launcher, 'review', 'scope', '--project', project);
+  assert.equal(reviewScope.data.qualityAssessed, false);
+  assert.equal(reviewScope.data.fullReviewRequired, true);
+  assert.ok(reviewScope.data.changed.includes('design/gdd/scope-example.md'));
+  assert.deepEqual(reviewScope.data.dependencies, []);
+  assert.equal(await readFile(join(project, 'design/gdd/scope-example.md'), 'utf8'), '## Dependencies\ninventory.md\n');
+  await rm(join(project, 'design/gdd/scope-example.md'));
   for (const role of ['ai-programmer', 'narrative-director', 'level-designer', 'writer', 'world-builder', 'technical-artist', 'engine-programmer', 'tools-programmer', 'network-programmer', 'performance-analyst', 'devops-engineer', 'release-manager', 'sound-designer', 'security-engineer', 'unity-specialist', 'unity-ui-specialist', 'live-ops-designer', 'community-manager', 'localization-lead', 'prototyper', 'unity-dots-specialist', 'unity-shader-specialist', 'unity-addressables-specialist', 'unreal-specialist', 'ue-umg-specialist', 'ue-blueprint-specialist', 'ue-gas-specialist', 'ue-replication-specialist', 'godot-specialist', 'godot-gdscript-specialist', 'godot-shader-specialist', 'godot-csharp-specialist', 'godot-gdextension-specialist']) {
     const godotRole = `.codex/agents/game-studio-${role}.toml`;
     const restoredGodotRole = command(launcher, 'resource', 'path', godotRole, '--project', project).data.path;

@@ -23,11 +23,22 @@ import { readCodeMarkers } from './code-markers.js';
 import { scanAssets } from './asset-scan.js';
 import { inspectArtifacts } from './artifact-check.js';
 import { readBugStats } from './bug-stats.js';
+import { readReviewScope } from './review-scope.js';
 
 const project: Option = { type: 'string', description: 'Game workspace directory' };
 const dryRun: Option = { type: 'boolean', description: 'Describe effects without creating files or starting a server' };
 async function root(input: Input) { return resolveProject(input.values.project as string | undefined); }
 export const gameCommands: Record<string, Command> = {
+  'review scope': { description: 'Observe changed system GDDs and their declared dependencies since the latest cross-review', effect: 'read',
+    options: { project }, run: async input => {
+      const data = await readReviewScope(await root(input));
+      const result = { ...success('review scope', data), warnings: data.warnings };
+      if (data.exitCode) {
+        process.exitCode = data.exitCode; result.status = 'not_assessed';
+        result.error = { code: 'ASSESSMENT_INCOMPLETE', message: data.reason! };
+      }
+      return result;
+    } },
   'bug stats': { description: 'Observe bug counts, original statuses, systems and ages without assigning a gate verdict', effect: 'read', maxArgs: Number.MAX_SAFE_INTEGER,
     options: { project, today: { type: 'string', description: 'Age reference date in YYYY-MM-DD form; defaults to the local date' } },
     run: async input => success('bug stats', await readBugStats(await root(input), input.args, input.values.today as string | undefined)) },

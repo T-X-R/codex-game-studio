@@ -115,6 +115,9 @@ for engine-root selection, repeated exclusions and coverage limits.
 `check --kind assets` adds file sizes, naming, PNG dimensions, optional audio rates
 and scoped Godot reference observations; see [asset scanning](docs/asset-scanning.md)
 for budgets, unavailable measurements and per-check states.
+`review scope` reports changed system GDDs and declared dependencies using an
+identified Git or mtime baseline; see [review scope](docs/review-scope.md) for
+fallback limits and the distinction between observed changes and design review.
 
 Additional source-only commands are `engine setup`, `engine inspect`,
 `engine scaffold`, `engine verify`, `test` (including

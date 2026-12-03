@@ -232,7 +232,7 @@ Only registrations in `.claude/settings.json` count as active source bindings. T
 | [references-save.sh](../.claude/scripts/references-save.sh) | `design-records` | Retain capability as a CLI-backed operation or bundled internal helper; preserve registry and review provenance. |
 | [registry.sh](../.claude/scripts/registry.sh) | `design-records` | Retain capability as a CLI-backed operation or bundled internal helper; preserve registry and review provenance. |
 | [review-receipts.sh](../.claude/scripts/review-receipts.sh) | `design-records` | Retain capability as a CLI-backed operation or bundled internal helper; preserve registry and review provenance. |
-| [review-scope.sh](../.claude/scripts/review-scope.sh) | `design-records` | Retain capability as a CLI-backed operation or bundled internal helper; preserve registry and review provenance. |
+| [review-scope.sh](../.claude/scripts/review-scope.sh) | `design-records` | Implemented as read-only `review scope`; Git/mtime/full provenance, current changed GDDs and declared dependencies. [Contract](../docs/review-scope.md), [focused/parity/package evidence](../docs/evidence/review-scope-2026-12-03.json); consuming workflow/native acceptance remains open. |
 | [rotate-session-state.sh](../.claude/scripts/rotate-session-state.sh) | `project-state` | Port filesystem/configuration operations to CLI core; preserve precedence and observed state. |
 | [session-state.sh](../.claude/scripts/session-state.sh) | `project-state` | Port filesystem/configuration operations to CLI core; preserve precedence and observed state. |
 | [set-stage.sh](../.claude/scripts/set-stage.sh) | `project-state` | Port filesystem/configuration operations to CLI core; preserve precedence and observed state. |

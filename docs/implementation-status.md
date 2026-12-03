@@ -25,7 +25,7 @@ none are verified. These are migration declarations, not a percentage of finishe
 functionality. Implementation-complete entries await B/C acceptance; their source
 review and focused checks are recorded below.
 
-Code markers, asset scanning, all Unreal roles and eight further analysis/bug/
+Code markers, asset scanning, review scope, all Unreal roles and eight further analysis/bug/
 production workflows are integrated. Remaining workflow/helper candidates stay
 outside these counts; hotfix's conditional team-QA branch still depends on S067.
 See the [active handoff](../tasks/todo.md#current-execution-queue) for the next work.
@@ -45,6 +45,12 @@ the required affected reruns in B/C; distinguish current development from those
 historical sessions.
 
 ## Implementation completed under the revised strategy
+
+- Review scope reports changed current GDDs with explicit Git/mtime/full basis and
+  source-compatible dependency observations. Eleven affected tests, three actual
+  source-parity modes and installed-package checks pass. [Evidence](evidence/review-scope-2026-12-03.json)
+  retains the synthetic fixture cleanup failure/fix; no design verdict or native
+  review-all-gdds acceptance is inferred.
 
 - Security audit, balance check, bug reporting/triage/hotfix, localization and audio/
   narrative teams retain all duties and 51 source-case mappings. Build/content and
