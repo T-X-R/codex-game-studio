@@ -918,7 +918,8 @@ skills:
     priority: low
     category: utility
     target: .agents/skills/game-studio-soak-test/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/utility/soak-test-codex.md
 
   - name: test-setup
     spec: studio-tests/skills/utility/test-setup.md
@@ -945,7 +946,8 @@ skills:
     priority: low
     category: utility
     target: .agents/skills/game-studio-test-helpers/SKILL.md
-    migration_state: pending
+    migration_state: partial
+    codex_spec: studio-tests/skills/utility/test-helpers-codex.md
 
   - name: regression-suite
     spec: studio-tests/skills/utility/regression-suite.md

@@ -19,8 +19,8 @@ and key Hook behavior. Finally reuse valid prior evidence and fill relevant gaps
 Deep specialist/engine/GPU matrices are not prerequisites for independent content
 development; run them for affected executable behavior, defects or support claims.
 
-Current integrated snapshot (2026-12-03, game-read/design batch based on `c8ca363`): the catalog records
-68 partial Skills/7 pending, all 49 roles partial and three partial aliases;
+Current integrated snapshot (2026-12-03, soak/helper batch based on `ab994a8`): the catalog records
+70 partial Skills/5 pending, all 49 roles partial and three partial aliases;
 none are verified. These are migration declarations, not a percentage of finished
 functionality. Implementation-complete entries await B/C acceptance; their source
 review and focused checks are recorded below.
@@ -31,9 +31,11 @@ workflow batches are integrated, as are estimate, sprint-plan, milestone-review
 and retrospective. Team-QA closes hotfix's content dependency.
 Control-manifest/design propagation and live-ops/day-one-patch/playtest-report are
 also integrated, along with debt/flakiness and game-read tools and their consumers,
-quick-design and vertical-slice. Onboarding/adoption/stage, soak/test-helper and
-skill-test/skill-improve candidates stay outside the counts. Their preparation is
-not a core-test result; adopt still needs portable v1 migration/finalization.
+quick-design and vertical-slice. Soak-test and test-helpers now supply complete
+protocol authoring and real helper-code generation workflows. Onboarding/adoption/
+stage and skill-test/skill-improve candidates stay outside the counts. Their
+preparation is not a core-test result; adopt still needs the portable v1
+migration/finalization helper being implemented.
 See the [active handoff](../tasks/todo.md#current-execution-queue) for the next work.
 The full integrated core suite has not yet passed against the completed product,
 because Phase A is still open.
@@ -45,6 +47,9 @@ A-READY; it is not repeated for each content batch or separately to close A-READ
 Phase C adds only required uncovered assertions and affected regressions after
 reviewing usable prior evidence. The active queue in `tasks/todo.md` owns the next
 actions; historical test records below are not a new execution queue.
+Adapted specifications retain source coverage without requiring every listed case
+to run. Specification review and live execution remain separate evidence types;
+B/C runs are selected against core journeys and actual uncovered requirements.
 
 The [test trigger table](../tasks/plan.md#core-suite-and-timing) now specifies when
 to stop focused development checks and return to implementation. This planning
@@ -59,6 +64,12 @@ the required affected reruns in B/C; distinguish current development from those
 historical sessions.
 
 ## Implementation completed under the revised strategy
+
+- Soak-test and test-helpers preserve all 12 source cases, the full soak protocol
+  template, and actual code generation with framework/API and cleanup requirements.
+  Build/content and six canonical/generated/archive resource comparisons pass.
+  No long human soak or generated engine-helper execution is claimed. See
+  [evidence](evidence/soak-helpers-content-2026-12-03.json).
 
 - Game-read supplies read-only HTML/script observations to full reverse-document
   authoring. Content-audit, quick-design and vertical-slice are also integrated;

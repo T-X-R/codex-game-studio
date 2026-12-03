@@ -487,6 +487,12 @@ reuse suitable existing runs and shared workflow scenarios where the specific
 item and assertions were actually observed. Exercise CLI and desktop integration
 by workflow family, without duplicating every domain case on every client.
 
+An adapted specification preserves the source scenarios; it is not an instruction
+to execute every scenario before shipping. Select required runs from the core
+journeys, uncovered requirements and changed behavior. Record which assertions
+each shared run covers, and leave unexecuted scenarios explicitly unassessed.
+Writing or reviewing a specification does not count as executing it.
+
 Prioritize uncovered outputs, triggering/routing, permissions, user-file protection,
 failure/recovery, platform differences and regressions caused by this migration.
 Deeper engine-version, GPU, performance and professional-domain validation is
