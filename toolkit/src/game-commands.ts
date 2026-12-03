@@ -20,11 +20,15 @@ import { planGrowthCopy } from './grow-copy.js';
 import { inspectGdd } from './gdd-structure.js';
 import { inspectAdrDependencies } from './adr-deps.js';
 import { inspectArtifacts } from './artifact-check.js';
+import { readBugStats } from './bug-stats.js';
 
 const project: Option = { type: 'string', description: 'Game workspace directory' };
 const dryRun: Option = { type: 'boolean', description: 'Describe effects without creating files or starting a server' };
 async function root(input: Input) { return resolveProject(input.values.project as string | undefined); }
 export const gameCommands: Record<string, Command> = {
+  'bug stats': { description: 'Observe bug counts, original statuses, systems and ages without assigning a gate verdict', effect: 'read', maxArgs: Number.MAX_SAFE_INTEGER,
+    options: { project, today: { type: 'string', description: 'Age reference date in YYYY-MM-DD form; defaults to the local date' } },
+    run: async input => success('bug stats', await readBugStats(await root(input), input.args, input.values.today as string | undefined)) },
   'engine verify': { description: 'Verify a pinned Godot editor and run headless import with preserved logs', effect: 'process',
     options: { project, 'dry-run': dryRun, executable: { type: 'string', description: 'Godot editor executable path or name (overrides engine.path; fallback godot)' },
       output: { type: 'string', description: 'New project-relative evidence directory' },

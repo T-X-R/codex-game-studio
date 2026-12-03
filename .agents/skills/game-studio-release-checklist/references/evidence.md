@@ -16,8 +16,10 @@
 - Read the actual gate for additional tier/override requirements; this checklist's
   document/visual inventory is not a claim that the formal gate has passed.
 
-Read open bugs from production/qa/bugs/ records using each record's Severity and
-Status. Closed and Verified Fixed are closed; other statuses remain open. Unknown
+Read `node .game-studio/run.cjs bug stats --json` for production/qa/bugs/
+observations. Use the returned original statuses, per-record Severity and Status,
+unrated fields and missingPaths; inspect relevant record content when needed.
+The helper reports observations, not a release verdict. Closed and Verified Fixed are closed; other statuses remain open. Unknown
 severity/status is an explicit unresolved record, not a clean count. Name every
 blocking bug in the rationale. At standard/minimal, list open S2/S3 as risks rather
 than emitting a failing S2/S3-required row. An open S4 does not fail these severity

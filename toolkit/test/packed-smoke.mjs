@@ -188,6 +188,16 @@ try {
   }
   command(globalCli, 'restore', '--project', project, '--archive', archive, '--offline');
   const launcher = join(project, '.game-studio/run.cjs');
+  const noBugRecords = command(launcher, 'bug', 'stats', '--project', project);
+  assert.equal(noBugRecords.data.qualityAssessed, false);
+  assert.deepEqual(noBugRecords.data.missingPaths, ['production/qa/bugs']);
+  const bugRecord = '**ID**: BUG-0001\n**Severity**: S1\n**Status**: Open\n**Reported**: 2024-02-28\n**System**: UI\n';
+  await mkdir(join(project, 'production/qa/bugs'), { recursive: true });
+  await writeFile(join(project, 'production/qa/bugs/BUG-0001.md'), bugRecord);
+  const bugStats = command(launcher, 'bug', 'stats', '--project', project, '--today', '2024-03-01');
+  assert.equal(bugStats.data.counts.openBySeverity.S1, 1);
+  assert.equal(bugStats.data.oldestOpen.ageDays, 2);
+  assert.equal(await readFile(join(project, 'production/qa/bugs/BUG-0001.md'), 'utf8'), bugRecord);
   for (const role of ['ai-programmer', 'narrative-director', 'level-designer', 'writer', 'world-builder', 'technical-artist', 'engine-programmer', 'tools-programmer', 'network-programmer', 'performance-analyst', 'devops-engineer', 'release-manager', 'sound-designer', 'security-engineer', 'unity-specialist', 'unity-ui-specialist', 'godot-specialist', 'godot-gdscript-specialist', 'godot-shader-specialist', 'godot-csharp-specialist', 'godot-gdextension-specialist']) {
     const godotRole = `.codex/agents/game-studio-${role}.toml`;
     const restoredGodotRole = command(launcher, 'resource', 'path', godotRole, '--project', project).data.path;

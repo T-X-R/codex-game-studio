@@ -106,6 +106,10 @@ project/local configuration writes, and `config get --system NAME`. These are
 unreleased additions, not commands in the existing `v0.1.0-alpha.0` archive.
 See [configuration syntax and safety](studio/docs/configuration.md).
 
+Development builds also expose read-only `bug stats [DIR ...] --today YYYY-MM-DD`
+for bug counts, original statuses, systems and ages. See [bug statistics](docs/bug-statistics.md)
+for scope, missing records and the distinction between observations and release readiness.
+
 Additional source-only commands are `engine setup`, `engine inspect`,
 `engine scaffold`, `engine verify`, `test` (including
 `--kind smoke` and `--kind build`), and `checkpoint show/save`. See

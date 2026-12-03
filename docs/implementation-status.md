@@ -33,6 +33,13 @@ affected reruns in B/C; do not present historical sessions as currently executin
 
 ## Implementation completed under the revised strategy
 
+- T22 `bug stats` now supplies portable read-only bug observations to release
+  preparation. First-field/status/date/count behavior matches the retained source;
+  missing records stay explicit. Build/content, eight focused core checks, one
+  separately executed Bash parity test and actual installed-package invocation
+  pass. See [contract](bug-statistics.md) and [evidence](evidence/bug-statistics-2026-12-03.json).
+  Remaining helper/rule migrations and final acceptance stay open.
+
 - S069 team-ui, sound/security and Unity engine/UI roles preserve full source
   contracts and adapted cases. Three legacy aliases now route through onboarding
   and README to canonical replacements, with no duplicate entrypoints. Build,

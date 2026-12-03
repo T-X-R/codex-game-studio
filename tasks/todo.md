@@ -70,6 +70,12 @@ available Chromium-family browser; live host/engine checks are separate.
 
 ## Progress note
 
+2026-12-03 helper batch: read-only bug statistics and its release-checklist
+consumer are implemented. Build/content, eight focused core tests, one explicit
+legacy parity case and real installed-package checks pass; [evidence](../docs/evidence/bug-statistics-2026-12-03.json)
+keeps those results separate from final workflow/platform acceptance. Previous
+a5e9903 and dd71109 commits have completed successful GitHub CI runs.
+
 2026-12-03 UI/roles/aliases batch: team-ui, sound/security and Unity engine/UI
 roles preserve their complete source contracts; three retired aliases have
 canonical routing instructions and no duplicate entrypoints. Build/content, 31
@@ -408,6 +414,7 @@ unreleased; full host and workflow acceptance is still open.
   - Likely files: specified by each S/A row contract below. Scope: S/M per row, not one bulk task.
 
 - [ ] T22 Migrate shared helpers and scoped rules
+  - 2026-12-03 bug-statistics implementation: portable `bug stats` preserves source observations and feeds release-checklist. Eight focused core checks, one separately executed Bash parity case and real packed invocation pass. Native Windows core tests do not depend on Bash. See [contract](../docs/bug-statistics.md) and [evidence](../docs/evidence/bug-statistics-2026-12-03.json). Other helper/rule rows and final platform/native acceptance remain open.
   - 2026-11-13 Markdown reader: `list`, `status` and `extract` preserve read-only source observations, including documented parser quirks. Forty-four helper checks include 228 actual Bash comparisons; Node 24/26 each pass 287 integrated tests, and the actual installed resource is exercised. `replace`, `insert-before` and `set-field` remain unimplemented. See [contract](../studio-tests/helpers/md-section-codex.md) and [evidence](../docs/evidence/md-section-2026-11-13.json).
   - 2026-11-13 Markdown writers: `replace`, `insert-before` and `set-field` now preserve source transformations with explicit dry-run and scoped atomic writes. The suite includes 54 real Bash writer comparisons plus retained reader checks; build/typecheck/content/package and 362 tests per Node 24/26 pass. Installed archive tests exercise each writer and failure/nonmutation boundaries. Hardlink, invalid UTF-8, permission, mixed-EOL, no-op and stale-file cases are retained. [Writer evidence](../docs/evidence/md-section-writers-2026-11-13.json) separates local/helper acceptance from pending CI/native-consuming workflows.
   - 2026-11-12 registry slice: a portable, read-only bundled helper supports list/get/refs/slice/validate/compare and all eight next-ID kinds using parsed YAML, explicit missing/layout states and exact source/reference locations. Ten reader/command tests and installed-package execution pass; the integrated suite has 198 passes, including receipt tests. `validate`/`compare` findings remain observations, never domain approval. See [contract and limits](../docs/registry-observations.md). Broader source parity and consuming-workflow acceptance remain open.
