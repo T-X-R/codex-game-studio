@@ -19,18 +19,19 @@ and key Hook behavior. Finally reuse valid prior evidence and fill relevant gaps
 Deep specialist/engine/GPU matrices are not prerequisites for independent content
 development; run them for affected executable behavior, defects or support claims.
 
-Current integrated snapshot (2026-12-03, cut batch based on `485f29e`): the catalog records
-53 partial Skills/22 pending, all 49 roles partial and three partial aliases;
+Current integrated snapshot (2026-12-03, planning/review batch based on `d7607a6`): the catalog records
+57 partial Skills/18 pending, all 49 roles partial and three partial aliases;
 none are verified. These are migration declarations, not a percentage of finished
 functionality. Implementation-complete entries await B/C acceptance; their source
 review and focused checks are recorded below.
 
 Code markers, asset scanning, review scope, plan-math, cut read/apply and its workflow, all 49 roles, and the
 analysis/bug/production, planning/team, cross-review/QA and code/evidence review
-workflow batches are integrated. Team-QA closes hotfix's content dependency.
-Remaining sprint, manifest/propagation and live-ops candidates stay outside these
-counts until integrated. Milestone/retrospective candidates are also outside the
-integrated counts. Their preparation is not a core-test result.
+workflow batches are integrated, as are estimate, sprint-plan, milestone-review
+and retrospective. Team-QA closes hotfix's content dependency.
+Remaining manifest/propagation and live-ops candidates stay outside these counts
+until integrated. New design/slice, debt/flakiness and reverse-document/content-audit
+candidates are also outside the counts. Their preparation is not a core-test result.
 See the [active handoff](../tasks/todo.md#current-execution-queue) for the next work.
 The full integrated core suite has not yet passed against the completed product,
 because Phase A is still open.
@@ -56,6 +57,13 @@ the required affected reruns in B/C; distinguish current development from those
 historical sessions.
 
 ## Implementation completed under the revised strategy
+
+- Estimate, sprint-plan, milestone-review and retrospective preserve all source
+  duties and 25 mapped cases. Two required templates match the source byte-for-byte.
+  Build/content and 18 canonical/generated/actual-archive resource comparisons pass;
+  no unchanged runtime/full installer suite was repeated. Status of completed sprints
+  and exact update filenames were corrected before integration. See
+  [batch evidence](evidence/planning-review-content-2026-12-03.json).
 
 - Cut reads the brief/evidence and applies selected cuts, restorations, dates and
   polish with story synchronization, a reviewed plan hash and transactional file

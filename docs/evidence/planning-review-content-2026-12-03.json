@@ -1,0 +1,161 @@
+{
+  "date": "2026-12-03",
+  "baseRevision": "d7607a6",
+  "scope": [
+    "S024 estimate",
+    "S056 sprint-plan",
+    "S031 milestone-review",
+    "S045 retrospective"
+  ],
+  "status": "implementation complete; live acceptance pending B/C",
+  "runtime": "Node.js v24.22.3, macOS arm64",
+  "sourceCases": {
+    "estimate": 5,
+    "sprint-plan": 7,
+    "milestone-review": 7,
+    "retrospective": 6
+  },
+  "checks": [
+    {
+      "command": "npm --prefix toolkit run build",
+      "result": "PASS"
+    },
+    {
+      "command": "npm --prefix toolkit run lint:content",
+      "result": "PASS",
+      "skills": 57,
+      "roles": 49,
+      "issues": 0
+    },
+    {
+      "check": "Two new templates match retained source bytes",
+      "result": "PASS",
+      "templates": [
+        "milestone-definition.md",
+        "risk-register-entry.md"
+      ]
+    },
+    {
+      "check": "Canonical, generated and actual npm archive resource bytes match",
+      "result": "PASS",
+      "resources": 18
+    }
+  ],
+  "archive": {
+    "archive": "/var/folders/9c/15n4n4352453j0stxgkrlkkr0000gn/T/game-studio-planning-review-uq_6t99v/t-x-r-game-studio-0.1.0-alpha.0.tgz",
+    "result": "PASS",
+    "count": 18,
+    "checks": [
+      {
+        "path": ".agents/skills/game-studio-estimate/SKILL.md",
+        "sha256": "ae41550401f92105c8dcd6731d5065cc79f085dda835a95e6366ac3af46550d5",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-estimate/references/report.md",
+        "sha256": "637e41c7b0b6a3abd6913a093c8f388c63d78b2edf51f88be790ba49d65fb1fb",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-milestone-review/SKILL.md",
+        "sha256": "1523f5c70efbffcdba51317384543e6ccc9a1440ba2ada2b3af629d71faaeccc",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-milestone-review/references/inputs.md",
+        "sha256": "36919ffb9a4bc9d44722d978de3a6052c1f6ae2709c851eeeb216cf2652b3004",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-milestone-review/references/producer.md",
+        "sha256": "28aa7f2abec7995faf602caf223294e137e22e54dc3d3361f6cce6c6b95b2de3",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-milestone-review/references/report.md",
+        "sha256": "4e4d8a4c6c2fce5d7343baa71f2c8358e65b35d9e25fadf29bcd9ffa44bc4205",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-retrospective/SKILL.md",
+        "sha256": "7ea4db2670dba6b27ff495a652cd58cabd6f25614baf345f611bf5b9f778867f",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-retrospective/references/inputs.md",
+        "sha256": "19b667de0c97d83dfc4e2b1089d3b6b58225445b7d1be882b9ae7c1a58ea726a",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-retrospective/references/report.md",
+        "sha256": "9e33fda7534eefb24045ec76d5a91d7931468516dce469cdeec8189b511b0bd0",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-retrospective/references/save.md",
+        "sha256": "d0a4fe895125b76a46208a52b282b614624dc5621fd1914e3daaba6221c44d1f",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-sprint-plan/SKILL.md",
+        "sha256": "4a5c483f464e5374765aea572ba11fa3018c13791a204005f6065a45f18932e9",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-sprint-plan/references/checks.md",
+        "sha256": "28b6ddc8f0f33d911986f01dcaa94d4ee451f3e34f02cbeaa4713db18de3b827",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-sprint-plan/references/context.md",
+        "sha256": "eec9d5ae04bac9545da142478b1f60fbfceaf8ddc2cea2d84be3090b3f0ddd91",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-sprint-plan/references/drafts.md",
+        "sha256": "d7feca8ee0b0229dd8a600d4b9e79083aa3ab21e9e647f8ffe58d0119556f912",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-sprint-plan/references/save-and-handoff.md",
+        "sha256": "0163072556a945e5e577b84b329583b2c06defc2a86ba5ca79301ccd14528990",
+        "result": "PASS"
+      },
+      {
+        "path": ".agents/skills/game-studio-sprint-plan/references/status.md",
+        "sha256": "4c7c675e309d86fefe3ac483699ce203d8c914eae33b3b81545c841883c2fb1d",
+        "result": "PASS"
+      },
+      {
+        "path": "studio/templates/milestone-definition.md",
+        "sha256": "787462069d14754bb367a63ed41228cf15e78725326c5f4ca6638c1ea2e6932b",
+        "result": "PASS"
+      },
+      {
+        "path": "studio/templates/risk-register-entry.md",
+        "sha256": "0d4460ea5b5a3b2a87506fab8db2344efbffb9cf39b4ece285025038f9e0ff34",
+        "result": "PASS"
+      }
+    ]
+  },
+  "correctionsBeforeIntegration": [
+    "Status bypasses new-backlog eligibility so completed sprints remain reportable; update retains selected existing work",
+    "Only new sprint filenames are padded; update preserves selected path to avoid ambiguous number aliases"
+  ],
+  "preservedContracts": [
+    "Read-only single-task estimates with half-day ranges, recorded velocity limits and mandatory Low confidence for undecided approaches",
+    "New/update/status routing, original sprint identity, Ready selection, unfinished carryover, 20 percent buffer, full-mode PR-SPRINT and all-mode QA disposition",
+    "Actual milestone denominators, blocked work, risks, real PR-MILESTONE and owner Go/No-Go framing",
+    "Retrospective manual/closed-story fallbacks, every blocker action, history preservation and explicit archive/update; no director gate"
+  ],
+  "logs": [
+    "/tmp/game-studio-planning-review-build.log",
+    "/tmp/game-studio-planning-review-content.log",
+    "/tmp/game-studio-planning-review-archive.json"
+  ],
+  "limits": [
+    "Mapped cases and valid instructions are not executed native workflow acceptance",
+    "No runtime behavior changed; no unchanged validator/full unit/install lifecycle rerun",
+    "Full integrated core suite remains scheduled for Phase B"
+  ]
+}

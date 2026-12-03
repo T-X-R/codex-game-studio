@@ -238,7 +238,7 @@ skills:
     priority: medium
     category: sprint
     target: .agents/skills/game-studio-sprint-plan/SKILL.md
-    migration_state: pending
+    migration_state: partial
 
   - name: sprint-status
     spec: studio-tests/skills/sprint/sprint-status.md
@@ -635,7 +635,7 @@ skills:
     priority: low
     category: analysis
     target: .agents/skills/game-studio-estimate/SKILL.md
-    migration_state: pending
+    migration_state: partial
 
   - name: perf-profile
     spec: studio-tests/skills/analysis/perf-profile.md
@@ -783,7 +783,7 @@ skills:
     priority: low
     category: sprint
     target: .agents/skills/game-studio-milestone-review/SKILL.md
-    migration_state: pending
+    migration_state: partial
 
   - name: retrospective
     spec: studio-tests/skills/sprint/retrospective.md
@@ -796,7 +796,7 @@ skills:
     priority: low
     category: sprint
     target: .agents/skills/game-studio-retrospective/SKILL.md
-    migration_state: pending
+    migration_state: partial
 
   - name: write-changelog
     spec: studio-tests/skills/sprint/write-changelog.md
